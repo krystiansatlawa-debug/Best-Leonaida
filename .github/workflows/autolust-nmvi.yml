@@ -1,0 +1,26 @@
+name: AutoLust NMVI experimental build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned upstream SDK
+        shell: pwsh
+        run: |
+          git clone https://github.com/sjackp/nmvi.git nmvi-sdk
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C nmvi-sdk checkout 78c1de3e26b3a1d48754b4e64363121018602f71
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Configure
+        run: cmake -S AutoLust/nmvi-client -B build-nmvi -A x64 "-DNMVI_INCLUDE_DIR=${{ github.workspace }}/nmvi-sdk/sdk"
+      - name: Build
+        run: cmake --build build-nmvi --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoLust-NMVI-experimental-binary-only
+          path: build-nmvi/Release/AutoLust.asi
+          if-no-files-found: error
