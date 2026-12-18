@@ -1,5 +1,6 @@
 -- Marlin Motors showroom catalogue. Position is saved via AutoLust > Salony.
 local Gallery=require("autolust_preview_data")
+local GameUI=require("game_ui")
 local M={}
 -- AutoLust's configured assortment. Edit IDs to change the showroom offer.
 local STOCK={"comets2","carbonizzare","cypher","banshee","ballerst","kamacho","growler"}
@@ -64,12 +65,45 @@ local function native_prompt()
   end
   return call("HUD::_UI_PROMPT_IS_JUST_PRESSED","i32->b",prompt)==true
 end
+local native_catalogue=false
+local pending_menu=nil
+local function catalogue_menu(items, detail)
+  local rows={}
+  if detail then
+    rows={{text=detail.name,enabled=false},{text=detail.category or "Samochod",enabled=false},
+      {text="Cena $ "..tostring(detail.price or "?"),enabled=false},
+      {text="Moc "..tostring(detail.hp or "?").." KM",enabled=false},"Wroc do katalogu","Zamknij"}
+  else
+    rows={{text="MARLIN MOTORS | KATALOG",enabled=false}}
+    for _,car in ipairs(items) do table.insert(rows,car.name.." | $ "..tostring(car.price or "?")) end
+    table.insert(rows,"Zamknij")
+  end
+  local ok,err=GameUI.menu(rows,{highlight=if detail then 5 else 2,on_cancel=function()
+    native_catalogue=false;pending_menu=nil
+  end,on_select=function(i)
+    if detail and i==5 then pending_menu={items=items}
+    elseif not detail and items[i-1] then pending_menu={items=items,detail=items[i-1]}
+    else native_catalogue=false;pending_menu=nil end
+  end})
+  if ok then native_catalogue=true;return true end
+  vise.log("[AutoLust Native Catalogue] "..tostring(err))
+  native_catalogue=false
+  return false
+end
 local function stock_index(model)
   if not model then return nil end
   for i,car in ipairs(stock) do if car.model~="" and car.model==model then return i end end
   return nil
 end
 function M.tick(dt,position,busy,car_model,seller_near,at_stand)
+  if pending_menu then
+    local next_menu=pending_menu;pending_menu=nil
+    if not catalogue_menu(next_menu.items,next_menu.detail) then opened=true;view=next_menu.items;index=1 end
+  end
+  if native_catalogue then
+    if GameUI.is_menu_open() then return true end
+    native_catalogue=false
+  end
   local pad=vise.input.pad_connected()
   local lt=if pad then (vise.input.pad_is_down("LT") or vise.input.pad_axis("LT")>0.35) else keyboard_focus
   local target=stock_index(car_model)
@@ -121,12 +155,13 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
       view=if seller_action then stock elseif car then {car} else stock
       view_title=if in_area or seller_action then "MARLIN MOTORS" else "AUTOLUST"
       index=1
+      if #view>0 and catalogue_menu(view,nil) then opened=false end
       return true
     end
   end
   return false
 end
-function M.close() clear_prompt();view=stock;opened=false;dialogue=false;consumed=false;keyboard_focus=false;was_near=false end
+function M.close() if native_catalogue then pcall(GameUI.close_menu) end;native_catalogue=false;pending_menu=nil;clear_prompt();view=stock;opened=false;dialogue=false;consumed=false;keyboard_focus=false;was_near=false end
 local function rect(x,y,w,h,r,g,b,a,round)
   vise.ui.draw_rect(x,y,w,h,r,g,b,a,round or 0)
 end
