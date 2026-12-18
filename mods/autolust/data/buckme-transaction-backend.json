@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "backend": "Kerosene/ACDevkit wallet transaction engine",
+  "build": "1.0.2.1",
+  "currency": "BuckMe bank",
+  "confirmed_behavior": [
+    "uses the game's real bank transaction path",
+    "spending the resulting balance works normally",
+    "respects the story-dependent account limit",
+    "must not write directly to a raw account item"
+  ],
+  "integration_rule": {
+    "prefer": "exported wallet transaction service",
+    "fallback": "guarded native/compatibility bridge",
+    "require_signature_validation": true,
+    "require_receipt": true,
+    "require_balance_readback": true
+  },
+  "autolust_status": "backend_reference_confirmed_runtime_export_name_pending",
+  "source_note": "Brian's Marina credits this BuckMe wallet integration to ACDevkit and Kerosene contributors."
+}
