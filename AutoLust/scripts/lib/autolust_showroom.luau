@@ -42,8 +42,19 @@ local function model(id)
   end
   return hashes[id]
 end
+local function hash32(h)
+  if type(h)=="number" then return h%4294967296 end
+  if type(h)=="string" then
+    local hex=h:match("^0[xX]([%da-fA-F]+)$")
+    if hex then return tonumber(hex:sub(-8),16) end
+    local decimal=tonumber(h)
+    if decimal and math.abs(decimal)<=9007199254740991 then return decimal%4294967296 end
+    if h:match("^[%da-fA-F]+$") then return tonumber(h:sub(-8),16) end
+  end
+  return nil
+end
 local function nearest(x,y,z,r,h,flags)
-  local v=n("VEHICLE::GET_CLOSEST_VEHICLE","v3,f32,u64,i32->h",x,y,z,r,h,flags)
+  local v=n("VEHICLE::GET_CLOSEST_VEHICLE","v3,f32,u32,i32->h",x,y,z,r,hash32(h) or 0,flags)
   return if exists(v) then v else nil
 end
 local function me()
@@ -159,7 +170,8 @@ end
 local by_hash = {}
 for id in pairs(Specs) do
   local h=model(id)
-  if h then by_hash[string.upper(tostring(h))]=id end
+  local key=hash32(h)
+  if key then by_hash[key]=id end
 end
 local diagnostic=0
 local startup=8
@@ -175,9 +187,9 @@ local function find(p)
     if exists(candidate) then v=candidate end
   end
   if not v then return nil end
-  local hash=n("ENTITY::GET_ENTITY_MODEL","h->u64",v)
-  local id=hash and by_hash[string.upper(tostring(hash))]
-  if not id then return {model=false,purchasable=false},v end
+  local hash=n("ENTITY::GET_ENTITY_MODEL","h->u32",v)
+  local id=by_hash[hash32(hash) or -1]
+  if not id then return {model=false,purchasable=false,detected_hash=hash},v end
   local best,limit=nil,8
   local vx,vy,vz=pos(v)
   for _,s in ipairs(C.stands) do
@@ -227,10 +239,10 @@ local function tick(dt,areas)
     nearby=if v then s else nil
     status=if not p or type(p.x)~="number" then "Brak pozycji postaci"
       elseif inside then "Wysiadz z auta"
-      elseif v then "Auto wykryte" else "Brak auta w poblizu"
+      elseif v then ("Auto wykryte: "..tostring(s.model or s.detected_hash or "nieznany")) else "Brak auta w poblizu"
     if diagnostic<=0 then
       diagnostic=30
-      vise.log("[AutoLust 05] "..status)
+      vise.log("[AutoLust Models 11] "..status)
     end
   end
   local pad=vise.input.pad_connected()
