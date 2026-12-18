@@ -4,6 +4,17 @@
 
 local Runtime = {}
 
+Runtime.features = {
+    phone_app_runtime_registration = false,
+    map_poi = false,
+    showroom_prompt = false,
+    controller_input = false,
+    keyboard_input = false,
+    purchase = false,
+    vehicle_spawn = false,
+    ownership_save = false,
+}
+
 local function log(message)
     print("[AutoLust][Runtime] " .. message)
 end
@@ -35,16 +46,28 @@ function Runtime.start()
         started = vise.start() == true or started
     end
 
-    if phone and type(phone.register) == "function" then
+    if Runtime.features.phone_app_runtime_registration
+        and phone
+        and type(phone.register) == "function" then
         phone.register()
+    else
+        log("Rejestracja runtime telefonu pozostaje wyłączona.")
     end
 
-    if interaction and type(interaction.enable_for_test) == "function" then
+    if Runtime.features.showroom_prompt
+        and interaction
+        and type(interaction.enable_for_test) == "function" then
         interaction.enable_for_test()
+    else
+        log("Prompt salonu pozostaje wyłączony.")
     end
 
-    if map and type(map.register_test_marker) == "function" then
+    if Runtime.features.map_poi
+        and map
+        and type(map.register_test_marker) == "function" then
         map.register_test_marker()
+    else
+        log("Marker mapy pozostaje wyłączony.")
     end
 
     log("Koordynator zakończył inicjalizację w trybie bezpiecznym.")
