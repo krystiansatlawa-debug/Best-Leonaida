@@ -45,7 +45,7 @@ local function stock_index(model)
 end
 function M.tick(dt,position,busy,car_model,seller_near,at_stand)
   local pad=vise.input.pad_connected()
-  local lt=if pad then vise.input.pad_axis("LT")>0.65 else keyboard_focus
+  local lt=if pad then (vise.input.pad_is_down("LT") or vise.input.pad_axis("LT")>0.35) else keyboard_focus
   local target=stock_index(car_model)
   local car=nil
   if car_model then
@@ -53,6 +53,9 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
       if g.model==car_model then car=g;break end
     end
     if not car then car=require("autolust_specs")[car_model] end
+  end
+  if not car and at_stand then
+    car={name="Pojazd",category="Model nierozpoznany"}
   end
   local in_area=near(position)
   local eligible=(car~=nil and (at_stand==true or in_area)) or seller_near==true
@@ -168,8 +171,8 @@ vise.ui.on_hud(function()
   T(90,692,car.category.."  /  "..car.name,0.92,0.96,1)
   R(65,775,1130,190,0.13,0.15,0.20,1,0)
   T(90,795,car.name,1,1,1)
-  T(90,832,"CENA  /  "..money(car.price),0.98,0.55,0.71)
-  T(600,832,"MOC  /  "..tostring(car.hp).." KM",0.98,0.55,0.71)
+  T(90,832,"CENA  /  "..(if car.price then money(car.price) else "BRAK DANYCH"),0.98,0.55,0.71)
+  T(600,832,"MOC  /  "..(if car.hp then tostring(car.hp).." KM" else "BRAK DANYCH"),0.98,0.55,0.71)
   T(90,882,"Dane i ceny orientacyjne oferty AutoLust.",0.72,0.78,0.86)
   T(1235,155,"SAMOCHODY W SALONIE",0.96,0.95,0.97)
   for i,v in ipairs(view) do
@@ -179,7 +182,7 @@ vise.ui.on_hud(function()
     else R(1235,yy,620,96,0.12,0.14,0.19,1,4) end
     T(1260,yy+17,string.format("%02d",i),0.98,0.55,0.71)
     T(1320,yy+15,v.name,1,1,1)
-    T(1320,yy+49,v.category.."  /  "..money(v.price),0.72,0.78,0.86)
+    T(1320,yy+49,v.category.."  /  "..(if v.price then money(v.price) else "BRAK CENY"),0.72,0.78,0.86)
   end
   R(65,993,1790,2,0.16,0.34,0.42,1)
   T(70,1018,"D-PAD  /  wybor samochodu",0.72,0.78,0.86)

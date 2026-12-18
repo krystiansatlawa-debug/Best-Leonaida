@@ -1,6 +1,6 @@
 """Generate high-contrast, distinct AutoLust map pins. Requires Pillow."""
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'scripts/autolust/icons'
@@ -65,4 +65,9 @@ for key, (color, symbol) in pins.items():
         for xx in range(im.width):
             if pixels[xx,yy][:3]==(32,32,57):
                 pixels[xx,yy]=(0,0,0,0)
-    im.resize((128,128),Image.Resampling.LANCZOS).save(out/(key+'.png'))
+    icon=im.resize((128,128),Image.Resampling.LANCZOS)
+    # Outline the glyph itself, leaving the surrounding canvas transparent.
+    alpha=icon.getchannel('A')
+    outline=Image.new('RGBA',icon.size,(0,0,0,0))
+    outline.putalpha(alpha.filter(ImageFilter.MaxFilter(7)))
+    Image.alpha_composite(outline,icon).save(out/(key+'.png'))

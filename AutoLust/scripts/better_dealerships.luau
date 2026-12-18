@@ -86,6 +86,8 @@ local function handle(c)
   else reply(c.id, false, "Funkcja niedostępna.") end
 end
 local timer = 0
+local seller_timer=0
+local seller_near=false
 vise.on_tick(function(dt)
   local batch = queue
   queue = {}
@@ -109,7 +111,13 @@ vise.on_tick(function(dt)
   end
   local marlin_position=coords(by_id.marlin)
   Showroom.tick(dt,areas)
-  Marlin.tick(dt,marlin_position,Showroom.is_busy(),Showroom.near_model(),Seller.near(),Showroom.near_offer())
+  seller_timer-=dt or 1/30
+  if seller_timer<=0 then
+    seller_timer=0.25
+    local ok,result=pcall(Seller.near,marlin_position,C.stands)
+    seller_near=ok and result==true
+  end
+  Marlin.tick(dt,marlin_position,Showroom.is_busy(),Showroom.near_model(),seller_near,Showroom.near_offer())
   UI.update()
 end)
 vise.on_unload(function(reason)

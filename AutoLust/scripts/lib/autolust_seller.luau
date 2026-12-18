@@ -49,16 +49,31 @@ function M.capture()
   saved=record
   return true,"Zapisano sprzedawczynię Marlin Motors."
 end
-function M.near()
-  if type(saved)~="table" or type(saved.x)~="number" or type(saved.y)~="number" or
-     type(saved.z)~="number" or type(saved.model)~="string" or not vise.native.available() then return false end
+-- Only offer an attendant near a saved showroom or a configured showroom stand.
+function M.near(position,stands)
+  if not vise.native.available() then return false end
   local p=player()
   if not p then return false end
   local x,y,z=pos(p)
-  if distance(x,y,z,saved.x,saved.y,saved.z)>6 then return false end
-  local npc=closest(saved.x,saved.y,saved.z,4)
-  if not npc or call("ENTITY::GET_ENTITY_MODEL","h->u64",npc)~=saved.model then return false end
+  if type(x)~="number" then return false end
+  if type(saved)=="table" and type(saved.model)=="string" and
+     distance(x,y,z,saved.x,saved.y,saved.z)<=6 then
+    local npc=closest(saved.x,saved.y,saved.z,4)
+    if npc and call("ENTITY::GET_ENTITY_MODEL","h->u64",npc)==saved.model then
+      local a,b,c=pos(npc)
+      if distance(x,y,z,a,b,c)<=3 then return true end
+    end
+  end
+  local in_shop=type(position)=="table" and distance(x,y,z,position.x,position.y,position.z)<=25
+  if not in_shop then
+    for _,s in ipairs(stands or {}) do
+      if distance(x,y,z,s.x,s.y,s.z)<=20 then in_shop=true;break end
+    end
+  end
+  if not in_shop then return false end
+  local npc=closest(x,y,z,3)
+  if not npc or call("PED::IS_PED_MALE","h->b",npc)~=false then return false end
   local a,b,c=pos(npc)
-  return distance(x,y,z,a,b,c)<=3
+  return distance(x,y,z,a,b,c)<=2.8
 end
 return M

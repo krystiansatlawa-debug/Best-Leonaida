@@ -165,6 +165,7 @@ local diagnostic=0
 local startup=8
 local preview=nil
 local nearby=nil
+local showroom_area=false
 local status="Oczekiwanie na pozycje"
 local hud_ready=false
 local function find(p)
@@ -213,6 +214,12 @@ local function tick(dt,areas)
     local p=me()
     local ped=n("PLAYER::PLAYER_PED_ID","->h")
     local inside=exists(ped) and n("PED::IS_PED_IN_ANY_VEHICLE","h,b,b,b->b",ped,false,false,false)==true
+    showroom_area=false
+    if p then
+      for _,stand in ipairs(C.stands) do
+        if dist(p.x,p.y,p.z,stand.x,stand.y,stand.z)<=25 then showroom_area=true;break end
+      end
+    end
     local s,v=nil,nil
     if p and not inside and type(p.x)=="number" and type(p.y)=="number" and type(p.z)=="number" then
       s,v=find(p)
@@ -261,5 +268,5 @@ function M.close()
 end
 function M.is_busy() return menu_owned or order~=nil or preview~=nil end
 function M.near_model() return if nearby and not M.is_busy() then nearby.model else nil end
-function M.near_offer() return nearby~=nil and nearby.purchasable==true and not M.is_busy() end
+function M.near_offer() return nearby~=nil and showroom_area and not M.is_busy() end
 return M
