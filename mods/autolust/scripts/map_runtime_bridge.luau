@@ -1,5 +1,6 @@
 -- AutoLust dealership map markers.
--- The exact GameUI.map signature can vary by VISE build, so every call is guarded.
+-- VISE exposes the GameUI.map facade with persistent POIs and blips.
+-- Calls remain guarded because exact host builds may expose different aliases.
 
 local M = {
   markers = {}
