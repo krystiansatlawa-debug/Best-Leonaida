@@ -17,57 +17,76 @@ Customization.options = {
 }
 
 local function log(message)
-    print("[AutoLust][Customization] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust][Customization] " .. message)
+    end
+end
+
+local function result(code, message, data)
+    return {
+        ok = code == "OK",
+        code = code,
+        message = message,
+        data = data,
+    }
 end
 
 function Customization.calculate_total(base_price, selected)
     if type(base_price) ~= "number" or base_price < 0 then
-        return nil
+        return result("INVALID_INPUT", "Nieprawidłowa cena bazowa.")
     end
 
     local total = base_price
-    if type(selected) ~= "table" then
-        return total
-    end
+    local chosen = {}
 
-    for option, enabled in pairs(selected) do
-        if enabled == true and Customization.options[option] ~= nil then
-            total = total + Customization.options[option]
+    if type(selected) == "table" then
+        for option, enabled in pairs(selected) do
+            if enabled == true and Customization.options[option] ~= nil then
+                total = total + Customization.options[option]
+                table.insert(chosen, option)
+            end
         end
     end
 
-    return total
+    return result("OK", "Cena personalizacji wyliczona.", {
+        base_price = base_price,
+        customization_price = total - base_price,
+        total = total,
+        selected = chosen,
+    })
 end
 
 function Customization.validate(selected)
     if type(selected) ~= "table" then
-        return false
+        return result("INVALID_INPUT", "Brak opcji personalizacji.")
     end
 
     for option, enabled in pairs(selected) do
         if Customization.options[option] == nil or type(enabled) ~= "boolean" then
-            return false
+            return result("INVALID_INPUT", "Nieznana opcja personalizacji.")
         end
     end
 
-    return true
+    return result("OK", "Opcje personalizacji są poprawne.", selected)
 end
 
 function Customization.apply(vehicle_id, selected)
     if not Customization.config.enabled
         or not Customization.config.apply_to_vehicle
         or not Customization.config.save_to_ownership then
-        log("Personalizacja pozostaje wyłączona.")
-        return false
+        return result("FEATURE_DISABLED", "Personalizacja pozostaje wyłączona.")
     end
 
-    if vehicle_id == nil or not Customization.validate(selected) then
-        return false
+    if vehicle_id == nil then
+        return result("INVALID_INPUT", "Brak identyfikatora pojazdu.")
     end
 
-    -- TODO: zastosować opcje przez API VISE.
-    -- TODO: zapisać ustawienia dopiero po potwierdzonej płatności.
-    return false
+    local validation = Customization.validate(selected)
+    if not validation.ok then
+        return validation
+    end
+
+    return result("API_UNAVAILABLE", "Brak potwierdzonego API personalizacji VISE.")
 end
 
 return Customization
