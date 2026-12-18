@@ -12,7 +12,9 @@ Interaction.config = {
 }
 
 local function log(message)
-    print("[AutoLust][Showroom] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust][Showroom] " .. message)
+    end
 end
 
 function Interaction.enable_for_test()
@@ -30,11 +32,7 @@ function Interaction.on_player_near_showroom(player_id)
         return false
     end
 
-    -- TODO: podłączyć vise.gameui prompt.
-    -- TODO: podłączyć vise.input.pad_* dla RB.
-    -- TODO: podłączyć klawisz Q.
-    -- TODO: po potwierdzeniu otworzyć aplikację AutoLust.
-
+    log("Prompt salonu oczekuje na potwierdzone API VISE.")
     return false
 end
 
