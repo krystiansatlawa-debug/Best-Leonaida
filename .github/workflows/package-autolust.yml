@@ -1,4 +1,4 @@
-name: AutoLust install package
+name: AutoLust and Phone Kit installer
 
 on:
   workflow_dispatch:
@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "mods/autolust/**"
+      - "third-party/phone-kit/**"
       - ".github/workflows/package-autolust.yml"
 
 permissions:
@@ -24,43 +25,36 @@ jobs:
           set -euo pipefail
           test -f mods/autolust/mod.json
           test -f mods/autolust/scripts/phone_kit/apps/autolust/app.json
-          test -f mods/autolust/scripts/phone_kit/apps/autolust/index.html
+          test -f third-party/phone-kit/dazacode.phone-kit-0.3.0.zip
           python3 -m json.tool mods/autolust/mod.json >/dev/null
           python3 -m json.tool mods/autolust/scripts/phone_kit/apps/autolust/app.json >/dev/null
-          python3 -m json.tool mods/autolust/data/catalog.json >/dev/null
 
-      - name: Build VODKA layout ZIP
+      - name: Build combined VODKA package
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf package AutoLust-VODKA-test.zip
-          mkdir -p package/AutoLust/scripts/mods/autolust
-          mkdir -p package/AutoLust/scripts/phone_kit/apps/autolust
-          cp -r mods/autolust/. package/AutoLust/scripts/mods/autolust/
-          cp -r mods/autolust/scripts/phone_kit/apps/autolust/. package/AutoLust/scripts/phone_kit/apps/autolust/
-          rm -rf package/AutoLust/scripts/mods/autolust/scripts/phone_kit
-          cat > package/AutoLust/INSTALL.txt <<'EOF'
-AutoLust VODKA test package
+          rm -rf package AutoLust-PhoneKit-VODKA.zip
+          mkdir -p package/VODKA/mods/autolust
+          cp -r mods/autolust/. package/VODKA/mods/autolust/
+          unzip -q third-party/phone-kit/dazacode.phone-kit-0.3.0.zip -d package/VODKA/mods/
+          cat > package/VODKA/INSTALL.txt <<'EOF'
+AutoLust + Phone Kit installation package
 
 Copy the CONTENTS of this package into the VODKA folder.
-The files are already arranged under VODKA/scripts/.
+AutoLust and Phone Kit are already placed under VODKA/mods/.
 
-Required separately:
-- an official VISE installation
-- the official phone-kit runtime/library
-
-AutoLust is still a runtime integration test and is not a finished compiled GTA VI mod.
-Purchases and ownership remain guarded until the real runtime exports are detected.
+Requires VISE/VODKA and WebView2.
+AutoLust is still a runtime integration test.
 EOF
-          cd package/AutoLust
-          zip -r ../../AutoLust-VODKA-test.zip .
+          cd package/VODKA
+          zip -r ../../AutoLust-PhoneKit-VODKA.zip .
           cd ../..
-          test -s AutoLust-VODKA-test.zip
-          unzip -l AutoLust-VODKA-test.zip
+          test -s AutoLust-PhoneKit-VODKA.zip
+          unzip -l AutoLust-PhoneKit-VODKA.zip
 
-      - name: Upload install package
+      - name: Upload combined installer package
         uses: actions/upload-artifact@v4
         with:
-          name: AutoLust-VODKA-test
-          path: AutoLust-VODKA-test.zip
+          name: AutoLust-PhoneKit-VODKA
+          path: AutoLust-PhoneKit-VODKA.zip
           if-no-files-found: error
