@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "feature": "temporary_vehicle_preview",
+  "enabled": false,
+  "requires": [
+    "runtime_model_lookup",
+    "model_exists_check",
+    "valid_showroom_spawn_point",
+    "vehicle_spawn_api"
+  ],
+  "lifecycle": {
+    "open_catalog": "no_vehicle_spawned",
+    "select_vehicle": "resolve_and_verify_model",
+    "preview": "spawn_temporary_vehicle",
+    "change_vehicle": "delete_previous_then_spawn_new",
+    "close_catalog": "delete_temporary_vehicle",
+    "purchase": "preview_never_becomes_owned_automatically"
+  },
+  "safety": {
+    "persist_preview": false,
+    "charge_buckme": false,
+    "save_ownership": false,
+    "spawn_unverified_models": false,
+    "cleanup_on_error": true
+  },
+  "status_codes": [
+    "MODEL_NAME_REQUIRED",
+    "MODEL_HASH_UNAVAILABLE",
+    "MODEL_NOT_VERIFIED_IN_RUNTIME",
+    "SPAWN_API_UNAVAILABLE",
+    "PREVIEW_CLEANUP_REQUIRED"
+  ]
+}
