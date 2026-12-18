@@ -51,6 +51,7 @@ jobs:
           test -f mods/autolust/runtime/buckme_adapter.luau
           test -f mods/autolust/runtime/purchase_adapter.luau
           test -f mods/autolust/runtime/vehicle_preview_adapter.luau
+          test -f mods/autolust/runtime/ownership_adapter.luau
           test -f mods/autolust/runtime/autolust_runtime.luau
           test -f mods/autolust/runtime/main.luau
           echo "AutoLust required files validated."
