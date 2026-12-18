@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf package Better-Vice-Dealerships-Rebuild.zip
-          mkdir -p package/VODKA/scripts/lib package/VODKA/scripts/phone_kit/apps/better_dealerships
+          mkdir -p package/VODKA/scripts/lib package/VODKA/scripts/phone_kit/apps/better_dealerships package/VODKA/plugins package/VODKA/mods\n          cp mods/vice-dealerships/ViceDealerships.asi package/VODKA/plugins/\n          cp mods/vice-dealerships/ViceDealerships_stands.ini package/VODKA/mods/
           cp mods/better-vice-dealerships/runtime/main.luau package/VODKA/scripts/better_dealerships.luau
           cp mods/better-vice-dealerships/runtime/dealerships.luau package/VODKA/scripts/lib/bvc_dealerships.luau
           cp mods/better-vice-dealerships/runtime/controller.luau package/VODKA/scripts/lib/bvc_controller.luau
