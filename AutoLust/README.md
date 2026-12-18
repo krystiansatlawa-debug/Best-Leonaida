@@ -72,3 +72,17 @@ Podgląd działa teraz w pobliżu dowolnego auta, również poza zapisanymi salo
 HUD wskazuje L3/LS lub F6 na klawiaturze. Zakup nadal wymaga zgodnego
 stanowiska i konfiguracji dostawy. Nieznane modele mają komunikat o braku danych.
 Log co 30 sekund podaje pozycję i wynik wykrywania, gdy postać jest pieszo.
+
+## Marlin Motors — interakcja przy aucie
+
+Menu otwiera się przy rozpoznanym samochodzie z listy `STOCK` w
+`scripts/lib/autolust_marlin.luau`, w pobliżu zapisanego punktu Marlin Motors.
+W AutoLust → Salony wybierz Marlin Motors i zapisz pozycję w środku salonu.
+Promień salonu wynosi 22 m, a wykrywanie auta 3,5 m. Po podejściu do auta
+przytrzymaj LT/L2 i wybierz „Przeglądaj katalog” przyciskiem A/Cross.
+D-pad zmienia wybrane auto, B/Circle zamyka menu. Klawiatura używa F7,
+Enter, strzałek i Esc. Lista jest konfiguracją AutoLust, a ceny i moc są
+orientacyjne. Rozpoznawanie modeli i zgodność punktu salonu wymagają testu w grze.
+
+Czcionka DejaVu Sans Condensed jest udostępniona na licencji z pliku
+`scripts/autolust/fonts/LICENSE.txt`.

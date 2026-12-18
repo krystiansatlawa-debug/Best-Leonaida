@@ -28,6 +28,25 @@ body{background:radial-gradient(ellipse at 100% 0%,#62334f,transparent 42%),line
 .route-status{color:#8cf0dc;font-size:13px;min-height:18px}
 .scroll-tools .pill{background:#282139;border-color:#63435c}
 @media(max-height:500px){.hero{max-height:23vh}.top .eyebrow{display:none}.brand{font-size:24px}}
+
+/* Leonida pause-menu palette and typography. */
+body{background:linear-gradient(160deg,#252633 0%,#171c2a 52%,#111b29 100%);color:#f4f3f5}
+.top{border-bottom:1px solid #454653;padding-bottom:7px}
+.brand{font-family:"Arial Narrow",Arial,sans-serif;font-style:normal;font-weight:900;letter-spacing:-1.5px;color:#f5f2f4;text-shadow:none}
+.eyebrow,.tag{color:#ef85ab;font-weight:800;letter-spacing:1.5px}
+.tabs{gap:4px;border-bottom:1px solid #414350;margin:4px 0 10px}
+.tabs .pill{border:0;border-radius:0;background:transparent;text-transform:uppercase;font-weight:800;color:#c5c6cf;padding:10px 12px;border-bottom:3px solid transparent}
+.tabs .active{color:#ff81ae;border-bottom-color:#ff81ae;background:transparent}
+.pill,.scroll-tools .pill{background:#292c3b;border:1px solid #4b4d5b;border-radius:5px;color:#f0eef1}
+.pill.active,.action{background:#a83d69;border:1px solid #ef80aa;color:#fff}
+.card,.panel{background:#252936;border:1px solid #414655;border-radius:6px;box-shadow:none}
+.card:focus,.card:hover{background:#313849;border-color:#ef80aa}
+.card img,.hero{background:#1b2230;border-color:#ef80aa}
+.stat{background:#303544;border:1px solid #494b59;border-radius:5px}
+.stat b{color:#8ce5e1}.muted,.credit{color:#bfc2ce}
+button:focus,.pk-focus{outline:2px solid #ff85ae!important;outline-offset:1px}
+.action{font-weight:800;text-transform:uppercase}
+.notice{color:#ff9ebe}
 </style></head><body>
 <div class="top"><div><div class="eyebrow">LEONIDA · MOTOR DIRECTORY</div><div class="brand">AutoLust</div></div><button id="sound" class="pill">Dźwięk: wł.</button></div>
 <div id="viewport" tabindex="-1"><nav id="tabs" class="tabs"></nav><main id="main"></main><p id="notice" class="notice" role="status"></p></div>

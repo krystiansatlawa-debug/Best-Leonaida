@@ -1,0 +1,163 @@
+-- Marlin Motors showroom catalogue. Position is saved via AutoLust > Salony.
+local Gallery=require("autolust_preview_data")
+local M={}
+-- AutoLust's configured assortment. Edit IDs to change the showroom offer.
+local STOCK={"comets2","carbonizzare","cypher","banshee","ballerst","kamacho","growler"}
+local stock={}
+for _,id in ipairs(STOCK) do
+  for _,car in ipairs(Gallery) do
+    if car.id==id then table.insert(stock,car);break end
+  end
+end
+local opened,index,previous,was_near=false,1,false,false
+local release=0
+local function call(name,sig,...)
+  local ok,a,b,c=pcall(vise.native.call,name,sig,...)
+  if ok then return a,b,c end
+  return nil,nil,nil
+end
+local function near(p)
+  if not p or not vise.native.available() then return false end
+  local ped=call("PLAYER::PLAYER_PED_ID","->h")
+  if not ped or not vise.native.handle_valid(ped) then return false end
+  if call("PED::IS_PED_IN_ANY_VEHICLE","h,b,b,b->b",ped,false,false,false)==true then return false end
+  local x,y,z=call("ENTITY::GET_ENTITY_COORDS","h,b->v3",ped,true)
+  if type(x)~="number" or type(y)~="number" or type(z)~="number" then return false end
+  return (x-p.x)^2+(y-p.y)^2+(z-p.z)^2 < 22^2
+end
+-- Block the main gameplay actions only while this catalogue is open.
+-- The hashes and native signature are from VISE's UI kit.
+local BLOCK={0x4CF871D0,0x0F39B3D4,0x972F8D1E,0xE8342FF2,0x580C4473,
+  0xD9D0E1C0,0x8FFC75D6,0xCEFD9220,0x07CE1E61,0xF84FA74F,
+  0xB2F377E8,0xE30CD707,0xDE794E3E,0xDB096B85,0x06052D11,
+  0x7DCA9C75,0xB73BCA77,0xF19BE385,0x9469BE68,0xCEE12B50,
+  0xD0842EDF,0xF78D7337,0x7F8D09B8,0x9959A6F0,0xF8982F00,
+  0xF6BB7378,0x424BD2D2,0x4D8FB4C1,0xFDA83190}
+local dialogue,consumed,keyboard_focus=false,false,false
+local selected_car=nil
+local function stock_index(model)
+  if not model then return nil end
+  for i,car in ipairs(stock) do if car.model~="" and car.model==model then return i end end
+  return nil
+end
+function M.tick(dt,position,busy,car_model)
+  local pad=vise.input.pad_connected()
+  local lt=if pad then vise.input.pad_axis("LT")>0.65 else keyboard_focus
+  local target=stock_index(car_model)
+  local eligible=target~=nil and near(position)
+  was_near=eligible
+  if opened then
+    for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
+    local back=if pad then vise.input.pad_just_pressed("B") else vise.input.just_pressed("ESCAPE")
+    if back then opened=false;release=0.25;return false end
+    local left=if pad then vise.input.pad_just_pressed("DPAD_LEFT") else vise.input.just_pressed("LEFT")
+    local right=if pad then vise.input.pad_just_pressed("DPAD_RIGHT") else vise.input.just_pressed("RIGHT")
+    local up=if pad then vise.input.pad_just_pressed("DPAD_UP") else vise.input.just_pressed("UP")
+    local down=if pad then vise.input.pad_just_pressed("DPAD_DOWN") else vise.input.just_pressed("DOWN")
+    if left or up then index=(index-2)%#stock+1 end
+    if right or down then index=index%#stock+1 end
+    return true
+  end
+  release=math.max(0,release-(dt or 1/30))
+  if not pad and vise.input.just_pressed("F7") and eligible and not busy then keyboard_focus=not keyboard_focus end
+  if pad then keyboard_focus=false end
+  lt=if pad then lt else keyboard_focus
+  if not lt then consumed=false end
+  dialogue=eligible and not busy and not consumed and lt and release<=0
+  if dialogue then
+    selected_car=target
+    for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
+    local accept=if pad then vise.input.pad_just_pressed("A") else vise.input.just_pressed("ENTER")
+    if accept then
+      consumed=true
+      dialogue=false
+      keyboard_focus=false
+      opened=true
+      index=target or 1
+      return true
+    end
+  end
+  return false
+end
+function M.close() opened=false;dialogue=false;consumed=false;keyboard_focus=false;was_near=false end
+local function rect(x,y,w,h,r,g,b,a,round)
+  vise.ui.draw_rect(x,y,w,h,r,g,b,a,round or 0)
+end
+local hud_font=nil
+local function text(x,y,t,r,g,b,font)
+  vise.ui.draw_text(x,y,t,r or 1,g or 1,b or 1,1,font or hud_font)
+end
+local function money(n)
+  local s=tostring(n)
+  return "$ "..(s:reverse():gsub("(%d%d%d)","%1 "):reverse():gsub("^ ",""))
+end
+vise.ui.on_hud(function()
+  local vw,vh=vise.ui.viewport_size()
+  if not vw or not vh or vw<=0 or vh<=0 then return end
+  local ui_scale=math.min(vw/1920,vh/1080)
+  hud_font=vise.ui.load_font("autolust/fonts/CondensedBold.ttf",math.clamp(math.floor(22*ui_scale+0.5),12,48))
+  if not opened then
+    if dialogue and selected_car then
+      local x,y=vw-355,vh-138
+      rect(x,y,325,108,0.035,0.055,0.10,0.96,10)
+      text(x+16,y+11,"MARLIN MOTORS",0.98,0.55,0.71)
+      rect(x+12,y+36,300,26,0.24,0.17,0.24,1,3)
+      rect(x+12,y+36,3,26,1,0.47,0.66,1,1)
+      text(x+20,y+39,"PRZEGLĄDAJ KATALOG",1,0.57,0.72)
+      text(x+16,y+63,stock[selected_car].name,0.72,0.78,0.86)
+      text(x+16,y+83,if vise.input.pad_connected() then "A / Cross - wybierz" else "Enter - wybierz",0.72,0.78,0.86)
+    elseif was_near then
+      local x,y=vw-355,vh-75
+      rect(x,y,325,40,0.035,0.055,0.10,0.92,8)
+      text(x+14,y+11,if vise.input.pad_connected() then "Przytrzymaj LT / L2 - oferta auta" else "F7 - oferta auta",0.98,0.55,0.71)
+    end
+    return
+  end
+  local car=stock[index]
+  if not car then return end
+  local scale=math.min(vw/1920,vh/1080)
+  local w,h=math.min(vw,1920*scale),math.min(vh,1080*scale)
+  local x,y=(vw-w)/2,(vh-h)/2
+  local function R(a,b,c,d,r,g,bl,alpha,round)
+    rect(x+a*scale,y+b*scale,c*scale,d*scale,r,g,bl,alpha,(round or 0)*scale)
+  end
+  local font=vise.ui.load_font("autolust/fonts/CondensedBold.ttf",math.clamp(math.floor(22*scale+0.5),12,48))
+  local title=vise.ui.load_font("autolust/fonts/CondensedBold.ttf",math.clamp(math.floor(42*scale+0.5),18,80))
+  local function T(a,b,t,r,g,bl) text(x+a*scale,y+b*scale,t,r,g,bl,font) end
+  local function H(a,b,t,r,g,bl) text(x+a*scale,y+b*scale,t,r,g,bl,title) end
+  rect(0,0,vw,vh,0.08,0.10,0.15,0.99)
+  R(0,0,1920,8,1,0.47,0.66,1)
+  R(65,118,1790,2,0.16,0.34,0.42,1)
+  H(70,23,"MARLIN MOTORS",0.96,0.95,0.97)
+  T(70,72,"SALON SAMOCHODOWY  /  SOUTHSIDE",0.68,0.74,0.82)
+  T(1510,50,"OFERTA  /  "..string.format("%02d / %02d",index,#stock),0.96,0.95,0.97)
+  -- Main photograph fitted into a wide frame.
+  R(65,155,1130,600,0.07,0.11,0.17,1,16)
+  local iw,ih=1090*scale,500*scale
+  local ix,iy=x+85*scale,y+175*scale
+  local ratio=16/9
+  if iw/ih>ratio then iw=ih*ratio else ih=iw/ratio end
+  ix=x+(65+1130/2)*scale-iw/2
+  local ok=vise.ui.draw_image(car.image,ix,iy,iw,ih,1,1,1,1)
+  if not ok then T(100,400,"Zdjecie niedostepne",0.7,0.76,0.82) end
+  T(90,692,car.category.."  /  "..car.name,0.92,0.96,1)
+  R(65,775,1130,190,0.07,0.11,0.17,1,14)
+  T(90,795,car.name,1,1,1)
+  T(90,832,"CENA  /  "..money(car.price),0.98,0.55,0.71)
+  T(600,832,"MOC  /  "..tostring(car.hp).." KM",0.98,0.55,0.71)
+  T(90,882,"Dane i ceny orientacyjne oferty AutoLust.",0.72,0.78,0.86)
+  T(1235,155,"SAMOCHODY W SALONIE",0.96,0.95,0.97)
+  for i,v in ipairs(stock) do
+    local yy=195+(i-1)*108
+    if i==index then R(1235,yy,620,96,0.20,0.17,0.24,1,4)
+      R(1235,yy,5,96,1,0.47,0.66,1,2)
+    else R(1235,yy,620,96,0.12,0.14,0.19,1,4) end
+    T(1260,yy+17,string.format("%02d",i),0.98,0.55,0.71)
+    T(1320,yy+15,v.name,1,1,1)
+    T(1320,yy+49,v.category.."  /  "..money(v.price),0.72,0.78,0.86)
+  end
+  R(65,993,1790,2,0.16,0.34,0.42,1)
+  T(70,1018,"D-PAD  /  wybor samochodu",0.72,0.78,0.86)
+  T(1510,1018,"B / Esc  /  zamknij",0.72,0.78,0.86)
+end)
+return M

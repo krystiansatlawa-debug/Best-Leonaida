@@ -2,6 +2,7 @@
 local C = require("autolust_catalog")
 local Specs = require("autolust_specs")
 local Showroom = require("autolust_showroom")
+local Marlin = require("autolust_marlin")
 local UI = require("game_ui")
 local map = UI.map
 local positions = vise.storage.get("autolust_positions") or {}
@@ -101,10 +102,13 @@ vise.on_tick(function(dt)
       if p then table.insert(areas,p) end
     end
   end
+  local marlin_position=coords(by_id.marlin)
   Showroom.tick(dt,areas)
+  Marlin.tick(dt,marlin_position,Showroom.is_busy(),Showroom.near_model())
   UI.update()
 end)
 vise.on_unload(function(reason)
+  Marlin.close()
   Showroom.close()
   if reason == "shutdown" then return end
   for id in pairs(markers) do remove(id) end
