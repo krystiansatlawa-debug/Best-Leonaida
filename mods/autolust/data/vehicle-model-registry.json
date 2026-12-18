@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "status": "pending_runtime_verification",
+  "version": 2,
+  "status": "runtime_lookup_required",
   "build": "1.0.2.1",
   "vehicles": [
     {
@@ -32,6 +32,15 @@
       "verified": false
     }
   ],
+  "runtime_lookup": {
+    "enabled": true,
+    "preferred_api": "vise.mm3_64",
+    "fallback_api": "vise.joaat",
+    "lookup_input": "game_model",
+    "verify_model_exists_before_spawn": true,
+    "write_back_verified_values": false,
+    "reason": "No authoritative public GTA VI 1.0.2.1 vehicle registry was found; do not ship invented hashes."
+  },
   "rules": {
     "spawn_unverified_models": false,
     "require_model_hash": true,
