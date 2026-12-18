@@ -261,4 +261,5 @@ function M.close()
 end
 function M.is_busy() return menu_owned or order~=nil or preview~=nil end
 function M.near_model() return if nearby and not M.is_busy() then nearby.model else nil end
+function M.near_offer() return nearby~=nil and nearby.purchasable==true and not M.is_busy() end
 return M

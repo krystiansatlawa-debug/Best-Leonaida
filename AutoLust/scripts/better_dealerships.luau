@@ -37,7 +37,7 @@ local function mark(s)
   if not p or markers[s.id] then return end
   local sprite = sprites[s.id]
   if not sprite then
-    sprite = map.sprite("autolust_"..s.id, {image="autolust/icons/"..s.id..".png", fit="contain", rim=0})
+    sprite = map.sprite("autolust_"..s.id, {image="autolust/icons/"..s.id..".png", frame="none"})
     if sprite then sprites[s.id] = sprite end
   end
   local style = styles[s.id]
@@ -109,7 +109,7 @@ vise.on_tick(function(dt)
   end
   local marlin_position=coords(by_id.marlin)
   Showroom.tick(dt,areas)
-  Marlin.tick(dt,marlin_position,Showroom.is_busy(),Showroom.near_model(),Seller.near())
+  Marlin.tick(dt,marlin_position,Showroom.is_busy(),Showroom.near_model(),Seller.near(),Showroom.near_offer())
   UI.update()
 end)
 vise.on_unload(function(reason)

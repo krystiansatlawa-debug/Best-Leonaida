@@ -24,10 +24,6 @@ for key, (color, symbol) in pins.items():
     def oval(a,c='#ffffff'): d.ellipse(box(a),fill=c)
     def rect(a,c='#ffffff',r=3): d.rounded_rectangle(box(a),radius=r*S,fill=c)
     dark='#202039'
-    poly([(35,82),(93,82),(64,126)],'#101322')
-    rect((7,5,121,99),'#101322',23)
-    rect((12,10,116,94),color,20)
-    rect((17,15,111,89),dark,16)
     if symbol=='diamond':
         poly([(36,43),(48,30),(80,30),(92,43),(64,73)])
         line([(36,43),(92,43)],dark,3);line([(48,30),(58,43),(64,73),(70,43),(80,30)],dark,3)
@@ -63,4 +59,10 @@ for key, (color, symbol) in pins.items():
         poly([(31,56),(97,56),(85,69),(45,69)])
         poly([(61,29),(61,52),(39,52)])
         poly([(67,31),(87,52),(67,52)])
+    # Cut out the dark fill used for details. Keep the artwork transparent.
+    pixels=im.load()
+    for yy in range(im.height):
+        for xx in range(im.width):
+            if pixels[xx,yy][:3]==(32,32,57):
+                pixels[xx,yy]=(0,0,0,0)
     im.resize((128,128),Image.Resampling.LANCZOS).save(out/(key+'.png'))

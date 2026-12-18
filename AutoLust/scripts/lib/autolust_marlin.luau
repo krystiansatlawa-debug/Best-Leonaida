@@ -36,17 +36,27 @@ local BLOCK={0x4CF871D0,0x0F39B3D4,0x972F8D1E,0xE8342FF2,0x580C4473,
 local dialogue,consumed,keyboard_focus=false,false,false
 local selected_car=nil
 local seller_action=false
+local view=stock
+local view_title="MARLIN MOTORS"
 local function stock_index(model)
   if not model then return nil end
   for i,car in ipairs(stock) do if car.model~="" and car.model==model then return i end end
   return nil
 end
-function M.tick(dt,position,busy,car_model,seller_near)
+function M.tick(dt,position,busy,car_model,seller_near,at_stand)
   local pad=vise.input.pad_connected()
   local lt=if pad then vise.input.pad_axis("LT")>0.65 else keyboard_focus
   local target=stock_index(car_model)
-  local eligible=near(position) and (target~=nil or seller_near==true)
-  seller_action=seller_near==true and near(position)
+  local car=nil
+  if car_model then
+    for _,g in ipairs(Gallery) do
+      if g.model==car_model then car=g;break end
+    end
+    if not car then car=require("autolust_specs")[car_model] end
+  end
+  local in_area=near(position)
+  local eligible=(car~=nil and (at_stand==true or in_area)) or seller_near==true
+  seller_action=seller_near==true
   was_near=eligible
   if opened then
     for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
@@ -56,8 +66,8 @@ function M.tick(dt,position,busy,car_model,seller_near)
     local right=if pad then vise.input.pad_just_pressed("DPAD_RIGHT") else vise.input.just_pressed("RIGHT")
     local up=if pad then vise.input.pad_just_pressed("DPAD_UP") else vise.input.just_pressed("UP")
     local down=if pad then vise.input.pad_just_pressed("DPAD_DOWN") else vise.input.just_pressed("DOWN")
-    if left or up then index=(index-2)%#stock+1 end
-    if right or down then index=index%#stock+1 end
+    if left or up then index=(index-2)%#view+1 end
+    if right or down then index=index%#view+1 end
     return true
   end
   release=math.max(0,release-(dt or 1/30))
@@ -67,7 +77,7 @@ function M.tick(dt,position,busy,car_model,seller_near)
   if not lt then consumed=false end
   dialogue=eligible and not busy and not consumed and lt and release<=0
   if dialogue then
-    selected_car=target
+    selected_car=car
     for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
     local accept=if pad then vise.input.pad_just_pressed("A") else vise.input.just_pressed("ENTER")
     if accept then
@@ -75,13 +85,15 @@ function M.tick(dt,position,busy,car_model,seller_near)
       dialogue=false
       keyboard_focus=false
       opened=true
-      index=target or 1
+      view=if seller_action then stock elseif car then {car} else stock
+      view_title=if in_area or seller_action then "MARLIN MOTORS" else "AUTOLUST"
+      index=1
       return true
     end
   end
   return false
 end
-function M.close() opened=false;dialogue=false;consumed=false;keyboard_focus=false;was_near=false end
+function M.close() view=stock;opened=false;dialogue=false;consumed=false;keyboard_focus=false;was_near=false end
 local function rect(x,y,w,h,r,g,b,a,round)
   vise.ui.draw_rect(x,y,w,h,r,g,b,a,round or 0)
 end
@@ -126,7 +138,7 @@ vise.ui.on_hud(function()
     end
     return
   end
-  local car=stock[index]
+  local car=view[index]
   if not car then return end
   local scale=math.min(vw/1920,vh/1080)
   local w,h=math.min(vw,1920*scale),math.min(vh,1080*scale)
@@ -141,9 +153,9 @@ vise.ui.on_hud(function()
   rect(0,0,vw,vh,0.08,0.10,0.15,0.99)
   R(0,0,1920,8,1,0.47,0.66,1)
   R(65,118,1790,2,0.16,0.34,0.42,1)
-  H(70,23,"MARLIN MOTORS",0.96,0.95,0.97)
-  T(70,72,"SALON SAMOCHODOWY  /  SOUTHSIDE",0.68,0.74,0.82)
-  T(1510,50,"OFERTA  /  "..string.format("%02d / %02d",index,#stock),0.96,0.95,0.97)
+  H(70,23,view_title,0.96,0.95,0.97)
+  T(70,72,if view_title=="MARLIN MOTORS" then "SALON SAMOCHODOWY  /  SOUTHSIDE" else "OFERTA SAMOCHODU",0.68,0.74,0.82)
+  T(1510,50,"OFERTA  /  "..string.format("%02d / %02d",index,#view),0.96,0.95,0.97)
   -- Main photograph fitted into a wide frame.
   R(65,155,1130,600,0.13,0.15,0.20,1,0)
   local iw,ih=1090*scale,500*scale
@@ -151,7 +163,7 @@ vise.ui.on_hud(function()
   local ratio=16/9
   if iw/ih>ratio then iw=ih*ratio else ih=iw/ratio end
   ix=x+(65+1130/2)*scale-iw/2
-  local ok=vise.ui.draw_image(car.image,ix,iy,iw,ih,1,1,1,1)
+  local ok=car.image and vise.ui.draw_image(car.image,ix,iy,iw,ih,1,1,1,1)
   if not ok then T(100,400,"Zdjecie niedostepne",0.7,0.76,0.82) end
   T(90,692,car.category.."  /  "..car.name,0.92,0.96,1)
   R(65,775,1130,190,0.13,0.15,0.20,1,0)
@@ -160,7 +172,7 @@ vise.ui.on_hud(function()
   T(600,832,"MOC  /  "..tostring(car.hp).." KM",0.98,0.55,0.71)
   T(90,882,"Dane i ceny orientacyjne oferty AutoLust.",0.72,0.78,0.86)
   T(1235,155,"SAMOCHODY W SALONIE",0.96,0.95,0.97)
-  for i,v in ipairs(stock) do
+  for i,v in ipairs(view) do
     local yy=195+(i-1)*108
     if i==index then R(1235,yy,620,96,0.20,0.17,0.24,1,4)
       R(1235,yy,5,96,1,0.47,0.66,1,2)
