@@ -35,6 +35,7 @@ jobs:
           set -euo pipefail
           rm -rf package Better-Vice-City-VODKA.zip
           mkdir -p package/VODKA/mods package/VODKA/scripts
+          mkdir -p package/VODKA/mods/best-leonaida.autolust/scripts/phone_kit/apps/autolust
           
           # Better Vice City / AutoLust runtime
           mkdir -p package/VODKA/scripts/phone_kit/apps/autolust
@@ -42,7 +43,8 @@ jobs:
           cp -r mods/autolust/data package/VODKA/scripts/autolust_data
           cp -r mods/autolust/assets package/VODKA/scripts/autolust_assets
           cp mods/autolust/CLEAN-OLD-AUTOLUST.cmd package/VODKA/
-          cp -r mods/autolust/scripts/phone_kit/apps/autolust/. package/VODKA/scripts/phone_kit/apps/autolust/
+          cp mods/autolust/mod.json package/VODKA/mods/best-leonaida.autolust/
+          cp -r mods/autolust/scripts/phone_kit/apps/autolust/. package/VODKA/mods/best-leonaida.autolust/scripts/phone_kit/apps/autolust/
           
           # Phone Kit only; VISE and Kerosene are not bundled
           unzip -q third-party/phone-kit/dazacode.phone-kit-0.3.0.zip -d package/VODKA/mods/
