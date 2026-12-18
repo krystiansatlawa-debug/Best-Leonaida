@@ -51,3 +51,13 @@ Automatyczna rejestracja i trwałe przypisanie do Jasona pozostają niezaimpleme
 Jeśli używasz Real Garages VI, rejestrację wykonaj w Sunshine zgodnie z zasadami
 tego moda, na posiadanym parkingu. Integracja z grą nie została sprawdzona.
 Nie uruchamiaj równolegle innego skryptu zakupu dla tych samych stanowisk.
+
+## Podpowiedź przy samochodzie
+
+Po podejściu do pojazdu w pobliżu skonfigurowanego stanowiska lub salonu
+skrypt próbuje wyświetlić „Pokaz oferte samochodu”. Użyj przycisku wskazanego
+przez grę, także na kontrolerze. Dane i ceny są orientacyjne. Dla nieznanych
+modeli menu informuje o braku danych. Zakup jest dostępny wyłącznie przy
+stanowisku zgodnym z modelem i z konfiguracją dostawy. Poza stanowiskami
+nazwany salon wymaga zapisania pozycji w aplikacji. Weryfikacja w grze
+pozostaje konieczna.

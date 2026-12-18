@@ -94,7 +94,14 @@ vise.on_tick(function(dt)
       for _, s in ipairs(group) do pcall(mark, s) end
     end
   end
-  Showroom.tick(dt)
+  local areas = {}
+  for _,group in ipairs({C.shops,C.points}) do
+    for _,shop in ipairs(group) do
+      local p=coords(shop)
+      if p then table.insert(areas,p) end
+    end
+  end
+  Showroom.tick(dt,areas)
   UI.update()
 end)
 vise.on_unload(function(reason)

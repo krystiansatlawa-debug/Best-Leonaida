@@ -7,6 +7,7 @@ local M = {}
 local prompt, prompt_car, active, order = nil, nil, nil, nil
 local menu_owned = false
 local scan = 0
+local prompt_retry = 0
 local BANK = 0x545AA73A
 local hashes = {}
 local function n(name, sig, ...)
@@ -72,22 +73,31 @@ local function open_confirm(s,car)
 end
 local function open_details(s)
   local car=Specs[s.model]
-  if not car then hint("Brak danych tego modelu.");return end
-  local ok=UI.menu({
+  if not car then
+    local ok,err=UI.menu({{text="AutoLust | Pojazd",enabled=false},
+      {text="Brak danych katalogowych tego modelu.",enabled=false},"Zamknij"},
+      {highlight=3,on_cancel=close,on_select=close})
+    if ok then menu_owned=true;active=s
+    else close();vise.log("[AutoLust] menu: "..tostring(err)) end
+    return
+  end
+  local rows={
     {text=car.name,enabled=false},
     {text=car.category.." | "..tostring(car.hp).." KM",enabled=false},
     {text="Cena $ "..tostring(car.price),enabled=false},
-    "Opis pojazdu",
-    "Kup samochod",
-    "Zamknij"
-  },{highlight=5,on_cancel=close,on_select=function(i)
+    "Opis pojazdu"
+  }
+  if s.purchasable then table.insert(rows,"Kup samochod") end
+  table.insert(rows,"Zamknij")
+  local ok,err=UI.menu(rows,{highlight=4,on_cancel=close,on_select=function(i)
     close()
     if i==4 then
       hint(car.description)
       open_details(s)
-    elseif i==5 then open_confirm(s,car) end
+    elseif i==5 and s.purchasable then open_confirm(s,car) end
   end})
-  if ok then menu_owned=true;active=s else close();hint("Menu niedostepne.") end
+  if ok then menu_owned=true;active=s
+  else close();vise.log("[AutoLust] menu: "..tostring(err));hint("Menu niedostepne.") end
 end
 local function occupied(s)
   for _,flags in ipairs({70,0}) do
@@ -132,21 +142,43 @@ local function advance(dt)
     finish("Zakup potwierdzony. Rejestracje wykonaj w Sunshine, jesli masz aktywny parking.")
   end
 end
-local function find(p)
-  local best,handle,limit=nil,nil,5
+-- Match the vehicle the player is actually beside. The reference stands only
+-- define showroom areas and, when matched closely, delivery settings.
+local by_hash = {}
+for id in pairs(Specs) do
+  local h=model(id)
+  if h then by_hash[string.upper(tostring(h))]=id end
+end
+local function find(p, areas)
+  local near_area=false
   for _,s in ipairs(C.stands) do
-    local d=dist(p.x,p.y,p.z,s.x,s.y,s.z)
-    if d<limit and Specs[s.model] then
-      local h=model(s.model)
-      if h then
-        local v=nearest(s.x,s.y,s.z,s.radius or 2.3,h,70) or nearest(s.x,s.y,s.z,s.radius or 2.3,h,0)
-        if v then best,handle,limit=s,v,d end
-      end
+    if dist(p.x,p.y,p.z,s.x,s.y,s.z)<35 then near_area=true;break end
+  end
+  if not near_area then
+    for _,a in ipairs(areas or {}) do
+      if dist(p.x,p.y,p.z,a.x,a.y,a.z)<55 then near_area=true;break end
     end
   end
-  return best,handle
+  if not near_area then return nil,nil end
+  local v=nearest(p.x,p.y,p.z,4.5,0,70) or nearest(p.x,p.y,p.z,4.5,0,0)
+  if not v then return nil,nil end
+  local hash=n("ENTITY::GET_ENTITY_MODEL","h->u64",v)
+  local id=hash and by_hash[string.upper(tostring(hash))]
+  if not id then return {model=false,purchasable=false},v end
+  local best,limit=nil,8
+  for _,s in ipairs(C.stands) do
+    local d=dist(p.x,p.y,p.z,s.x,s.y,s.z)
+    if s.model==id and d<limit then best,limit=s,d end
+  end
+  if best then
+    local offer=table.clone(best)
+    offer.purchasable=true
+    return offer,v
+  end
+  return {model=id,purchasable=false},v
 end
-local function tick(dt)
+local function tick(dt,areas)
+  prompt_retry=math.max(0,prompt_retry-dt)
   advance(dt)
   if menu_owned and not UI.is_menu_open() then close() end
   if order or menu_owned then clear_prompt();return end
@@ -155,11 +187,13 @@ local function tick(dt)
     scan=0.25
     local p=me()
     local s,v=nil,nil
-    if p and type(p.x)=="number" and type(p.y)=="number" and type(p.z)=="number" then s,v=find(p) end
+    if p and type(p.x)=="number" and type(p.y)=="number" and type(p.z)=="number" then s,v=find(p,areas) end
     if prompt and (v~=prompt_car or not Prompt.exists(prompt)) then clear_prompt() end
-    if s and v and not prompt then
-      prompt=Prompt.on(v,"AutoLust - szczegoly",0,0,1.1)
-      if prompt then prompt_car=v end
+    if s and v and not prompt and prompt_retry<=0 then
+      local why
+      prompt,why=Prompt.on(v,"Pokaz oferte samochodu",0,0,1.1)
+      if prompt then prompt_car=v
+      else prompt_retry=10;vise.log("[AutoLust] prompt: "..tostring(why)) end
     end
     active=s
   end
@@ -169,8 +203,8 @@ local function tick(dt)
     open_details(s)
   end
 end
-function M.tick(dt)
-  local ok,err=pcall(tick,dt or 1/30)
+function M.tick(dt,areas)
+  local ok,err=pcall(tick,dt or 1/30,areas)
   if not ok then
     vise.log("[AutoLust showroom] "..tostring(err))
     clear_prompt()

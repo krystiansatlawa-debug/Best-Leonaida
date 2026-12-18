@@ -34,4 +34,20 @@ for _, g in ipairs(groups) do
       category=g[1], price=g[2], hp=g[3], description=descriptions[g[1]] or ""}
   end
 end
+-- Models referenced by the physical showroom configuration.
+local extra = {
+  reblagts={"Luksus",510000,390,"reblagts"},
+  banshee={"Sport",325000,480,"Bravado Banshee"},
+  neon={"Sport",325000,480,"Pfister Neon"},
+  vectre={"Sport",325000,480,"vectre"},
+  greta={"Codzienne",95000,180,"greta"},
+  xls={"SUV",280000,350,"Benefactor XLS"},
+  montagne={"SUV",280000,350,"montagne"},
+}
+for id, g in pairs(extra) do
+  if not M[id] then
+    M[id] = {id=id, name=g[4], category=g[1], price=g[2], hp=g[3],
+      description=descriptions[g[1]] or ""}
+  end
+end
 return M
