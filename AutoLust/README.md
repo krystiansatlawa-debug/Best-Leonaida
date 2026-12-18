@@ -37,3 +37,17 @@ moda. Bez przypisania można wybrać punkt ręcznie. Przypisania wymagają
 sprawdzenia w grze. Ikony mapy mają różne symbole i etykiety AutoLust.
 Własne ikony wymagają obsługi map.sprite i map.style w VISE. W razie braku
 obsługi skrypt próbuje utworzyć zwykły znacznik z nazwą.
+
+## Interakcja przy aucie (wersja eksperymentalna)
+
+Skrypt szuka istniejącego pojazdu zgodnego z modelem i pozycją stanowiska
+w konfiguracji. Podejdź do takiego auta i użyj wskazanej interakcji. Menu
+pokazuje cenę, moc, opis i potwierdzenie zakupu. Dostawa wymaga wolnego
+miejsca z konfiguracji i dostępnego salda bankowego. Płatność następuje po
+odnalezieniu dostarczonego pojazdu. Przy błędzie dostawy sprawdź saldo i miejsce
+dostawy przed ponowieniem. Skrypt nie tworzy aut wystawowych.
+
+Automatyczna rejestracja i trwałe przypisanie do Jasona pozostają niezaimplementowane.
+Jeśli używasz Real Garages VI, rejestrację wykonaj w Sunshine zgodnie z zasadami
+tego moda, na posiadanym parkingu. Integracja z grą nie została sprawdzona.
+Nie uruchamiaj równolegle innego skryptu zakupu dla tych samych stanowisk.

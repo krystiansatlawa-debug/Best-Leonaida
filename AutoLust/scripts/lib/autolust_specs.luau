@@ -20,7 +20,7 @@ local descriptions = {
   Codzienne="Praktyczny samochód do codziennych przejazdów po Leonidzie.",
 }
 local names = {
-  zorrusso="Granforma Zorrusso", furia="Piccia Furia", italirsx="Grotti Itali RSX",
+  zorrusso="Pegassi Zorrusso", furia="Grotti Furia", italirsx="Grotti Itali RSX",
   comet7="Pfister Comet S2", cypher="Übermacht Cypher", allander="Imponte Allander",
   baller2="Gallivanter Baller", baller8="Gallivanter Baller ST-D", jubilee="Enus Jubilee",
   paragon="Enus Paragon", dominator="Vapid Dominator", aleutian="Mammoth Aleutian",

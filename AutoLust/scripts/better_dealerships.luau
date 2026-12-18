@@ -1,6 +1,7 @@
 -- AutoLust catalogue, navigation and per-showroom map markers.
 local C = require("autolust_catalog")
 local Specs = require("autolust_specs")
+local Showroom = require("autolust_showroom")
 local UI = require("game_ui")
 local map = UI.map
 local positions = vise.storage.get("autolust_positions") or {}
@@ -93,9 +94,11 @@ vise.on_tick(function(dt)
       for _, s in ipairs(group) do pcall(mark, s) end
     end
   end
+  Showroom.tick(dt)
   UI.update()
 end)
 vise.on_unload(function(reason)
+  Showroom.close()
   if reason == "shutdown" then return end
   for id in pairs(markers) do remove(id) end
   for id in pairs(styles) do pcall(map.remove_style, "autolust_"..id) end
