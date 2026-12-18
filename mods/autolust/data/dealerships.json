@@ -1,42 +1,67 @@
 {
-  "version": 1,
+  "version": 2,
   "source": "existing_in_game_dealerships",
+  "runtime_locator": {
+    "strategy": "world_poi_lookup",
+    "require_existing_location": true,
+    "require_ground_position": true,
+    "require_npc_or_vehicle_interaction_anchor": true,
+    "fallback": "disable_marker_and_log"
+  },
   "dealerships": [
     {
       "id": "budget",
       "label": "AutoLust City",
+      "world_poi_query": "car dealership compact used",
       "classes": ["Compact", "Sedan", "Used"],
-      "price_range": [8000, 45000]
+      "price_range": [8000, 45000],
+      "marker_icon": "car_dealership",
+      "position": null
     },
     {
       "id": "family",
       "label": "AutoLust Family",
+      "world_poi_query": "car dealership family",
       "classes": ["Sedan", "SUV", "Van"],
-      "price_range": [25000, 95000]
+      "price_range": [25000, 95000],
+      "marker_icon": "car_dealership",
+      "position": null
     },
     {
       "id": "sport",
       "label": "AutoLust Sport",
+      "world_poi_query": "car dealership sport",
       "classes": ["Sports", "Super"],
-      "price_range": [75000, 650000]
+      "price_range": [75000, 650000],
+      "marker_icon": "car_dealership",
+      "position": null
     },
     {
       "id": "luxury",
       "label": "AutoLust Luxury",
+      "world_poi_query": "car dealership luxury",
       "classes": ["Luxury", "Executive"],
-      "price_range": [120000, 900000]
+      "price_range": [120000, 900000],
+      "marker_icon": "car_dealership",
+      "position": null
     },
     {
       "id": "offroad",
       "label": "AutoLust Off-Road",
+      "world_poi_query": "car dealership off road",
       "classes": ["SUV", "Pickup", "Off-Road"],
-      "price_range": [45000, 220000]
+      "price_range": [45000, 220000],
+      "marker_icon": "car_dealership",
+      "position": null
     },
     {
       "id": "marine",
       "label": "AutoLust Marine",
+      "world_poi_query": "Brian's Marina",
       "classes": ["Boat", "Yacht"],
-      "price_range": [60000, 2500000]
+      "price_range": [60000, 2500000],
+      "marker_icon": "marina",
+      "position": null
     }
   ]
 }
