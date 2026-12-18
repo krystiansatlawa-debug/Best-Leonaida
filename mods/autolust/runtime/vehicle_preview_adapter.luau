@@ -12,7 +12,9 @@ Preview.config = {
 }
 
 local function log(message)
-    print("[AutoLust][Preview] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust][Preview] " .. message)
+    end
 end
 
 function Preview.can_preview()
@@ -24,23 +26,30 @@ end
 function Preview.open(vehicle_id, customization)
     if not Preview.can_preview() then
         log("Podgląd pojazdu jest jeszcze wyłączony.")
-        return false
+        return {
+            ok = false,
+            code = "FEATURE_DISABLED",
+            message = "Podgląd pojazdu jest wyłączony.",
+        }
     end
 
     if vehicle_id == nil then
-        log("Brak identyfikatora pojazdu.")
-        return false
+        return {
+            ok = false,
+            code = "INVALID_INPUT",
+            message = "Brak identyfikatora pojazdu.",
+        }
     end
 
-    -- TODO: użyć tymczasowego spawnu VISE.
-    -- TODO: zastosować wyłącznie kosmetyczne ustawienia podglądu.
-    -- TODO: usunąć pojazd przy zamknięciu ekranu.
-    return false
+    return {
+        ok = false,
+        code = "API_UNAVAILABLE",
+        message = "Brak potwierdzonego tymczasowego spawnu VISE.",
+    }
 end
 
 function Preview.close()
     if Preview.config.delete_on_close then
-        -- TODO: usunąć wyłącznie tymczasowy pojazd AutoLust.
         log("Zamykanie podglądu bez zapisu pojazdu.")
     end
 end
