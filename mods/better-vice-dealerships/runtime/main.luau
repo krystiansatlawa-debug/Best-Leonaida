@@ -45,7 +45,7 @@ local function handle(c)
     reply(c.id, true, status())
     return
   end
-  if c.fn == "bvc.buy" then
+  if c.fn == "bvc.register" then\n    local ok, why = Garage.request_registration(c.id)\n    reply(c.id, ok, if ok then "Podejdź autem do wolnego miejsca w garażu Sunshine i potwierdź rejestrację." else tostring(why))\n    return\n  end\n  if c.fn == "bvc.buy" then
     local wanted
     for _, car in ipairs(cars) do if car.id == tostring(c.args and c.args[1]) then wanted=car end end
     local dealer = dealer_for(tostring(c.args and c.args[2])) or Dealers.dealers[1]
