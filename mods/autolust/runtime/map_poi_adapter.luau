@@ -14,7 +14,9 @@ MapPOI.config = {
 }
 
 local function log(message)
-    print("[AutoLust][Map] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust][Map] " .. message)
+    end
 end
 
 function MapPOI.register_test_marker()
@@ -28,11 +30,7 @@ function MapPOI.register_test_marker()
         return false
     end
 
-    -- TODO: podłączyć vise.gameui GameUI.map.
-    -- TODO: podać prawdziwe współrzędne istniejącego salonu.
-    -- TODO: użyć własnego identyfikatora, aby nie nadpisać mapy gry.
-
-    log("Marker testowy przygotowany, ale oczekuje na API VISE.")
+    log("Marker testowy oczekuje na potwierdzone API VISE.")
     return false
 end
 
@@ -42,7 +40,6 @@ function MapPOI.remove_own_markers()
         return false
     end
 
-    -- TODO: usuwać wyłącznie markery z prefiksem best_leonaida.autolust.
     log("Sprzątanie markerów AutoLust oczekuje na API VISE.")
     return false
 end
