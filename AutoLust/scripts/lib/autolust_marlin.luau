@@ -38,6 +38,32 @@ local selected_car=nil
 local seller_action=false
 local view=stock
 local view_title="MARLIN MOTORS"
+-- Native context prompt; keep the existing HUD as fallback when unavailable.
+local prompt=0
+local prompt_failed=false
+local function clear_prompt()
+  if prompt~=0 then call("HUD::_UI_PROMPT_DELETE","i32->",prompt);prompt=0 end
+  prompt_failed=false
+end
+local function native_prompt()
+  if prompt_failed then return false end
+  if prompt==0 then
+    local id=call("HUD::_UI_PROMPT_REGISTER_BEGIN","->i32")
+    if type(id)~="number" or id==0 then prompt_failed=true;return false end
+    prompt=id
+    call("HUD::_UI_PROMPT_SET_CONTROL_ACTION","i32,u32->",id,0xB73BCA77)
+    -- Use the game's existing localized Inspect label until custom text is verified.
+    call("0x62CFE87AB90C8339","i32,u32->",id,0x237B9D9D)
+    call("HUD::_UI_PROMPT_SET_STANDARD_MODE","i32,i32->",id,0)
+    call("HUD::_UI_PROMPT_REGISTER_END","i32->",id)
+    if call("HUD::_UI_PROMPT_IS_VALID","i32->b",id)~=true then
+      clear_prompt();prompt_failed=true;return false
+    end
+    call("HUD::_UI_PROMPT_SET_ENABLED","i32,b->",id,true)
+    call("HUD::_UI_PROMPT_SET_VISIBLE","i32,b->",id,true)
+  end
+  return call("HUD::_UI_PROMPT_IS_JUST_PRESSED","i32->b",prompt)==true
+end
 local function stock_index(model)
   if not model then return nil end
   for i,car in ipairs(stock) do if car.model~="" and car.model==model then return i end end
@@ -62,6 +88,7 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
   seller_action=seller_near==true
   was_near=eligible
   if opened then
+    clear_prompt()
     for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
     local back=if pad then vise.input.pad_just_pressed("B") else vise.input.just_pressed("ESCAPE")
     if back then opened=false;release=0.25;return false end
@@ -79,11 +106,14 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
   lt=if pad then lt else keyboard_focus
   if not lt then consumed=false end
   dialogue=eligible and not busy and not consumed and lt and release<=0
+  local native_accept=false
+  if dialogue and seller_action then native_accept=native_prompt() else clear_prompt() end
   if dialogue then
     selected_car=car
     for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
     local accept=if pad then vise.input.pad_just_pressed("A") else vise.input.just_pressed("ENTER")
-    if accept then
+    if accept or native_accept then
+      clear_prompt()
       consumed=true
       dialogue=false
       keyboard_focus=false
@@ -96,7 +126,7 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
   end
   return false
 end
-function M.close() view=stock;opened=false;dialogue=false;consumed=false;keyboard_focus=false;was_near=false end
+function M.close() clear_prompt();view=stock;opened=false;dialogue=false;consumed=false;keyboard_focus=false;was_near=false end
 local function rect(x,y,w,h,r,g,b,a,round)
   vise.ui.draw_rect(x,y,w,h,r,g,b,a,round or 0)
 end
