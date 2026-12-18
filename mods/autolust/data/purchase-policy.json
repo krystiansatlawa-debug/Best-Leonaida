@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "provider": "BuckMe",
+  "status": "disabled_until_vise_bridge",
+  "rules": {
+    "require_balance_readback": true,
+    "require_confirmation": true,
+    "require_exact_price": true,
+    "require_transaction_id": true,
+    "require_after_balance_readback": true,
+    "rollback_on_uncertain_result": true,
+    "never_retry_ambiguous_transaction": true
+  },
+  "flow": [
+    "select_vehicle",
+    "show_vehicle_details",
+    "read_balance",
+    "confirm_purchase",
+    "debit_buckme",
+    "verify_balance",
+    "save_vehicle",
+    "show_receipt"
+  ]
+}
