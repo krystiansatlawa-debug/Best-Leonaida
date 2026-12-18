@@ -30,6 +30,8 @@ jobs:
           cp mods/better-vice-dealerships/runtime/garage_handoff.luau package/VODKA/scripts/lib/bvc_garage.luau
           cp mods/better-vice-dealerships/scripts/phone_kit/apps/better_dealerships/* package/VODKA/scripts/phone_kit/apps/better_dealerships/
           cp mods/better-vice-dealerships/README.md package/VODKA/README-BETTER-DEALERSHIPS-REBUILD.md
+          cp -r mods/real-garages/scripts/. package/VODKA/scripts/
+          unzip -q third-party/phone-kit/dazacode.phone-kit-0.3.0.zip -d package/VODKA/mods/
           cd package/VODKA
           zip -qr ../../Better-Vice-Dealerships-Rebuild.zip .
       - uses: actions/upload-artifact@v4
