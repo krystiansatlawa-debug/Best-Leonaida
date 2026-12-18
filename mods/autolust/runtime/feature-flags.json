@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "environment": "test",
+  "features": {
+    "phone_app_manifest": true,
+    "phone_app_runtime_registration": false,
+    "static_catalogue": true,
+    "map_poi": false,
+    "showroom_prompt": false,
+    "controller_input": false,
+    "keyboard_input": false,
+    "vehicle_preview": false,
+    "customization": false,
+    "buckme_balance": false,
+    "purchase": false,
+    "delivery": false,
+    "vehicle_spawn": false,
+    "ownership_save": false
+  },
+  "activation_order": [
+    "phone_app_runtime_registration",
+    "map_poi",
+    "showroom_prompt",
+    "controller_input",
+    "keyboard_input",
+    "vehicle_preview",
+    "customization",
+    "buckme_balance",
+    "purchase",
+    "delivery",
+    "vehicle_spawn",
+    "ownership_save"
+  ],
+  "safety": {
+    "allow_unknown_features": false,
+    "fail_closed": true
+  }
+}
