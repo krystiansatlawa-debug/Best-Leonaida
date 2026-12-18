@@ -1,11 +1,13 @@
 {
-  "version": 1,
+  "version": 2,
   "currency": "BuckMe",
   "vehicles": [
     {
       "id": "autolust_sentinel",
-      "name": "Sentinel",
-      "class": "Sedan",
+      "name": "Sentinel (1985)",
+      "game_model": "sentinelclassic2",
+      "model_hash": "0x4956E53AFB9AE09A",
+      "class": "Sports Classics",
       "price": 28500,
       "top_speed": 178,
       "acceleration": 6.8,
@@ -14,8 +16,10 @@
     },
     {
       "id": "autolust_vortex",
-      "name": "Vortex",
-      "class": "Sports",
+      "name": "Tempesta",
+      "game_model": "tempesta",
+      "model_hash": "0xC5DFEB180225A12A",
+      "class": "Super",
       "price": 92500,
       "top_speed": 238,
       "acceleration": 3.9,
@@ -24,22 +28,26 @@
     },
     {
       "id": "autolust_ranger",
-      "name": "Ranger",
-      "class": "SUV",
-      "price": 67500,
-      "top_speed": 198,
-      "acceleration": 5.7,
-      "seats": 5,
+      "name": "Furia",
+      "game_model": "furia",
+      "model_hash": "0x53A3F4AE497E0C3B",
+      "class": "Super",
+      "price": 115000,
+      "top_speed": 240,
+      "acceleration": 3.7,
+      "seats": 2,
       "available": true
     },
     {
       "id": "autolust_mariner",
-      "name": "Mariner",
-      "class": "Luxury",
+      "name": "Zorrusso",
+      "game_model": "zorrusso",
+      "model_hash": "0xE2DB600C92AC9F01",
+      "class": "Super",
       "price": 156000,
-      "top_speed": 221,
-      "acceleration": 4.8,
-      "seats": 4,
+      "top_speed": 235,
+      "acceleration": 3.8,
+      "seats": 2,
       "available": true
     }
   ]
