@@ -41,7 +41,9 @@ jobs:
           mkdir -p package/VODKA/scripts/phone_kit/apps/autolust
           cp mods/autolust/runtime/autolust_runtime.luau package/VODKA/scripts/
           cp -r mods/autolust/data package/VODKA/scripts/autolust_data
+          mkdir -p package/VODKA/scripts/autolust
           cp -r mods/autolust/assets package/VODKA/scripts/autolust_assets
+          cp mods/autolust/assets/autolust-icon.png package/VODKA/scripts/autolust/icon.png
           cp mods/autolust/CLEAN-OLD-AUTOLUST.cmd package/VODKA/
           cp mods/autolust/mod.json package/VODKA/mods/best-leonaida.autolust/
           cp -r mods/autolust/scripts/phone_kit/apps/autolust/. package/VODKA/mods/best-leonaida.autolust/scripts/phone_kit/apps/autolust/
