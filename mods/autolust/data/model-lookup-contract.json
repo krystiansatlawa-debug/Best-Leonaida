@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "module": "model_lookup_adapter.luau",
+  "load_before": [
+    "vehicle_preview_adapter.luau",
+    "purchase_adapter.luau",
+    "delivery_adapter.luau",
+    "ownership_adapter.luau"
+  ],
+  "required_flow": [
+    "resolve_game_model",
+    "calculate_model_hash",
+    "check_model_exists",
+    "mark_verified",
+    "allow_preview_or_purchase"
+  ],
+  "failure_behavior": {
+    "missing_model_name": "MODEL_NAME_REQUIRED",
+    "missing_hash_api": "MODEL_HASH_UNAVAILABLE",
+    "missing_exists_check": "MODEL_EXISTS_CHECK_REQUIRED",
+    "unknown_model": "MODEL_NOT_VERIFIED_IN_RUNTIME",
+    "action": "block_and_log"
+  },
+  "do_not": [
+    "invent_vehicle_hashes",
+    "spawn_unverified_models",
+    "save_unverified_ownership"
+  ]
+}
