@@ -1,11 +1,24 @@
--- AutoLust BuckMe payment bridge.
--- Payment remains blocked unless the real BuckMe API confirms every step.
+-- AutoLust BuckMe bridge.
+-- Payment flow follows the confirmed Brian's Marina pattern:
+-- preview price -> confirm -> debit active account -> receipt -> ownership.
 
 local M = {
   pending = {}
 }
 
-local function call(api, name, ...)
+local function export_call(name, ...)
+  local exports = vise.exports
+  if type(exports) ~= "table" or type(exports.call) ~= "function" then
+    return nil
+  end
+  local ok, value = pcall(exports.call, name, ...)
+  if ok then
+    return value
+  end
+  return nil
+end
+
+local function fallback_call(api, name, ...)
   local fn = api and api[name]
   if type(fn) ~= "function" then
     return nil
@@ -15,6 +28,26 @@ local function call(api, name, ...)
     return value
   end
   return nil
+end
+
+local function balance(player_id)
+  local value = export_call("buckme.balance", player_id)
+  if type(value) == "number" then
+    return value
+  end
+
+  local buckme = vise.gameui and vise.gameui.buckme
+  return fallback_call(buckme, "balance", player_id)
+end
+
+local function debit(player_id, amount, transaction_key)
+  local receipt = export_call("buckme.debit", player_id, amount, transaction_key)
+  if receipt ~= nil then
+    return receipt
+  end
+
+  local buckme = vise.gameui and vise.gameui.buckme
+  return fallback_call(buckme, "debit", player_id, amount, transaction_key)
 end
 
 function M.purchase(request)
@@ -30,36 +63,38 @@ function M.purchase(request)
     return { ok = false, code = "PAYMENT_ALREADY_PENDING" }
   end
 
-  local buckme = vise.gameui and vise.gameui.buckme
-  local balance_before = call(buckme, "balance", request.player_id)
-
-  if type(balance_before) ~= "number" then
-    return { ok = false, code = "BUCKME_API_UNAVAILABLE" }
+  local before = balance(request.player_id)
+  if type(before) ~= "number" then
+    return { ok = false, code = "BUCKME_BALANCE_UNAVAILABLE" }
   end
 
-  if balance_before < request.amount then
-    return { ok = false, code = "INSUFFICIENT_FUNDS", balance = balance_before }
+  if before < request.amount then
+    return { ok = false, code = "INSUFFICIENT_FUNDS", balance = before }
   end
 
   M.pending[request.transaction_key] = true
-  local receipt = call(buckme, "debit", request.player_id, request.amount, request.transaction_key)
+  local receipt = debit(request.player_id, request.amount, request.transaction_key)
   M.pending[request.transaction_key] = nil
 
   if type(receipt) ~= "table" or receipt.success ~= true or receipt.transaction_id == nil then
     return { ok = false, code = "PAYMENT_NOT_CONFIRMED" }
   end
 
-  local balance_after = call(buckme, "balance", request.player_id)
-  if type(balance_after) ~= "number" then
-    return { ok = false, code = "BALANCE_READBACK_FAILED", transaction_id = receipt.transaction_id }
+  local after = balance(request.player_id)
+  if type(after) ~= "number" then
+    return {
+      ok = false,
+      code = "BALANCE_READBACK_FAILED",
+      transaction_id = receipt.transaction_id
+    }
   end
 
   return {
     ok = true,
     code = "PAYMENT_CONFIRMED",
     transaction_id = receipt.transaction_id,
-    balance_before = balance_before,
-    balance_after = balance_after
+    balance_before = before,
+    balance_after = after
   }
 end
 
