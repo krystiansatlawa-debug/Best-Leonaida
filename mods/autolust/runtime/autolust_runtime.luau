@@ -11,6 +11,7 @@ Runtime.features = {
     controller_input = false,
     keyboard_input = false,
     static_catalogue = true,
+    buckme_balance = false,
     purchase = false,
     vehicle_spawn = false,
     ownership_save = false,
@@ -41,6 +42,7 @@ function Runtime.start()
     local interaction = load_module("showroom_interaction_adapter")
     local map = load_module("map_poi_adapter")
     local catalog = load_module("catalog_adapter")
+    local buckme = load_module("buckme_adapter")
 
     local started = false
 
@@ -52,6 +54,12 @@ function Runtime.start()
         log("Katalog statyczny AutoLust jest dostępny dla UI.")
     else
         log("Katalog AutoLust pozostaje niedostępny.")
+    end
+
+    if buckme and Runtime.features.buckme_balance and buckme.is_available() then
+        log("Most BuckMe jest aktywny.")
+    else
+        log("Most BuckMe pozostaje wyłączony.")
     end
 
     if Runtime.features.phone_app_runtime_registration
