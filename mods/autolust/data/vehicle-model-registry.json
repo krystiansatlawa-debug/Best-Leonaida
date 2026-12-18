@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "pending_runtime_verification",
+  "build": "1.0.2.1",
+  "vehicles": [
+    {
+      "catalog_id": "autolust_sentinel",
+      "display_name": "Sentinel",
+      "game_model": null,
+      "model_hash": null,
+      "verified": false
+    },
+    {
+      "catalog_id": "autolust_vortex",
+      "display_name": "Vortex",
+      "game_model": null,
+      "model_hash": null,
+      "verified": false
+    },
+    {
+      "catalog_id": "autolust_ranger",
+      "display_name": "Ranger",
+      "game_model": null,
+      "model_hash": null,
+      "verified": false
+    },
+    {
+      "catalog_id": "autolust_mariner",
+      "display_name": "Mariner",
+      "game_model": null,
+      "model_hash": null,
+      "verified": false
+    }
+  ],
+  "rules": {
+    "spawn_unverified_models": false,
+    "require_model_hash": true,
+    "require_model_exists_check": true,
+    "require_runtime_build_match": true
+  }
+}
