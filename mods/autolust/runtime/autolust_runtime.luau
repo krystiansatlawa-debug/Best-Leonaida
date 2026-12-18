@@ -19,7 +19,9 @@ Runtime.features = {
 }
 
 local function log(message)
-    print("[AutoLust][Runtime] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust][Runtime] " .. message)
+    end
 end
 
 local function load_module(name)
@@ -38,7 +40,7 @@ end
 function Runtime.start()
     log("Uruchamianie koordynatora AutoLust.")
 
-    local vise = load_module("vise_adapter")
+    local vise_adapter = load_module("vise_adapter")
     local phone = load_module("phone_app_adapter")
     local interaction = load_module("showroom_interaction_adapter")
     local map = load_module("map_poi_adapter")
@@ -48,8 +50,8 @@ function Runtime.start()
 
     local started = false
 
-    if vise and type(vise.start) == "function" then
-        started = vise.start() == true or started
+    if vise_adapter and type(vise_adapter.start) == "function" then
+        started = vise_adapter.start() == true or started
     end
 
     if catalog and Runtime.features.static_catalogue and catalog.is_available() then
