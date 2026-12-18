@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "mode": "smoke_test",
+  "enabled": true,
+  "test_scope": {
+    "single_dealership": "autolust_main",
+    "single_marker": true,
+    "single_prompt": true,
+    "catalogue": true,
+    "customization": false,
+    "buckme": false,
+    "purchase": false,
+    "vehicle_spawn": false,
+    "ownership_save": false
+  },
+  "input": {
+    "keyboard": "Q",
+    "controller": "RB"
+  },
+  "fallbacks": {
+    "unknown_map_api": "log_and_disable_marker",
+    "unknown_phone_api": "log_and_disable_phone_open",
+    "unknown_input_api": "log_and_disable_interaction"
+  },
+  "success_conditions": [
+    "mod loads without error",
+    "one AutoLust marker is registered or safely skipped",
+    "one showroom prompt is registered or safely skipped",
+    "no money is changed",
+    "no vehicle is spawned",
+    "no save data is changed"
+  ]
+}
