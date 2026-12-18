@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "supported_build": "1.0.2.1",
+  "balance": {
+    "source": "VISE::_GET_BANK_BALANCE",
+    "compat_alias": "VISE::_LX_BANK",
+    "status": "confirmed"
+  },
+  "debit": {
+    "source": "VISE money/bank service",
+    "status": "runtime_capability_required",
+    "must_confirm_receipt": true
+  },
+  "transaction_flow": [
+    "read_bank_balance_before",
+    "verify_sufficient_funds",
+    "request_bank_debit",
+    "require_transaction_id",
+    "read_bank_balance_after",
+    "save_receipt"
+  ],
+  "safety": {
+    "no_balance_read": "block",
+    "no_receipt": "block",
+    "duplicate_transaction_key": "block",
+    "negative_amount": "block"
+  },
+  "note": "The balance API is confirmed by VISE; debit remains capability-detected so AutoLust never guesses a native signature."
+}
