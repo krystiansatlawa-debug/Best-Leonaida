@@ -1,8 +1,10 @@
 -- AutoLust runtime entry point
--- Bezpieczny start moda przez jeden plik.
+-- Jeden bezpieczny punkt startowy dla VISE Luau.
 
 local function log(message)
-    print("[AutoLust][Main] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust][Main] " .. message)
+    end
 end
 
 local ok, runtime = pcall(function()
