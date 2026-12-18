@@ -53,6 +53,7 @@
       <p>Punkt dostawy: salon AutoLust lub garaż gracza</p>
       <button disabled>Wybierz dostawę</button>
     </section>
+    <p id="preview-status" class="pk-muted">Podgląd runtime: nieaktywny</p>
     <p class="pk-muted">Wersja demonstracyjna. BuckMe, zakup, spawn i zapis są wyłączone.</p>
   </main>
 
@@ -67,9 +68,35 @@
     const catalogue = document.querySelector("#catalogue");
     const details = document.querySelector("#details");
     const category = document.querySelector("#category");
+    const previewStatus = document.querySelector("#preview-status");
+    let activePreview = null;
 
     function money(value) {
       return "$" + value.toLocaleString("en-US");
+    }
+
+    async function requestPreview(vehicle) {
+      previewStatus.textContent = "Podgląd runtime: sprawdzanie modelu…";
+      const bridge = window.phoneKit?.autolust?.preview;
+      if (typeof bridge !== "function") {
+        previewStatus.textContent = "Podgląd runtime: VISE bridge niedostępny";
+        return;
+      }
+      try {
+        const result = await bridge({
+          catalog_id: "autolust_" + vehicle.name.toLowerCase(),
+          game_model: vehicle.gameModel || vehicle.name.toLowerCase(),
+          showroom_id: "autolust_default"
+        });
+        if (result?.code === "PREVIEW_ACTIVE") {
+          activePreview = result;
+          previewStatus.textContent = "Podgląd runtime: aktywny";
+        } else {
+          previewStatus.textContent = "Podgląd zablokowany: " + (result?.code || "UNKNOWN_ERROR");
+        }
+      } catch (error) {
+        previewStatus.textContent = "Podgląd runtime: błąd połączenia";
+      }
     }
 
     function showDetails(vehicle) {
@@ -77,7 +104,9 @@
         "<p>" + vehicle.className + " · " + money(vehicle.price) + "</p>" +
         "<p>Prędkość: " + vehicle.speed + " km/h · Przyspieszenie: " +
         vehicle.acceleration + " s · Miejsca: " + vehicle.seats + "</p>" +
+        "<button type="button" id="preview-button">PODGLĄD</button>" +
         "<button disabled>BUY — niedostępne w trybie testowym</button>";
+      details.querySelector("#preview-button").addEventListener("click", () => requestPreview(vehicle));
     }
 
     function render() {
