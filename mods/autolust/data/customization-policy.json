@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "status": "preview_only",
+  "options": {
+    "paint": {
+      "enabled": false,
+      "choices": ["factory", "black", "white", "red", "blue", "custom"]
+    },
+    "plate": {
+      "enabled": false,
+      "max_length": 8,
+      "allow_custom_text": true
+    },
+    "wheels": {
+      "enabled": false,
+      "choices": ["factory", "sport", "luxury", "offroad"]
+    },
+    "performance": {
+      "enabled": false,
+      "choices": ["stock", "street", "sport", "race"]
+    }
+  },
+  "rules": {
+    "show_price_before_confirmation": true,
+    "apply_only_after_confirmed_purchase": true,
+    "save_customization_with_vehicle": true,
+    "rollback_on_failed_transaction": true
+  }
+}
