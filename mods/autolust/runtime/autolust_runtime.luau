@@ -14,9 +14,8 @@ local function start()
     if phone and type(phone.app_add) == "function" then
         local ok, result = pcall(function()
             return phone.app_add(
-                "best_leonaida.autolust",
+                "autolust",
                 "AutoLust",
-                nil,
                 nil
             )
         end)
