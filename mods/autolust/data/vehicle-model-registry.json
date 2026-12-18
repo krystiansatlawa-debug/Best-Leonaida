@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "status": "partially_verified",
+  "version": 4,
+  "status": "verified_seed_catalog",
   "build": "1.0.2.1",
   "source": "Kerosene GTA VI Modding Database",
   "vehicles": [
@@ -9,36 +9,33 @@
       "display_name": "Sentinel (1985)",
       "game_model": "sentinelclassic2",
       "model_hash": "0x4956E53AFB9AE09A",
-      "verified": true,
-      "verification": "database_and_runtime_model_key"
+      "verified": true
     },
     {
       "catalog_id": "autolust_vortex",
-      "display_name": "Vortex",
-      "game_model": null,
-      "model_hash": null,
-      "verified": false
+      "display_name": "Tempesta",
+      "game_model": "tempesta",
+      "model_hash": "0xC5DFEB180225A12A",
+      "verified": true
     },
     {
       "catalog_id": "autolust_ranger",
-      "display_name": "Ranger",
-      "game_model": null,
-      "model_hash": null,
-      "verified": false
+      "display_name": "Furia",
+      "game_model": "furia",
+      "model_hash": "0x53A3F4AE497E0C3B",
+      "verified": true
     },
     {
       "catalog_id": "autolust_mariner",
-      "display_name": "Mariner",
-      "game_model": null,
-      "model_hash": null,
-      "verified": false
+      "display_name": "Zorrusso",
+      "game_model": "zorrusso",
+      "model_hash": "0xE2DB600C92AC9F01",
+      "verified": true
     }
   ],
   "runtime_lookup": {
     "enabled": true,
     "preferred_api": "vise.mm3_64",
-    "fallback_api": "vise.joaat",
-    "lookup_input": "game_model",
     "verify_model_exists_before_spawn": true,
     "write_back_verified_values": false
   },
