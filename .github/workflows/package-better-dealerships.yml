@@ -5,7 +5,7 @@ on:
   push:
     branches: [better-vice-dealerships-rebuild]
     paths:
-      - "mods/better-vice-dealerships/**"
+      - "mods/better-vice-dealerships/**"\n      - ".github/workflows/package-better-dealerships.yml"
 
 permissions:
   contents: read
