@@ -1,0 +1,17 @@
+{
+  "id": "best_leonaida.phone_hub",
+  "title": "Best-Leonaida Phone Hub",
+  "framework": "phone-kit",
+  "phone_page": 2,
+  "discovery": {
+    "manifest_root": "mods",
+    "accepted_manifest": "app.json",
+    "deduplicate_by": "id",
+    "ignore_missing_dependencies": true
+  },
+  "navigation": {
+    "back_forwarded_to_app": true,
+    "close_returns_to_phone": true,
+    "input_namespace": "best_leonaida.phone"
+  }
+}
