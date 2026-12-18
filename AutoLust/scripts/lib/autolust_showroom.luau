@@ -151,9 +151,12 @@ for id in pairs(Specs) do
   if h then by_hash[string.upper(tostring(h))]=id end
 end
 local diagnostic=0
+local startup=8
+local preview=nil
+local nearby=nil
+local status="Oczekiwanie na pozycje"
+local hud_ready=false
 local function find(p)
-  -- Preview works at any nearby vehicle. Purchases still require a matching
-  -- configured stand, so ordinary traffic cannot be purchased accidentally.
   local v=nearest(p.x,p.y,p.z,5.5,0,70) or nearest(p.x,p.y,p.z,5.5,0,0)
   if not v then return nil end
   local hash=n("ENTITY::GET_ENTITY_MODEL","h->u64",v)
@@ -172,11 +175,18 @@ local function find(p)
   end
   return {model=id,purchasable=false},v
 end
+local function show_preview()
+  if not hud_ready then
+    if nearby then open_details(nearby) else hint("Nie wykryto auta. Sprawdz log VISE.") end
+    return
+  end
+  preview=nearby or {model=false,purchasable=false}
+end
 local function tick(dt,areas)
+  startup=math.max(0,startup-dt)
   advance(dt)
   if menu_owned and not UI.is_menu_open() then close() end
-  if order or menu_owned then pad_target=nil;clear_prompt();return end
-  clear_prompt()
+  if order or menu_owned then nearby=nil;return end
   scan-=dt
   diagnostic-=dt
   if scan<=0 then
@@ -188,53 +198,75 @@ local function tick(dt,areas)
     if p and not inside and type(p.x)=="number" and type(p.y)=="number" and type(p.z)=="number" then
       s,v=find(p)
     end
-    pad_target=if v then s else nil
-    active=s
+    nearby=if v then s else nil
+    status=if not p or type(p.x)~="number" then "Brak pozycji postaci"
+      elseif inside then "Wysiadz z auta"
+      elseif v then "Auto wykryte" else "Brak auta w poblizu"
     if diagnostic<=0 then
       diagnostic=30
-      if not p or type(p.x)~="number" then vise.log("[AutoLust] brak pozycji postaci")
-      elseif not inside then
-        vise.log(string.format("[AutoLust] pozycja %.1f %.1f %.1f | auto %s",p.x,p.y,p.z,if v then "wykryte" else "brak"))
-      end
+      vise.log("[AutoLust 05] "..status)
     end
   end
-  if pad_target then
-    local pressed=if vise.input.pad_connected() then vise.input.pad_just_pressed("LS") else vise.input.just_pressed("F6")
-    if pressed then
-      local s=pad_target
-      pad_target=nil
-      open_details(s)
+  local pad=vise.input.pad_connected()
+  local test=if pad then vise.input.pad_is_down("LB") and vise.input.pad_just_pressed("LS") else vise.input.just_pressed("F6")
+  local select_car=pad and nearby and vise.input.pad_just_pressed("LS")
+  if preview then
+    local back=if pad then vise.input.pad_just_pressed("B") else vise.input.just_pressed("ESCAPE")
+    local buy=if pad then vise.input.pad_just_pressed("A") else vise.input.just_pressed("ENTER")
+    if back or test then preview=nil
+    elseif buy and preview.purchasable then
+      local s=preview
+      preview=nil
+      if Specs[s.model] then open_confirm(s,Specs[s.model]) end
     end
+  elseif test or select_car then
+    show_preview()
   end
 end
 function M.tick(dt,areas)
   local ok,err=pcall(tick,dt or 1/30,areas)
   if not ok then
-    pad_target=nil
+    nearby=nil
     vise.log("[AutoLust showroom] "..tostring(err))
-    clear_prompt()
     if order then finish("Blad dostawy. Sprawdz miejsce i saldo.") end
   end
 end
 function M.close()
-  pad_target=nil
+  preview=nil
+  nearby=nil
   clear_prompt()
   if menu_owned then pcall(UI.close_menu) end
   if order then finish(nil) end
   close()
 end
--- A separate HUD label avoids the game's enter-vehicle interaction glyph.
-if type(vise.ui)=="table" and type(vise.ui.on_hud)=="function" then
+-- Draw directly in the VISE HUD so preview does not depend on the native menu.
+local ok_hud,hud_err=pcall(function()
   vise.ui.on_hud(function()
-    if not pad_target or menu_owned or order then return end
-    local label="F6"
-    if vise.input.pad_connected() then
-      local t=vise.input.pad_type()
-      label=if t=="dualsense" or t=="dualshock" then "L3" else "LS"
+    if menu_owned or order then return end
+    local pad=vise.input.pad_connected()
+    local key=if pad then "L3 / LS" else "F6"
+    if preview then
+      local car=Specs[preview.model]
+      vise.ui.draw_rect(24,160,360,154,0.07,0.05,0.13,0.96,8)
+      vise.ui.draw_rect(24,160,4,154,0.95,0.28,0.68,1,2)
+      vise.ui.draw_text(38,172,"AutoLust | Oferta samochodu",0.98,0.56,0.84,1)
+      if car then
+        vise.ui.draw_text(38,200,car.name.." | "..car.category,1,1,1,1)
+        vise.ui.draw_text(38,222,tostring(car.hp).." KM | $ "..tostring(car.price),0.55,0.88,0.98,1)
+        vise.ui.draw_text(38,244,if preview.purchasable then "A / Enter - zakup" else "Podglad | brak stanowiska zakupu",1,1,1,1)
+      else
+        vise.ui.draw_text(38,200,status,1,1,1,1)
+        vise.ui.draw_text(38,224,"Brak danych katalogowych auta.",0.55,0.88,0.98,1)
+      end
+      vise.ui.draw_text(38,282,"B / Esc - zamknij",0.98,0.86,0.95,1)
+    elseif nearby or startup>0 then
+      vise.ui.draw_rect(24,160,310,48,0.07,0.05,0.13,0.92,8)
+      vise.ui.draw_text(36,166,"AutoLust 05",0.98,0.56,0.84,1)
+      local msg=if nearby then key.." - Pokaz oferte" else "Uruchomiono | test: "..(if pad then "LB + LS" else "F6")
+      vise.ui.draw_text(36,186,msg,1,1,1,1)
     end
-    vise.ui.draw_rect(24,160,262,42,0.07,0.05,0.13,0.92,8)
-    vise.ui.draw_rect(24,160,4,42,0.95,0.28,0.68,1,2)
-    vise.ui.draw_text(36,171,label.."  Pokaz oferte samochodu",0.98,0.86,0.95,1)
   end)
-end
+end)
+hud_ready=ok_hud
+if not ok_hud then vise.log("[AutoLust 05] HUD niedostepny: "..tostring(hud_err)) end
 return M
