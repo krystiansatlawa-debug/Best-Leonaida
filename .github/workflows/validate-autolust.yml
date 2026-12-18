@@ -38,6 +38,7 @@ jobs:
           test -f mods/autolust/data/catalog.json
           test -f mods/autolust/data/menu-schema.json
           test -f mods/autolust/data/runtime-contract.json
+          test -f mods/autolust/data/purchase-policy.json
           test -f mods/autolust/runtime/runtime.json
           test -f mods/autolust/runtime/feature-flags.json
           test -f mods/autolust/runtime/vise_adapter.luau
@@ -46,6 +47,7 @@ jobs:
           test -f mods/autolust/runtime/map_poi_adapter.luau
           test -f mods/autolust/runtime/catalog_adapter.luau
           test -f mods/autolust/runtime/delivery_adapter.luau
+          test -f mods/autolust/runtime/buckme_adapter.luau
           test -f mods/autolust/runtime/autolust_runtime.luau
           test -f mods/autolust/runtime/main.luau
           echo "AutoLust required files validated."
