@@ -5,8 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "mods/autolust/**"
-      - "third-party/phone-kit/**"
+      - "mods/vice-dealerships/**"
       - ".github/workflows/package-autolust.yml"
 
 permissions:
@@ -19,73 +18,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate files
+      - name: Build ViceDealerships package
         shell: bash
         run: |
           set -euo pipefail
-          test -f mods/autolust/mod.json
-          test -f mods/autolust/scripts/phone_kit/apps/autolust/app.json
-          test -f third-party/phone-kit/dazacode.phone-kit-0.3.0.zip
-          python3 -m json.tool mods/autolust/mod.json >/dev/null
-          python3 -m json.tool mods/autolust/scripts/phone_kit/apps/autolust/app.json >/dev/null
-
-      - name: Build Better Vice City package
-        shell: bash
-        run: |
-          set -euo pipefail
-          rm -rf package Better-Vice-City-VODKA.zip
-          mkdir -p package/VODKA/mods package/VODKA/scripts
-          mkdir -p package/VODKA/mods/best-leonaida.autolust/scripts/phone_kit/apps/autolust
-          
-          # Better Vice City / AutoLust runtime
-          mkdir -p package/VODKA/scripts/phone_kit/apps/autolust
-          cp mods/autolust/runtime/autolust_runtime.luau package/VODKA/scripts/
-          cp -r mods/autolust/data package/VODKA/scripts/autolust_data
-          mkdir -p package/VODKA/scripts/autolust
-          cp -r mods/autolust/assets package/VODKA/scripts/autolust_assets
-          cp mods/autolust/assets/autolust-icon.png package/VODKA/scripts/autolust/icon.png
-          cp mods/autolust/CLEAN-OLD-AUTOLUST.cmd package/VODKA/
-          cp mods/autolust/mod.json package/VODKA/mods/best-leonaida.autolust/
-          cp -r mods/autolust/scripts/phone_kit/apps/autolust/. package/VODKA/mods/best-leonaida.autolust/scripts/phone_kit/apps/autolust/
-          
-          # Phone Kit only; VISE and Kerosene are not bundled
-          unzip -q third-party/phone-kit/dazacode.phone-kit-0.3.0.zip -d package/VODKA/mods/
-          
-          cat > package/VODKA/INSTALL-Better-Vice-City.txt <<'EOF'
-          BETTER VICE CITY — INSTALLER
-          
-          1. Close GTA VI and VODKA.
-          2. Open the VODKA game folder.
-          3. Copy the CONTENTS of this package into the VODKA folder.
-          4. Allow Windows to merge folders.
-          5. Start the game.
-          
-          Included:
-          - Phone Kit
-          - Better Vice City / AutoLust (single VISE entrypoint)
-          - CLEAN-OLD-AUTOLUST.cmd for removing files from previous installs
-          
-          Required separately and intentionally NOT included:
-          - VISE
-          - Kerosene
-          
-          After starting:
-          - Press Insert or F4 to open VISE Menu.
-          - Open Luau Scripts and enable autolust_runtime.luau.
-          - Restart the game once after enabling it.
-          
-          This package is for offline single-player modding. Keep backups of your VODKA folder.
-          EOF
-          
+          rm -rf package Better-Vice-City-ViceDealerships.zip
+          mkdir -p package/VODKA/plugins package/VODKA/mods
+          cp mods/vice-dealerships/ViceDealerships.asi package/VODKA/plugins/
+          cp mods/vice-dealerships/ViceDealerships_stands.ini package/VODKA/mods/
+          cp mods/vice-dealerships/INSTALL.bat package/VODKA/
+          cp mods/vice-dealerships/README.txt package/VODKA/
           cd package/VODKA
-          zip -qr ../../Better-Vice-City-VODKA.zip .
+          zip -qr ../../Better-Vice-City-ViceDealerships.zip .
           cd ../..
-          test -s Better-Vice-City-VODKA.zip
-          unzip -l Better-Vice-City-VODKA.zip | sed -n '1,120p'
+          test -s Better-Vice-City-ViceDealerships.zip
+          unzip -l Better-Vice-City-ViceDealerships.zip
 
-      - name: Upload Better Vice City package
+      - name: Upload package
         uses: actions/upload-artifact@v4
         with:
-          name: Better-Vice-City-VODKA
-          path: Better-Vice-City-VODKA.zip
+          name: Better-Vice-City-ViceDealerships
+          path: Better-Vice-City-ViceDealerships.zip
           if-no-files-found: error
