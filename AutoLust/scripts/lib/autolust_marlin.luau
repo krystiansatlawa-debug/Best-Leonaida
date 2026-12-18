@@ -17,6 +17,26 @@ local function call(name,sig,...)
   if ok then return a,b,c end
   return nil,nil,nil
 end
+-- Controller aliases and keyboard fallback; unsupported names must not abort tick.
+local function input(method,...)
+  local fn=vise.input[method]
+  if type(fn)~="function" then return nil end
+  local ok,value=pcall(fn,...)
+  if ok then return value end
+  return nil
+end
+local function pressed(...)
+  for _,key in ipairs({...}) do
+    if input("pad_just_pressed",key)==true then return true end
+  end
+  return false
+end
+local function trigger()
+  for _,key in ipairs({"LT","L2"}) do
+    if input("pad_is_down",key)==true or (tonumber(input("pad_axis",key)) or 0)>0.25 then return true end
+  end
+  return false
+end
 local function near(p)
   if not p or not vise.native.available() then return false end
   local ped=call("PLAYER::PLAYER_PED_ID","->h")
@@ -104,8 +124,8 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
     if GameUI.is_menu_open() then return true end
     native_catalogue=false
   end
-  local pad=vise.input.pad_connected()
-  local lt=if pad then (vise.input.pad_is_down("LT") or vise.input.pad_axis("LT")>0.35) else keyboard_focus
+  local pad=(input("pad_connected")==true)
+  local lt=if pad then trigger() else keyboard_focus
   local target=stock_index(car_model)
   local car=nil
   if car_model then
@@ -124,12 +144,12 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
   if opened then
     clear_prompt()
     for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
-    local back=if pad then vise.input.pad_just_pressed("B") else vise.input.just_pressed("ESCAPE")
+    local back=if pad then pressed("B","CIRCLE") else vise.input.just_pressed("ESCAPE")
     if back then opened=false;release=0.25;return false end
-    local left=if pad then vise.input.pad_just_pressed("DPAD_LEFT") else vise.input.just_pressed("LEFT")
-    local right=if pad then vise.input.pad_just_pressed("DPAD_RIGHT") else vise.input.just_pressed("RIGHT")
-    local up=if pad then vise.input.pad_just_pressed("DPAD_UP") else vise.input.just_pressed("UP")
-    local down=if pad then vise.input.pad_just_pressed("DPAD_DOWN") else vise.input.just_pressed("DOWN")
+    local left=if pad then pressed("DPAD_LEFT") else vise.input.just_pressed("LEFT")
+    local right=if pad then pressed("DPAD_RIGHT") else vise.input.just_pressed("RIGHT")
+    local up=if pad then pressed("DPAD_UP") else vise.input.just_pressed("UP")
+    local down=if pad then pressed("DPAD_DOWN") else vise.input.just_pressed("DOWN")
     if left or up then index=(index-2)%#view+1 end
     if right or down then index=index%#view+1 end
     return true
@@ -145,7 +165,7 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
   if dialogue then
     selected_car=car
     for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
-    local accept=if pad then vise.input.pad_just_pressed("A") else vise.input.just_pressed("ENTER")
+    local accept=if pad then pressed("A","CROSS") else vise.input.just_pressed("ENTER")
     if accept or native_accept then
       clear_prompt()
       consumed=true
@@ -187,8 +207,8 @@ vise.ui.on_hud(function()
       vise.ui.draw_text(px,py,label,1,1,1,1,font)
     end
     if dialogue and (selected_car or seller_action) then
-      local pad=vise.input.pad_connected()
-      local t=if pad then vise.input.pad_type() else "none"
+      local pad=(input("pad_connected")==true)
+      local t=if pad then input("pad_type") else "none"
       local key=if not pad then "ENTER" elseif t=="dualsense" or t=="dualshock" then "X" else "A"
       local label="PRZEGLĄDAJ KATALOG"
       local tw=vise.ui.measure_text(label,hud_font)
@@ -200,7 +220,7 @@ vise.ui.on_hud(function()
       local kt=vise.ui.measure_text(key,hud_font)
       vise.ui.draw_text(right-kw+(kw-kt)/2,y,key,0.06,0.07,0.10,1,hud_font)
     elseif was_near then
-      local label=if vise.input.pad_connected() then "LT / L2  INTERAKCJA" else "F7  INTERAKCJA"
+      local label=if (input("pad_connected")==true) then "LT / L2  INTERAKCJA" else "F7  INTERAKCJA"
       local tw=vise.ui.measure_text(label,hud_font)
       outlined(vw-math.max(28,vw*0.025)-tw,vh*0.89,label,hud_font)
     end
