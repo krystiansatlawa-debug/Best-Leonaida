@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "map_markers": [
+    {
+      "dealership_id": "budget",
+      "label": "AutoLust City",
+      "icon": "autolust_city",
+      "logo": "autolust-logo-city.svg",
+      "color": "#4FA3FF"
+    },
+    {
+      "dealership_id": "family",
+      "label": "AutoLust Family",
+      "icon": "autolust_family",
+      "logo": "autolust-logo-family.svg",
+      "color": "#47C98A"
+    },
+    {
+      "dealership_id": "sport",
+      "label": "AutoLust Sport",
+      "icon": "autolust_sport",
+      "logo": "autolust-logo-sport.svg",
+      "color": "#FF5050"
+    },
+    {
+      "dealership_id": "luxury",
+      "label": "AutoLust Luxury",
+      "icon": "autolust_luxury",
+      "logo": "autolust-logo-luxury.svg",
+      "color": "#D8A94A"
+    },
+    {
+      "dealership_id": "offroad",
+      "label": "AutoLust Off-Road",
+      "icon": "autolust_offroad",
+      "logo": "autolust-logo-offroad.svg",
+      "color": "#C47A3D"
+    },
+    {
+      "dealership_id": "marine",
+      "label": "AutoLust Marine",
+      "icon": "autolust_marine",
+      "logo": "autolust-logo-marine.svg",
+      "color": "#41B8D5"
+    }
+  ],
+  "rules": {
+    "show_on_map": true,
+    "show_only_after_discovery": false,
+    "use_custom_logo_when_available": true,
+    "fallback_to_stock_dealership_icon": true
+  }
+}
