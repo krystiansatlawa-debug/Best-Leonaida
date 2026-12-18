@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "interaction": {
+    "trigger": "near_showroom_salesperson",
+    "prompt": {
+      "label": "Przeglądaj ofertę AutoLust",
+      "controller_button": "RB",
+      "keyboard_key": "Q"
+    },
+    "conditions": {
+      "story_mode_only": true,
+      "player_on_foot": true,
+      "phone_not_open": true,
+      "no_active_menu": true
+    }
+  },
+  "controls": {
+    "up_down": "navigate",
+    "left_right": "change_category_or_value",
+    "a": "select_confirm",
+    "b": "back_close",
+    "x": "preview_vehicle",
+    "y": "toggle_favourites"
+  },
+  "lifecycle": {
+    "open": "showroom_menu",
+    "close": "return_to_game",
+    "purchase_complete": "show_receipt",
+    "purchase_failed": "show_error_and_return"
+  }
+}
