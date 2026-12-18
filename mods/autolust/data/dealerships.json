@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "source": "existing_in_game_dealerships",
+  "dealerships": [
+    {
+      "id": "budget",
+      "label": "AutoLust City",
+      "classes": ["Compact", "Sedan", "Used"],
+      "price_range": [8000, 45000]
+    },
+    {
+      "id": "family",
+      "label": "AutoLust Family",
+      "classes": ["Sedan", "SUV", "Van"],
+      "price_range": [25000, 95000]
+    },
+    {
+      "id": "sport",
+      "label": "AutoLust Sport",
+      "classes": ["Sports", "Super"],
+      "price_range": [75000, 650000]
+    },
+    {
+      "id": "luxury",
+      "label": "AutoLust Luxury",
+      "classes": ["Luxury", "Executive"],
+      "price_range": [120000, 900000]
+    },
+    {
+      "id": "offroad",
+      "label": "AutoLust Off-Road",
+      "classes": ["SUV", "Pickup", "Off-Road"],
+      "price_range": [45000, 220000]
+    },
+    {
+      "id": "marine",
+      "label": "AutoLust Marine",
+      "classes": ["Boat", "Yacht"],
+      "price_range": [60000, 2500000]
+    }
+  ]
+}
