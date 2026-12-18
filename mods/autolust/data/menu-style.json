@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "style": "native-inspired",
+  "reference": "NMVI and Marina-style native menu flows",
+  "rules": {
+    "use_game_font": true,
+    "use_game_button_prompts": true,
+    "use_native_page_transitions": true,
+    "use_scrollable_lists": true,
+    "keep_phone_and_world_menu_separate": true,
+    "no_third_party_assets": true
+  },
+  "pages": [
+    "categories",
+    "vehicle_list",
+    "vehicle_details",
+    "customization",
+    "purchase_confirmation",
+    "receipt"
+  ]
+}
