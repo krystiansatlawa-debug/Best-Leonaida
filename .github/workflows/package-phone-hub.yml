@@ -30,12 +30,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          rm -rf package Best-Leonaida-Phone-Hub-test.zip
           mkdir -p package/Best-Leonaida/phone-kit
           mkdir -p package/Best-Leonaida/phone-hub
           mkdir -p package/Best-Leonaida/mods/the-contractor
-          cp phone-kit/README.md package/Best-Leonaida/phone-kit/
-          cp phone-hub/*.json package/Best-Leonaida/phone-hub/
-          cp mods/the-contractor/README.md package/Best-Leonaida/mods/the-contractor/
+          cp phone-kit/README.md package/Best-Leonaida/phone-kit/README.md
+          cp phone-hub/phone-hub.json phone-hub/conflict-policy.json package/Best-Leonaida/phone-hub/
+          cp mods/the-contractor/README.md package/Best-Leonaida/mods/the-contractor/README.md
           cat > package/Best-Leonaida/INSTALL.txt <<'EOF'
 Best-Leonaida Phone Hub integration test package
 
@@ -44,12 +45,13 @@ Install the official phone-kit release separately.
 Install The Contractor separately from its official source.
 No original third-party mod binaries are included.
 EOF
-          cd package
-          zip -r ../Best-Leonaida-Phone-Hub-test.zip Best-Leonaida
+          zip -r Best-Leonaida-Phone-Hub-test.zip package/Best-Leonaida
+          test -s Best-Leonaida-Phone-Hub-test.zip
+          unzip -l Best-Leonaida-Phone-Hub-test.zip
 
       - name: Upload test package
         uses: actions/upload-artifact@v4
         with:
           name: Best-Leonaida-Phone-Hub-test
-          path: Best-Leonaida-Phone-Hub-test.zip
+          path: ${{ github.workspace }}/Best-Leonaida-Phone-Hub-test.zip
           if-no-files-found: error
