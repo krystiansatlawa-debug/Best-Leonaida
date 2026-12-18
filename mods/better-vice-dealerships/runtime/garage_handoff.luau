@@ -38,4 +38,15 @@ function M.clear()
   return ok
 end
 
+function M.request_registration(request_id)
+  if not vise or not vise.events then return false, "events_unavailable" end
+  vise.events.emit("phone_kit.call", {
+    id = request_id or ("bvc_" .. tostring(os.clock())),
+    app = "sunshine",
+    fn = "ssr.register",
+    args = {},
+  })
+  return true
+end
+
 return M
