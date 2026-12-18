@@ -52,6 +52,7 @@ function Runtime.start()
     local preview = load_module("vehicle_preview_adapter")
     local customization = load_module("customization_adapter")
     local buckme = load_module("buckme_adapter")
+    local purchase = load_module("purchase_adapter")
     local delivery = load_module("delivery_adapter")
 
     local started = false
@@ -80,6 +81,12 @@ function Runtime.start()
         log("Personalizacja jest aktywna.")
     else
         log("Personalizacja pozostaje wyłączona.")
+    end
+
+    if purchase and Runtime.features.purchase and buckme then
+        log("Przepływ zakupu jest aktywny.")
+    else
+        log("Przepływ zakupu pozostaje wyłączony.")
     end
 
     if buckme and Runtime.features.buckme_balance and buckme.is_available() then
