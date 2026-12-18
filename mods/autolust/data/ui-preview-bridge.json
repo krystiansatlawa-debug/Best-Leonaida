@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "channel": "autolust.preview",
+  "request": {
+    "event": "preview.request",
+    "payload": {
+      "catalog_id": "string",
+      "game_model": "string",
+      "showroom_id": "string"
+    }
+  },
+  "responses": {
+    "preview.active": {
+      "code": "PREVIEW_ACTIVE",
+      "temporary": true,
+      "owned": false
+    },
+    "preview.cleared": {
+      "code": "PREVIEW_CLEARED"
+    },
+    "preview.blocked": {
+      "code": "MODEL_NOT_VERIFIED_IN_RUNTIME"
+    },
+    "preview.unavailable": {
+      "code": "SPAWN_API_UNAVAILABLE"
+    }
+  },
+  "ui_rules": {
+    "show_loading_state": true,
+    "disable_purchase_until_preview_response": true,
+    "show_runtime_error": true,
+    "clear_preview_on_app_close": true
+  }
+}
