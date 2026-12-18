@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "environment": "offline_and_live",
+  "scenarios": [
+    {
+      "id": "phone_manifest",
+      "name": "Manifest aplikacji telefonu",
+      "expected": "app_manifest_loads",
+      "mutates_money": false,
+      "mutates_save": false
+    },
+    {
+      "id": "catalogue_navigation",
+      "name": "Nawigacja katalogu",
+      "expected": "vehicle_details_open",
+      "mutates_money": false,
+      "mutates_save": false
+    },
+    {
+      "id": "showroom_prompt",
+      "name": "Prompt salonu",
+      "expected": "prompt_or_safe_api_unavailable",
+      "mutates_money": false,
+      "mutates_save": false
+    },
+    {
+      "id": "map_marker",
+      "name": "Marker mapy",
+      "expected": "marker_or_safe_api_unavailable",
+      "mutates_money": false,
+      "mutates_save": false
+    },
+    {
+      "id": "purchase_disabled",
+      "name": "Zakup bez BuckMe",
+      "expected": "feature_disabled",
+      "mutates_money": false,
+      "mutates_save": false
+    },
+    {
+      "id": "delivery_disabled",
+      "name": "Dostawa bez spawnu",
+      "expected": "feature_disabled_or_api_unavailable",
+      "mutates_money": false,
+      "mutates_save": false
+    },
+    {
+      "id": "ownership_disabled",
+      "name": "Zapis własności bez API",
+      "expected": "feature_disabled_or_api_unavailable",
+      "mutates_money": false,
+      "mutates_save": false
+    }
+  ],
+  "global_safety": {
+    "money_must_remain_unchanged": true,
+    "save_must_remain_unchanged": true,
+    "unverified_models_must_not_spawn": true
+  }
+}
