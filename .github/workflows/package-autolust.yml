@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "mods/vice-dealerships/**"
+      - "mods/real-garages/**"
+      - "third-party/phone-kit/**"
       - ".github/workflows/package-autolust.yml"
 
 permissions:
@@ -15,28 +17,32 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Build ViceDealerships package
+      - uses: actions/checkout@v4
+      - name: Build package
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf package Better-Vice-City-ViceDealerships.zip
-          mkdir -p package/VODKA/plugins package/VODKA/mods
+          rm -rf package Better-Vice-City-ViceDealerships-Garages.zip
+          mkdir -p package/VODKA/plugins package/VODKA/mods package/VODKA/scripts
           cp mods/vice-dealerships/ViceDealerships.asi package/VODKA/plugins/
           cp mods/vice-dealerships/ViceDealerships_stands.ini package/VODKA/mods/
-          cp mods/vice-dealerships/INSTALL.bat package/VODKA/
           cp mods/vice-dealerships/README.txt package/VODKA/
+          cp -r mods/real-garages/scripts/. package/VODKA/scripts/
+          cp mods/real-garages/README.md package/VODKA/REAL-GARAGES-README.md
+          unzip -q third-party/phone-kit/dazacode.phone-kit-0.3.0.zip -d package/VODKA/mods/
+          cat > package/VODKA/INSTALL-Better-Vice-City.txt <<'EOF'
+          BETTER VICE CITY — INSTALLATION
+          1. Close GTA VI.
+          2. Copy the contents of this package into the VODKA folder.
+          3. Merge folders and replace files if asked.
+          4. In VODKA, enable ViceDealerships.asi under VISE Plugins.
+          5. Start the game and open the phone: the Sunshine app begins Real Garages.
+          Requirements: VISE and GTA VI 1.0.2.1.
+          EOF
           cd package/VODKA
-          zip -qr ../../Better-Vice-City-ViceDealerships.zip .
-          cd ../..
-          test -s Better-Vice-City-ViceDealerships.zip
-          unzip -l Better-Vice-City-ViceDealerships.zip
-
-      - name: Upload package
-        uses: actions/upload-artifact@v4
+          zip -qr ../../Better-Vice-City-ViceDealerships-Garages.zip .
+      - uses: actions/upload-artifact@v4
         with:
-          name: Better-Vice-City-ViceDealerships
-          path: Better-Vice-City-ViceDealerships.zip
+          name: Better-Vice-City-ViceDealerships-Garages
+          path: Better-Vice-City-ViceDealerships-Garages.zip
           if-no-files-found: error
