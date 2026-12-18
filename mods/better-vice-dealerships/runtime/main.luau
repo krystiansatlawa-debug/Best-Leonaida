@@ -1,57 +1,69 @@
--- Better Vice Dealerships rebuild entrypoint.
--- Safe coordinator for controller, dealership proximity and adapters.
-
+-- Better Vice Dealerships phone catalog and purchase coordinator.
 local Dealers = require("dealerships")
-local Input = require("controller")
 local BuckMe = require("buckme_adapter")
 local Spawn = require("spawn_adapter")
 local Garage = require("garage_handoff")
 
-local last_dealer = nil
-local elapsed = 0
+local cars = {
+  {id="zorrusso", name="Pegassi Zorrusso", class="sport", price=950000},
+  {id="italirsx", name="Grotti Itali RSX", class="sport", price=850000},
+  {id="paragon", name="Enus Paragon", class="luxury", price=650000},
+  {id="jubilee", name="Enus Jubilee", class="luxury", price=520000},
+  {id="dominator", name="Vapid Dominator", class="classic", price=180000},
+  {id="cypher", name="Übermacht Cypher", class="performance", price=310000},
+  {id="allander", name="Imponte Allander", class="offroad", price=240000},
+  {id="baller2", name="Gallivanter Baller", class="offroad", price=190000},
+  {id="aleutian", name="Mammoth Aleutian", class="marine", price=780000},
+}
+
+local function reply(id, ok, value)
+  if vise and vise.events then
+    vise.events.emit("phone_kit.reply", {id=id, ok=ok, v=value})
+  end
+end
 
 local function log(message)
   if vise and vise.log then vise.log("[BetterDealerships] "..message) end
 end
 
-local function player_position()
-  local n = vise and vise.native and vise.native.call
-  if not n then return nil end
-  local ok, ped = pcall(n, "PLAYER::PLAYER_PED_ID", "->h")
-  if not ok or not ped then return nil end
-  local ok2, pos = pcall(n, "ENTITY::GET_ENTITY_COORDS", "h,b->v3", ped, true)
-  if ok2 and type(pos) == "table" then return pos end
-  return nil
+local function status()
+  local balance, reason = BuckMe.balance()
+  local list = {}
+  for _, car in ipairs(cars) do list[#list+1] = car end
+  return {balance=balance or 0, balance_error=reason, cars=list}
 end
 
-local function tick(dt)
-  elapsed += dt or 0.016
-  if elapsed < 0.25 then return end
-  elapsed = 0
-
-  local pos = player_position()
-  local dealer = pos and Dealers.nearest(pos, 8.0) or nil
-  if dealer and dealer.id ~= last_dealer then
-    last_dealer = dealer.id
-    log("near "..dealer.label.." ["..dealer.filter.."]; press A to open catalog")
-  elseif not dealer then
-    last_dealer = nil
-  end
-
-  local nav = Input.navigation(vise.input)
-  if dealer and nav.confirm then
-    local balance, reason = BuckMe.balance()
-    if balance then
-      log("catalog requested at "..dealer.id.." (BuckMe $"..tostring(balance)..")")
-    else
-      log("catalog unavailable: "..tostring(reason))
-    end
+local function dealer_for(id)
+  for _, dealer in ipairs(Dealers.dealers) do
+    if dealer.id == id then return dealer end
   end
 end
 
-vise.on_tick(function(dt)
-  local ok, err = pcall(tick, dt)
-  if not ok then log("runtime error: "..tostring(err)) end
-end)
+local function handle(c)
+  if type(c) ~= "table" or c.app ~= "better_dealerships" then return end
+  if c.fn == "bvc.status" then
+    reply(c.id, true, status())
+    return
+  end
+  if c.fn == "bvc.buy" then
+    local wanted
+    for _, car in ipairs(cars) do if car.id == tostring(c.args and c.args[1]) then wanted=car end end
+    local dealer = dealer_for(tostring(c.args and c.args[2])) or Dealers.dealers[1]
+    if not wanted then reply(c.id, false, "Nie znaleziono auta."); return end
+    if not Dealers.accepts(dealer, wanted.class) then reply(c.id, false, "To auto nie jest dostępne w tym salonie."); return end
+    local after, why = BuckMe.charge(wanted.price)
+    if not after then reply(c.id, false, "Płatność odrzucona: "..tostring(why)); return end
+    local handle, spawnWhy = Spawn.spawn(wanted.id, Spawn.delivery_spot(dealer))
+    if not handle then reply(c.id, false, "Płatność wykonana, ale spawn odrzucony: "..tostring(spawnWhy)); return end
+    Garage.queue(wanted.id, wanted.price, dealer.id)
+    log("bought "..wanted.id.." at "..dealer.id)
+    reply(c.id, true, {message="Kupiono "..wanted.name, balance=after, model=wanted.id, dealer=dealer.id})
+    return
+  end
+  reply(c.id, false, "Nieznana akcja.")
+end
 
-log("rebuild entrypoint loaded; safe integration mode")
+if vise and vise.events then
+  vise.events.on("phone_kit.call", handle)
+end
+log("phone catalog and BuckMe purchase handler loaded")
