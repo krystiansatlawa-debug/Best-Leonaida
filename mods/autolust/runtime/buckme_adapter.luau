@@ -13,7 +13,9 @@ BuckMe.config = {
 }
 
 local function log(message)
-    print("[AutoLust][BuckMe] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust][BuckMe] " .. message)
+    end
 end
 
 function BuckMe.is_available()
@@ -35,7 +37,6 @@ function BuckMe.request_balance(player_id)
         return nil
     end
 
-    -- TODO: podłączyć prawdziwy odczyt salda BuckMe.
     return nil
 end
 
@@ -52,10 +53,6 @@ function BuckMe.debit(player_id, total, confirmation)
         return nil
     end
 
-    -- TODO: odczytać saldo przed transakcją.
-    -- TODO: pobrać dokładną kwotę tylko raz.
-    -- TODO: odebrać transaction_id.
-    -- TODO: odczytać saldo po transakcji.
     return nil
 end
 
