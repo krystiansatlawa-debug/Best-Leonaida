@@ -1,14 +1,16 @@
 {
-  "version": 2,
-  "status": "runtime_lookup_required",
+  "version": 3,
+  "status": "partially_verified",
   "build": "1.0.2.1",
+  "source": "Kerosene GTA VI Modding Database",
   "vehicles": [
     {
       "catalog_id": "autolust_sentinel",
-      "display_name": "Sentinel",
-      "game_model": null,
-      "model_hash": null,
-      "verified": false
+      "display_name": "Sentinel (1985)",
+      "game_model": "sentinelclassic2",
+      "model_hash": "0x4956E53AFB9AE09A",
+      "verified": true,
+      "verification": "database_and_runtime_model_key"
     },
     {
       "catalog_id": "autolust_vortex",
@@ -38,8 +40,7 @@
     "fallback_api": "vise.joaat",
     "lookup_input": "game_model",
     "verify_model_exists_before_spawn": true,
-    "write_back_verified_values": false,
-    "reason": "No authoritative public GTA VI 1.0.2.1 vehicle registry was found; do not ship invented hashes."
+    "write_back_verified_values": false
   },
   "rules": {
     "spawn_unverified_models": false,
