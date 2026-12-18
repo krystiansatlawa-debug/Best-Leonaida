@@ -1,5 +1,5 @@
--- AutoLust phone bridge.
--- Uses VISE phone registration when available and degrades safely otherwise.
+-- AutoLust phone bridge for VISE 0.4+.
+-- VISE phone.app_add signature: name, words, icon?, screen?.
 
 local M = {
   registered = false,
@@ -14,25 +14,18 @@ local function safe_call(fn, ...)
   return ok, value
 end
 
-function M.register(preview_handler, close_handler)
+function M.register()
   local phone = vise.gameui and vise.gameui.phone
-  local register_fn = phone and phone.app_add
+  local app_add = phone and phone.app_add
 
-  if type(register_fn) ~= "function" then
+  if type(app_add) ~= "function" then
     return {
       ok = false,
       code = "PHONE_API_UNAVAILABLE"
     }
   end
 
-  local ok = safe_call(register_fn, {
-    id = M.app_id,
-    title = "AutoLust",
-    icon = "autolust",
-    on_preview = preview_handler,
-    on_close = close_handler
-  })
-
+  local ok = safe_call(app_add, M.app_id, "AutoLust", "autolust", nil)
   if not ok then
     return {
       ok = false,
@@ -45,6 +38,21 @@ function M.register(preview_handler, close_handler)
     ok = true,
     code = "PHONE_APP_REGISTERED",
     app_id = M.app_id
+  }
+end
+
+function M.remove()
+  local phone = vise.gameui and vise.gameui.phone
+  local app_remove = phone and phone.app_remove
+  if type(app_remove) ~= "function" then
+    return { ok = false, code = "PHONE_API_UNAVAILABLE" }
+  end
+
+  local ok = safe_call(app_remove, M.app_id)
+  M.registered = false
+  return {
+    ok = ok,
+    code = ok and "PHONE_APP_REMOVED" or "PHONE_APP_REMOVE_FAILED"
   }
 end
 
