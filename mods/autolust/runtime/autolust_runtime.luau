@@ -1,7 +1,8 @@
 -- Better Vice City / AutoLust
--- Direct Phone Kit registration, following the working Leonida Exchange pattern.
+-- Direct Phone Kit registration with a real tile icon.
 
 local tile = nil
+local icon = nil
 local elapsed = 0
 local last_try = -1
 
@@ -14,19 +15,33 @@ end
 local function try_register()
     if tile ~= nil then return end
     local phone = vise and vise.gameui and vise.gameui.phone
-    if phone == nil or type(phone.app_add) ~= "function" then return end
+    local ui = vise and vise.gameui
+    if phone == nil or type(phone.app_add) ~= "function"
+        or ui == nil or type(ui.picture_load) ~= "function" then
+        return
+    end
+
+    if icon == nil then
+        local ok, key = pcall(ui.picture_load, "autolust/icon.png", "autolust_tile")
+        if ok and type(key) == "string" then
+            icon = key
+        else
+            log("Nie udało się załadować ikony AutoLust.")
+            return
+        end
+    end
 
     local ok, result, reason = pcall(function()
-        return phone.app_add("autolust", "AutoLust", nil)
+        return phone.app_add("autolust", "AutoLust", icon)
     end)
 
     if ok and type(result) == "number" then
         tile = result
         log("Kafelek AutoLust dodany do telefonu: " .. tostring(tile))
+    elseif ok and reason ~= nil then
+        log("Rejestracja AutoLust odrzucona: " .. tostring(reason))
     elseif not ok then
         log("Rejestracja AutoLust odrzucona: " .. tostring(result))
-    elseif reason ~= nil then
-        log("Telefon nie jest jeszcze gotowy: " .. tostring(reason))
     end
 end
 
@@ -48,7 +63,9 @@ if vise and type(vise.on_unload) == "function" then
             and type(vise.gameui.phone.app_remove) == "function" then
             pcall(vise.gameui.phone.app_remove, tile)
         end
-        tile = nil
+        if icon ~= nil and vise.gameui and type(vise.gameui.picture_release) == "function" then
+            pcall(vise.gameui.picture_release, icon)
+        end
     end)
 end
 
