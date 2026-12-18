@@ -1,16 +1,79 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AutoLust</title>
   <link rel="stylesheet" href="/sdk/shadcn-vi/shadcn-vi.css">
+  <style>
+    body { margin: 0; padding: 18px; }
+    .pk-list { display: grid; gap: 8px; }
+    button { text-align: left; padding: 12px; cursor: pointer; }
+    #details { margin-top: 16px; padding: 12px; border: 1px solid #444; }
+    .pk-muted { opacity: .7; }
+  </style>
 </head>
 <body>
   <main class="pk-screen">
     <h1>AutoLust</h1>
-    <p class="pk-muted">Salon samochodowy</p>
-    <section class="pk-list" aria-label="Katalog samochodów">\n      <button autofocus>Sentinel · Sedan · $28 500 · SZCZEGÓŁY</button>\n      <button>Vortex · Sports · $92 500 · SZCZEGÓŁY</button>\n      <button>Ranger · SUV · $67 500 · SZCZEGÓŁY</button>\n      <button>Mariner · Luxury · $156 000 · SZCZEGÓŁY</button>\n    </section>\n    <p class="pk-muted">Katalog demonstracyjny. Zakupy zostaną dodane w kolejnym etapie.</p>
+    <p class="pk-muted">Salon samochodowy · katalog testowy</p>
+
+    <label for="category">Kategoria</label>
+    <select id="category">
+      <option value="all">Wszystkie</option>
+      <option value="Sedan">Sedan</option>
+      <option value="Sports">Sports</option>
+      <option value="SUV">SUV</option>
+      <option value="Luxury">Luxury</option>
+    </select>
+
+    <section id="catalogue" class="pk-list" aria-label="Katalog samochodów"></section>
+    <section id="details" aria-live="polite">
+      <strong>Wybierz pojazd</strong>
+      <p class="pk-muted">Przycisk zakupu jest niedostępny w wersji testowej.</p>
+    </section>
+    <p class="pk-muted">Wersja demonstracyjna. BuckMe, zakup, spawn i zapis są wyłączone.</p>
   </main>
+
+  <script>
+    const vehicles = [
+      { name: "Sentinel", className: "Sedan", price: 28500, speed: 178, acceleration: 6.8, seats: 5 },
+      { name: "Vortex", className: "Sports", price: 92500, speed: 238, acceleration: 3.9, seats: 2 },
+      { name: "Ranger", className: "SUV", price: 67500, speed: 198, acceleration: 5.7, seats: 5 },
+      { name: "Mariner", className: "Luxury", price: 156000, speed: 221, acceleration: 4.8, seats: 4 }
+    ];
+
+    const catalogue = document.querySelector("#catalogue");
+    const details = document.querySelector("#details");
+    const category = document.querySelector("#category");
+
+    function money(value) {
+      return "$" + value.toLocaleString("en-US");
+    }
+
+    function showDetails(vehicle) {
+      details.innerHTML = "<strong>" + vehicle.name + "</strong>" +
+        "<p>" + vehicle.className + " · " + money(vehicle.price) + "</p>" +
+        "<p>Prędkość: " + vehicle.speed + " km/h · Przyspieszenie: " +
+        vehicle.acceleration + " s · Miejsca: " + vehicle.seats + "</p>" +
+        "<button disabled>BUY — niedostępne w trybie testowym</button>";
+    }
+
+    function render() {
+      catalogue.innerHTML = "";
+      const selected = category.value;
+      vehicles.filter(vehicle => selected === "all" || vehicle.className === selected)
+        .forEach(vehicle => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = vehicle.name + " · " + vehicle.className + " · " + money(vehicle.price);
+          button.addEventListener("click", () => showDetails(vehicle));
+          catalogue.appendChild(button);
+        });
+    }
+
+    category.addEventListener("change", render);
+    render();
+  </script>
 </body>
 </html>
