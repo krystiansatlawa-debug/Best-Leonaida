@@ -1,0 +1,1000 @@
+{
+  "cars": [
+    {
+      "id": "ganado",
+      "name": "Vapid Ganado Retro Build",
+      "category": "Muscle",
+      "source": "https://img.gta-6-cars.wiki/s_1o2v2v3a6l1a0d/gta-vi-ganado-official.fc3f9e75d3.jpg",
+      "caption": "Official Grand Theft Auto VI screenshot: Vapid Ganado Retro Build",
+      "kind": "official",
+      "file": "media/ganado.jpg",
+      "credit": "Rockstar Games · materiał promocyjny"
+    },
+    {
+      "id": "stanier55",
+      "name": "Vapid Stanier ’55",
+      "category": "Klasyczne",
+      "source": "https://img.gta-6-cars.wiki/s_1o2v2v3a6l1a0d/gta-vi-stanier-official.844c405a42.jpg",
+      "caption": "Official Grand Theft Auto VI screenshot: ’55 Vapid Stanier",
+      "kind": "official",
+      "file": "media/stanier55.jpg",
+      "credit": "Rockstar Games · materiał promocyjny"
+    },
+    {
+      "id": "carbonizzare",
+      "name": "Grotti Carbonizzare",
+      "category": "Sport",
+      "source": "https://gta6smash.com/atlas/photos/9698ea8864b2ed.webp",
+      "caption": "A red Carbonizzare seen in profile next to two people.",
+      "kind": "smash",
+      "file": "media/carbonizzare.jpg",
+      "credit": "GTA6Smash · materiał referencyjny"
+    },
+    {
+      "id": "comets2",
+      "name": "Pfister Comet S2",
+      "category": "Sport",
+      "source": "https://gta6smash.com/atlas/photos/f2a2b55009888e.webp",
+      "caption": "A purple Comet S2 next to a turquoise car in a garage.",
+      "kind": "smash",
+      "file": "media/comets2.jpg",
+      "credit": "GTA6Smash · materiał referencyjny"
+    },
+    {
+      "id": "kamacho",
+      "name": "Canis Kamacho",
+      "category": "Off-road",
+      "source": "https://gta6smash.com/atlas/photos/8b559802b9ffa0.webp",
+      "caption": "A pale Kamacho parked in dry grass beside a dirt road.",
+      "kind": "smash",
+      "file": "media/kamacho.jpg",
+      "credit": "GTA6Smash · materiał referencyjny"
+    },
+    {
+      "id": "ballerst",
+      "name": "Gallivanter Baller ST-D",
+      "category": "SUV",
+      "source": "https://gta6smash.com/atlas/photos/a3b4f279227300.webp",
+      "caption": "A blue-green Baller ST-D parked alongside a small white building.",
+      "kind": "smash",
+      "file": "media/ballerst.jpg",
+      "credit": "GTA6Smash · materiał referencyjny"
+    },
+    {
+      "id": "astron",
+      "name": "Pfister Astron",
+      "category": "SUV",
+      "source": "https://www.gta6car.wiki/_media/b58217967596240ab216-640.webp",
+      "caption": "Source image used to identify Pfister Astron in GTA 6",
+      "kind": "home",
+      "file": "media/astron.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "bison",
+      "name": "Bravado Bison",
+      "category": "Pickupy",
+      "source": "https://www.gta6car.wiki/_media/a4426c81bd00395b9fb5-640.webp",
+      "caption": "Source image used to identify Bravado Bison in GTA 6",
+      "kind": "home",
+      "file": "media/bison.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "blazer",
+      "name": "Nagasaki Blazer",
+      "category": "Off-road",
+      "source": "https://www.gta6car.wiki/_media/b86868996091e57ebcec-640.webp",
+      "caption": "Source image used to identify Nagasaki Blazer in GTA 6",
+      "kind": "home",
+      "file": "media/blazer.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "buccaneer",
+      "name": "Albany Buccaneer Custom",
+      "category": "Muscle",
+      "source": "https://www.gta6car.wiki/_media/1ccff201ab71017ca7a7-640.webp",
+      "caption": "Source image used to identify Albany Buccaneer Custom in GTA 6",
+      "kind": "home",
+      "file": "media/buccaneer.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "caracara",
+      "name": "Vapid Caracara 4x4",
+      "category": "Pickupy",
+      "source": "https://www.gta6car.wiki/_media/e4656f25ae90e3fd7881-640.webp",
+      "caption": "Source image used to identify Vapid Caracara 4x4 in GTA 6",
+      "kind": "home",
+      "file": "media/caracara.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "carbonrs",
+      "name": "Nagasaki Carbon RS",
+      "category": "Motocykle",
+      "source": "https://www.gta6car.wiki/_media/b5e292d46089b8ed9493-460.webp",
+      "caption": "Source image used to identify Nagasaki Carbon RS in GTA 6",
+      "kind": "home",
+      "file": "media/carbonrs.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "coquette",
+      "name": "Invetero Coquette D10",
+      "category": "Sport",
+      "source": "https://www.gta6car.wiki/_media/6450c4b0f70456bdea3f-640.webp",
+      "caption": "Source image used to identify Invetero Coquette D10 in GTA 6",
+      "kind": "home",
+      "file": "media/coquette.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "creado",
+      "name": "Vapid Creado",
+      "category": "SUV",
+      "source": "https://www.gta6car.wiki/_media/b07fdd14c4fc4a59ec4b-640.webp",
+      "caption": "Source image used to identify Vapid Creado in GTA 6",
+      "kind": "home",
+      "file": "media/creado.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "dubsta",
+      "name": "Benefactor Dubsta",
+      "category": "SUV",
+      "source": "https://www.gta6car.wiki/_media/299cb20d6cb047b77508-540.webp",
+      "caption": "Source image used to identify Benefactor Dubsta in GTA 6",
+      "kind": "home",
+      "file": "media/dubsta.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "gauntlet",
+      "name": "Bravado Gauntlet Hellfire",
+      "category": "Muscle",
+      "source": "https://www.gta6car.wiki/_media/6bd23fef609eea44b67b-640.webp",
+      "caption": "Source image used to identify Bravado Gauntlet Hellfire in GTA 6",
+      "kind": "home",
+      "file": "media/gauntlet.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "granger",
+      "name": "Declasse Granger 3600LX",
+      "category": "SUV",
+      "source": "https://www.gta6car.wiki/_media/83f9155ff23ca05533d2-640.webp",
+      "caption": "Source image used to identify Declasse Granger 3600LX in GTA 6",
+      "kind": "home",
+      "file": "media/granger.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "boxville",
+      "name": "Brute Boxville",
+      "category": "Vany",
+      "source": "https://www.gta6car.wiki/_media/01bee13c1ca888c4ef37-305.webp",
+      "caption": "Source image used to identify Brute Boxville in GTA 6",
+      "kind": "home",
+      "file": "media/boxville.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "deviant",
+      "name": "Schyster Deviant",
+      "category": "Muscle",
+      "source": "https://www.gta6car.wiki/_media/cbd8cb6e1c69943292db-640.webp",
+      "caption": "GTA 6 Deviant muscle car in a red white and blue stars-and-stripes livery with Deviant script",
+      "kind": "home",
+      "file": "media/deviant.jpg",
+      "credit": "Źródło identyfikacyjne GTA6Car.wiki"
+    },
+    {
+      "id": "cometclassic",
+      "name": "Pfister ’88 Comet",
+      "category": "Klasyczne",
+      "source": "https://gta6smash.com/atlas/photos/eeb7bd4c250a85.webp",
+      "caption": "A grey classic Comet facing the entrance of a single garage.",
+      "kind": "smash",
+      "file": "media/cometclassic.jpg",
+      "credit": "GTA6Smash · materiał referencyjny"
+    },
+    {
+      "id": "cheetah95",
+      "name": "Grotti Cheetah ’95",
+      "category": "Super",
+      "source": "https://img.gta-6-cars.wiki/s_1o2v2v3a6l1a0d/gta-vi-grotti-cheetah-95-official.d0d782db84.jpg",
+      "caption": "Official Grand Theft Auto VI screenshot: ’95 Grotti Cheetah",
+      "kind": "official",
+      "file": "media/cheetah95.jpg",
+      "credit": "Rockstar Games · materiał promocyjny"
+    },
+    {
+      "id": "dominatorbuggy",
+      "name": "Vapid Dominator Buggy ’67",
+      "category": "Off-road",
+      "source": "https://img.gta-6-cars.wiki/s_1o2v2v3a6l1a0d/gta-vi-dominator-buggy-official.ff3fac736b.jpg",
+      "caption": "Official Grand Theft Auto VI screenshot: ’67 Vapid Dominator Buggy",
+      "kind": "official",
+      "file": "media/dominatorbuggy.jpg",
+      "credit": "Rockstar Games · materiał promocyjny"
+    }
+  ],
+  "shops": [
+    {
+      "id": "status",
+      "name": "Status Auto Imports",
+      "category": "Bayside",
+      "source": "https://static.allthings.how/wp-content/uploads/2026/12/01-d247-status-auto-imports-sign.webp",
+      "caption": "GTA 6 Status Auto Imports showroom with its script sign over dark glass in Bayside",
+      "kind": "allthings",
+      "file": "media/status.jpg",
+      "credit": "All Things How · Rockstar Games"
+    },
+    {
+      "id": "marlin",
+      "name": "Marlin Motors",
+      "category": "Southside",
+      "source": "https://static.allthings.how/wp-content/uploads/2026/12/04-d244k-marlin-motors-front.webp",
+      "caption": "GTA 6 Marlin Motors used car dealership front with hexagon roofs in Southside",
+      "kind": "allthings",
+      "file": "media/marlin.jpg",
+      "credit": "All Things How · Rockstar Games"
+    },
+    {
+      "id": "sunrise",
+      "name": "Sunrise Premium Autos",
+      "category": "Southside",
+      "source": "https://static.allthings.how/wp-content/uploads/2026/12/05-d244k-sunrise-premium-autos-front.webp",
+      "caption": "GTA 6 Sunrise Premium Autos red and black dealership front in Southside",
+      "kind": "allthings",
+      "file": "media/sunrise.jpg",
+      "credit": "All Things How · Rockstar Games"
+    },
+    {
+      "id": "leonida",
+      "name": "Leonida Auto World",
+      "category": "Balsero",
+      "source": "https://static.allthings.how/wp-content/uploads/2026/12/03-d244k-leonida-auto-world-entrance.webp",
+      "caption": "GTA 6 Leonida Auto World arched entrance in Balsero at sunset with a help box about Randy",
+      "kind": "allthings",
+      "file": "media/leonida.jpg",
+      "credit": "All Things How · Rockstar Games"
+    },
+    {
+      "id": "ubermacht",
+      "name": "Übermacht Dealers",
+      "category": "Southside",
+      "source": "https://gta6smash.com/atlas/guide/b7ee16bb6f8a256d6e33.webp",
+      "caption": "Map of Southside centered on Übermacht showroom",
+      "kind": "smash",
+      "file": "media/ubermacht.jpg",
+      "credit": "GTA6Smash · mapa referencyjna"
+    }
+  ],
+  "points": [
+    {
+      "id": "southside",
+      "name": "Punkt modowy 1",
+      "x": -583.59,
+      "y": 1459.79,
+      "z": 3.07506
+    },
+    {
+      "id": "ocean_beach",
+      "name": "Punkt modowy 2",
+      "x": -1644.22,
+      "y": -1742.17,
+      "z": 5.39029
+    },
+    {
+      "id": "little_haiti",
+      "name": "Punkt modowy 3",
+      "x": -1637.02,
+      "y": -1797.06,
+      "z": 5.3572
+    },
+    {
+      "id": "vice_point",
+      "name": "Punkt modowy 4",
+      "x": -1620.76,
+      "y": -1883.64,
+      "z": 5.3065
+    },
+    {
+      "id": "key_largo",
+      "name": "Punkt modowy 5",
+      "x": -1579.26,
+      "y": -2195.73,
+      "z": 5.06635
+    },
+    {
+      "id": "port_boat",
+      "name": "Punkt modowy 6",
+      "x": -1598.09,
+      "y": -2325.93,
+      "z": 4.85738
+    },
+    {
+      "id": "island_motors",
+      "name": "Punkt modowy 7",
+      "x": -1970.32,
+      "y": -2334.66,
+      "z": 5.0401
+    }
+  ],
+  "stands": [
+    {
+      "model": "zorrusso",
+      "x": -564.937,
+      "y": 1436.19,
+      "z": 2.99006,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "paragon",
+      "x": -557.477,
+      "y": 1443.67,
+      "z": 2.99006,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "italirsx",
+      "x": -580.569,
+      "y": 1464.66,
+      "z": 2.99006,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "furia",
+      "x": -590.178,
+      "y": 1473.26,
+      "z": 2.99006,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "zorrusso",
+      "x": -581.133,
+      "y": 1481.42,
+      "z": 3.07506,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "jubilee",
+      "x": -567.598,
+      "y": 1478.13,
+      "z": 3.07506,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "windsor2",
+      "x": -528.633,
+      "y": 1470.97,
+      "z": 3.07506,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "italirsx",
+      "x": -557.268,
+      "y": 1437.92,
+      "z": 3.07506,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "paragon",
+      "x": -563.332,
+      "y": 1455.57,
+      "z": 3.07506,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "animus",
+      "x": -1639.98,
+      "y": -1735.83,
+      "z": 5.39762,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "vstr",
+      "x": -1649.76,
+      "y": -1731.48,
+      "z": 5.39039,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "comet7",
+      "x": -1651.67,
+      "y": -1738.37,
+      "z": 5.39039,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "comet7",
+      "x": -1640.84,
+      "y": -1799.9,
+      "z": 5.35725,
+      "radius": 2.3,
+      "spawnX": -1638.94,
+      "spawnY": -1811.52,
+      "spawnZ": 5.35034,
+      "heading": 1.81252
+    },
+    {
+      "model": "comet7",
+      "x": -1640.53,
+      "y": -1797.06,
+      "z": 5.3572,
+      "radius": 2.3,
+      "spawnX": -1638.94,
+      "spawnY": -1811.52,
+      "spawnZ": 5.35034,
+      "heading": 1.81252
+    },
+    {
+      "model": "cypher",
+      "x": -1623.62,
+      "y": -1889.47,
+      "z": 5.3065,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "cypher",
+      "x": -1617.43,
+      "y": -1892.18,
+      "z": 5.31974,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "comet7",
+      "x": -1611.59,
+      "y": -1884.97,
+      "z": 5.3065,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "comet7",
+      "x": -1618.68,
+      "y": -1880.0,
+      "z": 5.3065,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "sentinelclassic2",
+      "x": -1623.41,
+      "y": -1882.35,
+      "z": 5.3065,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "allander",
+      "x": -1594.38,
+      "y": -2208.84,
+      "z": 5.02157,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "vivanite",
+      "x": -1580.75,
+      "y": -2209.16,
+      "z": 5.02181,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "allander",
+      "x": -1567.64,
+      "y": -2208.07,
+      "z": 5.02099,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "baller2",
+      "x": -1611.07,
+      "y": -2316.25,
+      "z": 5.18866,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "baller8",
+      "x": -1609.56,
+      "y": -2377.72,
+      "z": 4.80841,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "baller2",
+      "x": -1607.69,
+      "y": -2360.75,
+      "z": 4.95435,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "baller8",
+      "x": -1608.12,
+      "y": -2348.77,
+      "z": 4.96675,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "aleutian",
+      "x": -1944.77,
+      "y": -2343.42,
+      "z": 4.86509,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "lowline",
+      "x": -1943.31,
+      "y": -2350.22,
+      "z": 4.86731,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "dominator9",
+      "x": -1944.26,
+      "y": -2363.79,
+      "z": 4.86604,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "comet7",
+      "x": -527.957,
+      "y": 1465.35,
+      "z": 3.07506,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "comet7",
+      "x": -532.412,
+      "y": 1469.4,
+      "z": 3.07506,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "comet7",
+      "x": -563.467,
+      "y": 1430.31,
+      "z": 3.07506,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "comet7",
+      "x": -574.482,
+      "y": 1456.13,
+      "z": 3.07506,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "comet7",
+      "x": -583.13,
+      "y": 1473.57,
+      "z": 3.07506,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "comet7",
+      "x": -579.69,
+      "y": 1444.22,
+      "z": 3.07991,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "carbonizzare",
+      "x": -574.7,
+      "y": 1440.15,
+      "z": 3.07991,
+      "radius": 2.3,
+      "spawnX": -575.862,
+      "spawnY": 1428.01,
+      "spawnZ": 3.00497,
+      "heading": 2.1691
+    },
+    {
+      "model": "comet7",
+      "x": -1650.06,
+      "y": -1756.72,
+      "z": 5.44009,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "cavalcade3",
+      "x": -1662.39,
+      "y": -1729.45,
+      "z": 5.39801,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "schafter3",
+      "x": -1621.78,
+      "y": -1712.62,
+      "z": 5.58701,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "dominator",
+      "x": -1619.39,
+      "y": -1717.73,
+      "z": 5.58657,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "dominator",
+      "x": -1614.59,
+      "y": -1728.77,
+      "z": 5.62429,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "meritlx",
+      "x": -1612.47,
+      "y": -1734.25,
+      "z": 5.57339,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "comet7",
+      "x": -1645.5,
+      "y": -1739.35,
+      "z": 5.39032,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "comet7",
+      "x": -1649.64,
+      "y": -1736.9,
+      "z": 5.39039,
+      "radius": 2.3,
+      "spawnX": -1624.85,
+      "spawnY": -1733.74,
+      "spawnZ": 5.48283,
+      "heading": 0.129412
+    },
+    {
+      "model": "comet7",
+      "x": -1633.9,
+      "y": -1802.76,
+      "z": 5.35734,
+      "radius": 2.3,
+      "spawnX": -1638.94,
+      "spawnY": -1811.52,
+      "spawnZ": 5.35034,
+      "heading": 1.81252
+    },
+    {
+      "model": "neon",
+      "x": -1634.35,
+      "y": -1797.09,
+      "z": 5.35734,
+      "radius": 2.3,
+      "spawnX": -1638.94,
+      "spawnY": -1811.52,
+      "spawnZ": 5.35034,
+      "heading": 1.81252
+    },
+    {
+      "model": "banshee",
+      "x": -1640.66,
+      "y": -1797.56,
+      "z": 5.35721,
+      "radius": 2.3,
+      "spawnX": -1638.94,
+      "spawnY": -1811.52,
+      "spawnZ": 5.35034,
+      "heading": 1.81252
+    },
+    {
+      "model": "reblagts",
+      "x": -1626.64,
+      "y": -1854.3,
+      "z": 5.11085,
+      "radius": 2.3,
+      "spawnX": -1638.94,
+      "spawnY": -1811.52,
+      "spawnZ": 5.35034,
+      "heading": 1.81252
+    },
+    {
+      "model": "reblagts",
+      "x": -1624.78,
+      "y": -1863.75,
+      "z": 5.1656,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "cypher",
+      "x": -1635.33,
+      "y": -1868.48,
+      "z": 5.18147,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "cypher",
+      "x": -1636.55,
+      "y": -1859.99,
+      "z": 5.13782,
+      "radius": 2.3,
+      "spawnX": -1638.94,
+      "spawnY": -1811.52,
+      "spawnZ": 5.35034,
+      "heading": 1.81252
+    },
+    {
+      "model": "reblagts",
+      "x": -1616.5,
+      "y": -1900.76,
+      "z": 5.46157,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "reblagts",
+      "x": -1625.07,
+      "y": -1898.0,
+      "z": 5.47023,
+      "radius": 2.3,
+      "spawnX": -1619.44,
+      "spawnY": -1921.27,
+      "spawnZ": 5.08473,
+      "heading": 1.67594
+    },
+    {
+      "model": "greta",
+      "x": -1625.43,
+      "y": -1911.99,
+      "z": 5.13233,
+      "radius": 2.3,
+      "spawnX": -1619.44,
+      "spawnY": -1921.27,
+      "spawnZ": 5.08473,
+      "heading": 1.67594
+    },
+    {
+      "model": "dominator",
+      "x": -1617.7,
+      "y": -1911.18,
+      "z": 5.12938,
+      "radius": 2.3,
+      "spawnX": -1619.44,
+      "spawnY": -1921.27,
+      "spawnZ": 5.08473,
+      "heading": 1.67594
+    },
+    {
+      "model": "xls",
+      "x": -1608.36,
+      "y": -1911.27,
+      "z": 5.12931,
+      "radius": 2.3,
+      "spawnX": -1619.44,
+      "spawnY": -1921.27,
+      "spawnZ": 5.08473,
+      "heading": 1.67594
+    },
+    {
+      "model": "montagne",
+      "x": -1600.82,
+      "y": -1910.59,
+      "z": 5.12937,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "bison3800",
+      "x": -1567.93,
+      "y": -1919.26,
+      "z": 5.12927,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "schafter3",
+      "x": -1582.01,
+      "y": -1921.21,
+      "z": 5.09905,
+      "radius": 2.3,
+      "spawnX": -1600.6,
+      "spawnY": -1895.42,
+      "spawnZ": 5.19674,
+      "heading": 4.82282
+    },
+    {
+      "model": "vectre",
+      "x": -1610.38,
+      "y": -2128.95,
+      "z": 4.95181,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    },
+    {
+      "model": "asterope2",
+      "x": -1533.42,
+      "y": -2146.99,
+      "z": 4.29081,
+      "radius": 2.3,
+      "spawnX": -1610.45,
+      "spawnY": -2180.43,
+      "spawnZ": 4.99363,
+      "heading": 3.15877
+    }
+  ]
+}

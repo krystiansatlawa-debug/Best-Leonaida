@@ -1,0 +1,48 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoLust</title><style>
+*{box-sizing:border-box}body{margin:0;padding:20px;background:radial-gradient(ellipse at 100% 0%,#57314e,transparent 42%),#141322;color:#faf3fa;font:16px Arial,sans-serif;min-height:100vh}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}button:focus,.pk-focus{outline:3px solid #6bf3e7!important;outline-offset:2px}.brand{font-size:38px;font-weight:900;font-style:italic;letter-spacing:-2px;color:#ff78b1}.eyebrow{font-size:11px;letter-spacing:2px;color:#6bf3e7;font-weight:bold}.top,.tabs,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.tabs{margin:18px 0;justify-content:flex-start;overflow:auto}.pill,.action{padding:10px 14px;border:1px solid #60435d;border-radius:20px;white-space:nowrap;background:#292139}.active,.action{background:linear-gradient(110deg,#b92b70,#493666);border-color:#ff78b1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:0;overflow:hidden;border:1px solid #49384f;background:#211c32;border-radius:14px;display:block;width:100%}.card img,.hero{width:100%;display:block;object-fit:cover;aspect-ratio:16/9;background:#29243c}.info{padding:10px}.muted{color:#c3b4ca;font-size:13px;line-height:1.45}.tag{color:#71e5db;font-size:11px;font-weight:bold;letter-spacing:1px}.panel{border:1px solid #71465e;border-radius:16px;background:#211c32;overflow:hidden}.content{padding:16px}h1{font-size:30px;margin:12px 0 5px}h2{font-size:22px;margin:12px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.stat{background:#30243c;border-radius:10px;padding:12px}.stat b{display:block;color:#78eee0;font-size:22px}.filters{display:flex;gap:8px;overflow:auto;padding:5px 3px 12px}.shop{margin:10px 0}.notice{color:#ffb7d4;font-size:13px;min-height:18px}.credit{overflow-wrap:anywhere;font-size:10px;color:#ad9cb5}.back{margin-bottom:12px}
+</style></head><body>
+<div class="top"><div><div class="eyebrow">LEONIDA · MOTOR DIRECTORY</div><div class="brand">AutoLust</div></div><button id="sound" class="pill">Dźwięk: wł.</button></div>
+<nav id="tabs" class="tabs"></nav><main id="main"></main><p id="notice" class="notice" role="status"></p>
+<script>
+const data=__DATA__;
+const root=document.getElementById('main'), tabs=document.getElementById('tabs'), notice=document.getElementById('notice');
+let page='cars', filter='Wszystkie', selected=null, sound=true, audio=null, live=null;
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+function tone(high){if(!sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audio=audio||new A();if(audio.state==='suspended')audio.resume().catch(()=>{});const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='sine';o.frequency.value=high?740:510;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.075);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.08)}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button'))tone(true)});
+let lastFocus=0;document.addEventListener('focusin',()=>{if(Date.now()-lastFocus>110){tone(false);lastFocus=Date.now()}});
+document.getElementById('sound').onclick=function(){sound=!sound;this.textContent='Dźwięk: '+(sound?'wł.':'wył.')};
+function btn(label,cls,fn){const b=el('button',cls,label);b.onclick=fn;return b}
+function nav(p){page=p;selected=null;notice.textContent='';render()}
+function image(item,cls){const i=el('img',cls);i.src=item.image;i.alt=item.name;return i}
+const cats=['Wszystkie',...new Set(data.cars.map(c=>c.category))];
+const values={Muscle:[210000,440,'Mocna sylwetka i charakterystyczny dźwięk silnika.'], 'Klasyczne':[165000,280,'Klasyczna linia nadwozia i styl dawnych lat.'],Sport:[325000,480,'Sportowe proporcje i zwinność na krętych ulicach.'], 'Off-road':[210000,320,'Wysoki prześwit i stylistyka do jazdy poza asfaltem.'],SUV:[280000,350,'Przestronne nadwozie i podwyższona pozycja za kierownicą.'],Pickupy:[150000,280,'Praktyczna skrzynia ładunkowa i terenowy charakter.'],Motocykle:[95000,150,'Lekka sportowa konstrukcja do dynamicznej jazdy.'],Vany:[85000,180,'Dużo miejsca na ładunek i codzienne zadania.'],Super:[850000,780,'Niska sylwetka i wysokie osiągi w klasie super.']};
+const money=n=>'$ '+n.toLocaleString('pl-PL');
+function render(){
+ tabs.replaceChildren();root.replaceChildren();
+ for(const [p,label] of [['cars','Samochody'],['shops','Salony']])tabs.append(btn(label,'pill '+(page===p||p==='cars'&&page==='detail'?'active':''),()=>nav(p)));
+ if(page==='detail'&&selected){detail(selected);return}
+ if(page==='shops'){shops();return}
+ const f=el('div','filters');for(const c of cats)f.append(btn(c,'pill '+(filter===c?'active':''),()=>{filter=c;render()}));root.append(f);
+ const grid=el('div','grid');for(const c of data.cars.filter(c=>filter==='Wszystkie'||c.category===filter)){
+ const card=btn('','card',()=>{selected=c;page='detail';render();window.scrollTo(0,0)});card.append(image(c));const info=el('div','info');info.append(el('div','tag',c.category),el('b','',c.name),el('div','muted','Osiągi i opis ›'));card.append(info);grid.append(card)
+ }root.append(grid)
+}
+function detail(c){
+ root.append(btn('‹ Wróć do katalogu','pill back',()=>nav('cars')));
+ const panel=el('section','panel');panel.append(image(c,'hero'));const body=el('div','content'),v=values[c.category]||[95000,180,'Samochód do codziennej jazdy.'];
+ body.append(el('div','eyebrow',c.category.toUpperCase()),el('h1','',c.name),el('p','muted',v[2]));
+ const stats=el('div','stats');for(const [label,val] of [['Moc',v[1]+' KM'],['Cena',money(v[0])]]){const s=el('div','stat');s.append(el('b','',val),el('span','muted',label));stats.append(s)}body.append(stats,el('p','muted','Wartości orientacyjne AutoLust dla klasy pojazdu. Zakup odbywa się w salonie w świecie gry.'),el('div','credit',c.credit+' · '+c.source));panel.append(body);root.append(panel)
+}
+function shops(){
+ root.append(el('h2','','Salony samochodowe'));for(const s of data.shops){
+ const p=el('section','panel shop');p.append(image(s,'hero'));const b=el('div','content');b.append(el('div','tag',s.category),el('h2','',s.name));
+ b.append(btn('Ustaw trasę GPS','action',()=>action('autolust.route',s.id)),btn('Zapisz pozycję tutaj','pill',()=>{if(window.confirm('Zapisać aktualną pozycję postaci jako ten salon?'))action('autolust.calibrate',s.id)}),el('div','credit',s.credit));p.append(b);root.append(p)
+ }
+ root.append(el('h2','','Punkty modowe'));for(const p of data.points)root.append(btn(p.name+' · GPS','pill shop',()=>action('autolust.route',p.id)))
+}
+async function action(fn,id){try{if(typeof phone==='undefined')throw Error('Brak połączenia z grą');notice.textContent=String(await phone.call(fn,id))}catch(e){notice.textContent=String(e.message||e)}}
+window.addEventListener('phone-back',e=>{if(page==='detail'||page==='shops'){e.preventDefault();nav('cars')}});
+render();
+</script></body></html>

@@ -1,0 +1,30 @@
+# AutoLust
+
+Katalog samochodów do Phone Kit. Aplikacja ma nazwę AutoLust i identyfikator bvdealers.
+Po kliknięciu auta pokazuje zdjęcie, opis, moc i cenę. Kategorie filtrują galerię.
+Dźwięki kliknięć i przechodzenia między elementami można wyłączyć w nagłówku.
+
+## Integracja
+
+Pliki w scripts zachowują strukturę katalogu VISE/scripts. Wymagany jest działający
+Phone Kit z obsługą aplikacji bvdealers i VISE z obsługą map.style oraz map.sprite.
+Przed instalacją wykonaj kopię istniejących plików. Nie uruchamiaj równolegle
+starszych skryptów obsługujących bvdealers. Biblioteki game_ui, list_menu_helpers
+i prompt_helpers pochodzą z VISE.
+
+Zdjęcia są materiałami referencyjnymi z gry lub z materiałów promocyjnych.
+Źródła i podpisy znajdują się w media/catalog.json i w galerii.
+Moc i ceny są orientacyjnymi wartościami projektu, bez potwierdzenia przez Rockstar.
+Galeria służy do oglądania. Zakup w aplikacji jest wyłączony.
+
+W zakładce Salony można ustawić GPS. Nazwane salony bez zweryfikowanych
+współrzędnych wymagają zapisania pozycji postaci na miejscu. Punkty modowe
+pochodzą z konfiguracji referencyjnej i wymagają sprawdzenia w grze.
+Obsługa własnych ikon zależy od dostępności funkcji mapy w wersji VISE.
+
+## Odtwarzanie galerii
+
+Po zmianie media/catalog.json lub zdjęć uruchom python3 tools/build_gallery.py.
+Wygenerowany index.html zawiera obrazy, więc aplikacja nie wymaga internetu.
+Nie przeprowadzono testu w grze. Ten zestaw nie zawiera nowej implementacji
+zakupu auta w świecie ani trwałej rejestracji pojazdu.
