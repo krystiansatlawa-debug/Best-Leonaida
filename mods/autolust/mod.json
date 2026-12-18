@@ -1,0 +1,18 @@
+{
+  "spec": 1,
+  "id": "best-leonaida.autolust",
+  "name": "AutoLust",
+  "version": "0.1.0",
+  "authors": ["Best-Leonaida"],
+  "license": "MIT",
+  "kind": "data",
+  "framework": {
+    "id": "vise",
+    "version": ">=0.5.2"
+  },
+  "entry": "scripts/phone_kit/apps/autolust/app.json",
+  "requires": {
+    "dazacode.phone-kit": ">=0.1.0"
+  },
+  "builds": ["xbox-1.0.2.1"]
+}
