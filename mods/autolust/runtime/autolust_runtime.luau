@@ -13,6 +13,7 @@ Runtime.features = {
     static_catalogue = true,
     buckme_balance = false,
     purchase = false,
+    delivery = false,
     vehicle_spawn = false,
     ownership_save = false,
 }
@@ -43,6 +44,7 @@ function Runtime.start()
     local map = load_module("map_poi_adapter")
     local catalog = load_module("catalog_adapter")
     local buckme = load_module("buckme_adapter")
+    local delivery = load_module("delivery_adapter")
 
     local started = false
 
@@ -60,6 +62,12 @@ function Runtime.start()
         log("Most BuckMe jest aktywny.")
     else
         log("Most BuckMe pozostaje wyłączony.")
+    end
+
+    if delivery and Runtime.features.delivery then
+        log("Adapter dostawy jest aktywny.")
+    else
+        log("Adapter dostawy pozostaje wyłączony.")
     end
 
     if Runtime.features.phone_app_runtime_registration
