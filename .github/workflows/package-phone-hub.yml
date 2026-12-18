@@ -37,8 +37,12 @@ jobs:
           cp phone-kit/README.md package/Best-Leonaida/phone-kit/README.md
           cp phone-hub/phone-hub.json phone-hub/conflict-policy.json package/Best-Leonaida/phone-hub/
           cp mods/the-contractor/README.md package/Best-Leonaida/mods/the-contractor/README.md
-          printf '%s
-'             'Best-Leonaida Phone Hub integration test package'             ''             'This package contains integration manifests and adapter documentation.'             'Install the official phone-kit release separately.'             'Install The Contractor separately from its official source.'             'No original third-party mod binaries are included.'             > package/Best-Leonaida/INSTALL.txt
+          echo 'Best-Leonaida Phone Hub integration test package' > package/Best-Leonaida/INSTALL.txt
+          echo '' >> package/Best-Leonaida/INSTALL.txt
+          echo 'This package contains integration manifests and adapter documentation.' >> package/Best-Leonaida/INSTALL.txt
+          echo 'Install the official phone-kit release separately.' >> package/Best-Leonaida/INSTALL.txt
+          echo 'Install The Contractor separately from its official source.' >> package/Best-Leonaida/INSTALL.txt
+          echo 'No original third-party mod binaries are included.' >> package/Best-Leonaida/INSTALL.txt
           zip -r Best-Leonaida-Phone-Hub-test.zip package/Best-Leonaida
           test -s Best-Leonaida-Phone-Hub-test.zip
           unzip -l Best-Leonaida-Phone-Hub-test.zip
