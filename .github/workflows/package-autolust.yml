@@ -1,0 +1,58 @@
+name: AutoLust test package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mods/autolust/**"
+      - ".github/workflows/package-autolust.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate AutoLust files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f mods/autolust/mod.json
+          test -f mods/autolust/README.md
+          test -f mods/autolust/scripts/phone_kit/apps/autolust/app.json
+          test -f mods/autolust/scripts/phone_kit/apps/autolust/index.html
+          test -f mods/autolust/data/catalog.json
+          test -f mods/autolust/data/menu-schema.json
+          test -f mods/autolust/data/runtime-contract.json
+          test -f mods/autolust/runtime/vise_adapter.luau
+          python3 -m json.tool mods/autolust/mod.json >/dev/null
+          python3 -m json.tool mods/autolust/scripts/phone_kit/apps/autolust/app.json >/dev/null
+          python3 -m json.tool mods/autolust/data/catalog.json >/dev/null
+          python3 -m json.tool mods/autolust/data/menu-schema.json >/dev/null
+          python3 -m json.tool mods/autolust/data/runtime-contract.json >/dev/null
+
+      - name: Build AutoLust test ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf package AutoLust-test.zip
+          mkdir -p package/AutoLust
+          cp -r mods/autolust/. package/AutoLust/
+          echo 'AutoLust test package' > package/AutoLust/INSTALL.txt
+          echo 'This is a test integration package, not a compiled GTA VI mod.' >> package/AutoLust/INSTALL.txt
+          echo 'Purchases, BuckMe, vehicle spawn and ownership save are disabled.' >> package/AutoLust/INSTALL.txt
+          zip -r AutoLust-test.zip package/AutoLust
+          test -s AutoLust-test.zip
+          unzip -l AutoLust-test.zip
+
+      - name: Upload AutoLust test package
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoLust-test
+          path: AutoLust-test.zip
+          if-no-files-found: error
