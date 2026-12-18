@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "currency": "BuckMe",
+  "vehicles": [
+    {
+      "id": "autolust_sentinel",
+      "name": "Sentinel",
+      "class": "Sedan",
+      "price": 28500,
+      "top_speed": 178,
+      "acceleration": 6.8,
+      "seats": 5,
+      "available": true
+    },
+    {
+      "id": "autolust_vortex",
+      "name": "Vortex",
+      "class": "Sports",
+      "price": 92500,
+      "top_speed": 238,
+      "acceleration": 3.9,
+      "seats": 2,
+      "available": true
+    },
+    {
+      "id": "autolust_ranger",
+      "name": "Ranger",
+      "class": "SUV",
+      "price": 67500,
+      "top_speed": 198,
+      "acceleration": 5.7,
+      "seats": 5,
+      "available": true
+    },
+    {
+      "id": "autolust_mariner",
+      "name": "Mariner",
+      "class": "Luxury",
+      "price": 156000,
+      "top_speed": 221,
+      "acceleration": 4.8,
+      "seats": 4,
+      "available": true
+    }
+  ]
+}
