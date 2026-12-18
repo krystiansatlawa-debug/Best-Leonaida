@@ -1,0 +1,24 @@
+{
+  "reference_mod": "Brian's Boat Works & Marina",
+  "reference_version": "1.0.1",
+  "reference_runtime": {
+    "vise": "0.6.0",
+    "vicehook": "0.3.2",
+    "game_build": "1.0.2.1"
+  },
+  "confirmed_flow": [
+    "read_active_character_buckme_account",
+    "show_price_before_confirm",
+    "charge_account_on_confirm",
+    "add_asset_to_fleet",
+    "show_receipt"
+  ],
+  "autolust_adaptation": {
+    "asset": "vehicle",
+    "payment_source": "active_character_buckme_account",
+    "receipt_required": true,
+    "duplicate_charge_protection": true,
+    "ownership_after_payment_only": true
+  },
+  "implementation_note": "Use the public behavior as an integration reference; do not copy proprietary or unlicensed source code."
+}
