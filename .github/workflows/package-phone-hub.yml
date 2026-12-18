@@ -18,22 +18,24 @@ jobs:
       - name: Validate integration manifests
         shell: bash
         run: |
+          set -euo pipefail
           test -f phone-kit/README.md
           test -f phone-hub/phone-hub.json
           test -f phone-hub/conflict-policy.json
-          test -f adapters/the-contractor/README.md
+          test -f mods/the-contractor/README.md
           python3 -m json.tool phone-hub/phone-hub.json >/dev/null
           python3 -m json.tool phone-hub/conflict-policy.json >/dev/null
 
       - name: Create test package
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p package/Best-Leonaida/phone-kit
           mkdir -p package/Best-Leonaida/phone-hub
-          mkdir -p package/Best-Leonaida/adapters/the-contractor
+          mkdir -p package/Best-Leonaida/mods/the-contractor
           cp phone-kit/README.md package/Best-Leonaida/phone-kit/
           cp phone-hub/*.json package/Best-Leonaida/phone-hub/
-          cp adapters/the-contractor/README.md package/Best-Leonaida/adapters/the-contractor/
+          cp mods/the-contractor/README.md package/Best-Leonaida/mods/the-contractor/
           cat > package/Best-Leonaida/INSTALL.txt <<'EOF'
 Best-Leonaida Phone Hub integration test package
 
