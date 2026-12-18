@@ -53,5 +53,5 @@ EOF
         uses: actions/upload-artifact@v4
         with:
           name: Best-Leonaida-Phone-Hub-test
-          path: ${{ github.workspace }}/Best-Leonaida-Phone-Hub-test.zip
+          path: Best-Leonaida-Phone-Hub-test.zip
           if-no-files-found: error
