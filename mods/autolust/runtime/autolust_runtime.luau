@@ -48,6 +48,7 @@ function Runtime.start()
     local input = load_module("input_adapter")
     local map = load_module("map_poi_adapter")
     local catalog = load_module("catalog_adapter")
+    local models = load_module("model_registry_adapter")
     local preview = load_module("vehicle_preview_adapter")
     local customization = load_module("customization_adapter")
     local buckme = load_module("buckme_adapter")
@@ -57,6 +58,10 @@ function Runtime.start()
 
     if vise_adapter and type(vise_adapter.start) == "function" then
         started = vise_adapter.start() == true or started
+    end
+
+    if models and models.config and models.config.require_verified then
+        log("Rejestr modeli aktywny — niezweryfikowane modele są blokowane.")
     end
 
     if catalog and Runtime.features.static_catalogue and catalog.is_available() then
