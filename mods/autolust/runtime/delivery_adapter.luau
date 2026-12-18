@@ -15,7 +15,9 @@ Delivery.config = {
 }
 
 local function log(message)
-    print("[AutoLust][Delivery] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust][Delivery] " .. message)
+    end
 end
 
 function Delivery.create_order(vehicle_id, total, player_id)
@@ -51,6 +53,7 @@ end
 
 function Delivery.deliver(order, point_id)
     if not Delivery.config.enabled then
+        log("Dostawa jest wyłączona.")
         return false
     end
 
