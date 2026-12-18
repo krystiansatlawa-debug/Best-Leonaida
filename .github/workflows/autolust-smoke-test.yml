@@ -1,0 +1,59 @@
+name: AutoLust Smoke Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mods/autolust/runtime/**"
+      - ".github/workflows/autolust-smoke-test.yml"
+  pull_request:
+    paths:
+      - "mods/autolust/runtime/**"
+      - ".github/workflows/autolust-smoke-test.yml"
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate safe test mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("mods/autolust/runtime/test-config.json")
+          config = json.loads(path.read_text())
+          scope = config["test_scope"]
+
+          assert config["mode"] == "smoke_test"
+          assert scope["single_dealership"] == "autolust_main"
+          assert scope["single_marker"] is True
+          assert scope["single_prompt"] is True
+
+          forbidden = [
+              "customization",
+              "buckme",
+              "purchase",
+              "vehicle_spawn",
+              "ownership_save",
+          ]
+          for key in forbidden:
+              assert scope[key] is False, f"{key} must remain disabled"
+
+          print("AutoLust smoke-test configuration is safe.")
+          PY
+
+      - name: Check adapter safety defaults
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'purchasesEnabled = false' mods/autolust/runtime/vise_adapter.luau
+          grep -q 'mapMarkersEnabled = false' mods/autolust/runtime/vise_adapter.luau
+          grep -q 'showroomInteractionEnabled = false' mods/autolust/runtime/vise_adapter.luau
+          echo "Adapter safety defaults are disabled."
