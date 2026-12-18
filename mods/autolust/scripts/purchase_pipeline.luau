@@ -3,6 +3,7 @@
 
 local Payment = require("buckme_runtime_bridge")
 local Ownership = require("ownership_runtime_bridge")
+local Delivery = require("delivery_runtime_bridge")
 
 local M = {}
 
@@ -57,9 +58,17 @@ function M.execute(request)
     }
   end
 
+  local delivery = Delivery.request({
+    ownership_key = ownership.ownership_key,
+    transaction_id = payment.transaction_id,
+    delivery_point = request.delivery_point
+  })
+
   return {
-    ok = true,
-    code = "PURCHASE_COMPLETED",
+    ok = delivery.ok == true,
+    code = delivery.ok == true and "PURCHASE_COMPLETED_DELIVERY_PENDING" or "PURCHASE_COMPLETED_DELIVERY_UNAVAILABLE",
+    delivery_status = delivery.code,
+    charged = true,
     transaction_id = payment.transaction_id,
     plate = plate,
     ownership_key = ownership.ownership_key,
