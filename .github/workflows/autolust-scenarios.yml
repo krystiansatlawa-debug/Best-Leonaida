@@ -1,0 +1,54 @@
+name: AutoLust scenario safety
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mods/autolust/data/test-scenarios.json"
+      - "mods/autolust/data/ownership-schema.json"
+      - ".github/workflows/autolust-scenarios.yml"
+  pull_request:
+    paths:
+      - "mods/autolust/data/test-scenarios.json"
+      - "mods/autolust/data/ownership-schema.json"
+      - ".github/workflows/autolust-scenarios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scenarios:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate scenario safety
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          scenarios = json.loads(Path("mods/autolust/data/test-scenarios.json").read_text())
+          ownership = json.loads(Path("mods/autolust/data/ownership-schema.json").read_text())
+
+          cases = scenarios["scenarios"]
+          assert len(cases) >= 7
+          assert scenarios["global_safety"]["money_must_remain_unchanged"] is True
+          assert scenarios["global_safety"]["save_must_remain_unchanged"] is True
+          assert scenarios["global_safety"]["unverified_models_must_not_spawn"] is True
+
+          for case in cases:
+              assert case["mutates_money"] is False
+              assert case["mutates_save"] is False
+
+          safety = ownership["safety"]
+          assert safety["do_not_save_without_payment"] is True
+          assert safety["do_not_save_without_transaction_id"] is True
+          assert safety["do_not_save_unverified_model"] is True
+
+          print(f"Validated {len(cases)} safe AutoLust scenarios.")
+          PY
