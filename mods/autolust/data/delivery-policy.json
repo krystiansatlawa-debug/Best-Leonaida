@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "dealership": {
+    "id": "autolust_main",
+    "name": "AutoLust Vice City",
+    "delivery_required": true
+  },
+  "pickup_points": [
+    {
+      "id": "autolust_showroom",
+      "name": "Salon AutoLust",
+      "type": "showroom"
+    },
+    {
+      "id": "player_garage",
+      "name": "Garaż gracza",
+      "type": "garage"
+    }
+  ],
+  "rules": {
+    "vehicle_created_after_payment": true,
+    "vehicle_saved_after_delivery": true,
+    "one_delivery_per_order": true,
+    "unknown_order_blocks_delivery": true
+  },
+  "flow": [
+    "select_delivery_point",
+    "spawn_or_assign_vehicle",
+    "confirm_delivery",
+    "save_vehicle_ownership"
+  ]
+}
