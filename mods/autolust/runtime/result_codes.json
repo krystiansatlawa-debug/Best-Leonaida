@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "codes": {
+    "ok": "OK",
+    "disabled": "FEATURE_DISABLED",
+    "missing_api": "API_UNAVAILABLE",
+    "invalid_input": "INVALID_INPUT",
+    "not_confirmed": "NOT_CONFIRMED",
+    "insufficient_funds": "INSUFFICIENT_FUNDS",
+    "transaction_uncertain": "TRANSACTION_UNCERTAIN",
+    "unknown_order": "UNKNOWN_ORDER",
+    "already_delivered": "ALREADY_DELIVERED",
+    "invalid_delivery_point": "INVALID_DELIVERY_POINT"
+  }
+}
