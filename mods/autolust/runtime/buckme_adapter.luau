@@ -18,6 +18,15 @@ local function log(message)
     end
 end
 
+local function result(code, message, data)
+    return {
+        ok = code == "OK",
+        code = code,
+        message = message,
+        data = data,
+    }
+end
+
 function BuckMe.is_available()
     return BuckMe.config.enabled == true
 end
@@ -32,28 +41,38 @@ function BuckMe.validate_total(total)
 end
 
 function BuckMe.request_balance(player_id)
-    if not BuckMe.is_available() or player_id == nil then
+    if not BuckMe.is_available() then
         log("Odczyt salda jest niedostępny.")
-        return nil
+        return result("API_UNAVAILABLE", "BuckMe nie jest podłączone.")
     end
 
-    return nil
+    if player_id == nil then
+        return result("INVALID_INPUT", "Brak identyfikatora gracza.")
+    end
+
+    return result("API_UNAVAILABLE", "Brak potwierdzonego odczytu salda BuckMe.")
 end
 
 function BuckMe.debit(player_id, total, confirmation)
     if not BuckMe.can_debit() then
         log("Pobieranie środków jest wyłączone.")
-        return nil
+        return result("FEATURE_DISABLED", "Płatność jest wyłączona.")
     end
 
-    if player_id == nil
-        or not BuckMe.validate_total(total)
-        or confirmation ~= true then
-        log("Odrzucono nieprawidłową lub niepotwierdzoną płatność.")
-        return nil
+    if player_id == nil or not BuckMe.validate_total(total) then
+        return result("INVALID_INPUT", "Nieprawidłowy gracz lub kwota.")
     end
 
-    return nil
+    if confirmation ~= true then
+        return result("NOT_CONFIRMED", "Zakup nie został potwierdzony.")
+    end
+
+    if BuckMe.config.require_balance_readback
+        or BuckMe.config.require_transaction_id then
+        return result("API_UNAVAILABLE", "Brakuje bezpiecznego mostu transakcji BuckMe.")
+    end
+
+    return result("TRANSACTION_UNCERTAIN", "Transakcja nie została wykonana.")
 end
 
 return BuckMe
