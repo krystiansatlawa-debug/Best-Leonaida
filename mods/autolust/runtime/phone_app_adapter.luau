@@ -1,6 +1,5 @@
 -- AutoLust phone application adapter
--- Rejestracja jest celowo osłonięta, dopóki wybrana wersja VISE nie zostanie
--- potwierdzona w środowisku testowym.
+-- Rejestracja aplikacji przez VISE z bezpiecznym fallbackiem.
 
 local PhoneAdapter = {}
 
@@ -8,7 +7,8 @@ PhoneAdapter.config = {
     enabled = true,
     app_id = "best_leonaida.autolust",
     title = "AutoLust",
-    entry = "mods/autolust/scripts/phone_kit/apps/autolust/index.html",
+    icon = nil,
+    screen = nil,
 }
 
 local function log(message)
@@ -17,50 +17,38 @@ local function log(message)
     end
 end
 
-local function try_load_phone_shell()
-    local ok, shell = pcall(function()
-        return require("phone_app")
-    end)
-
-    if not ok or shell == nil then
-        log("phone_app niedostępne — aplikacja pozostaje w trybie manifestu.")
-        return nil
-    end
-
-    return shell
-end
-
 function PhoneAdapter.register()
     if not PhoneAdapter.config.enabled then
         log("Rejestracja aplikacji wyłączona.")
         return false
     end
 
-    local shell = try_load_phone_shell()
-    if shell == nil then
-        return false
+    local phone = nil
+    if vise and vise.gameui and vise.gameui.phone then
+        phone = vise.gameui.phone
     end
 
-    if type(shell.register) ~= "function" then
-        log("Brak potwierdzonej funkcji register — pomijam rejestrację.")
-        return false
+    if phone and type(phone.app_add) == "function" then
+        local ok, result = pcall(function()
+            return phone.app_add(
+                PhoneAdapter.config.app_id,
+                PhoneAdapter.config.title,
+                PhoneAdapter.config.icon,
+                PhoneAdapter.config.screen
+            )
+        end)
+
+        if ok and result ~= false then
+            log("AutoLust dodany do siatki telefonu przez VISE.")
+            return true
+        end
+
+        log("VISE odrzuciło rejestrację aplikacji telefonu.")
+    else
+        log("phone.app_add niedostępne — pozostaje manifest phone-kit.")
     end
 
-    local ok, result = pcall(function()
-        return shell.register({
-            id = PhoneAdapter.config.app_id,
-            title = PhoneAdapter.config.title,
-            entry = PhoneAdapter.config.entry,
-        })
-    end)
-
-    if not ok then
-        log("Rejestracja odrzucona przez runtime — " .. tostring(result))
-        return false
-    end
-
-    log("AutoLust zarejestrowany w telefonie.")
-    return result ~= false
+    return false
 end
 
 return PhoneAdapter
