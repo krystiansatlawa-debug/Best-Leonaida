@@ -3,6 +3,7 @@ local C = require("autolust_catalog")
 local Specs = require("autolust_specs")
 local Showroom = require("autolust_showroom")
 local Marlin = require("autolust_marlin")
+local Seller = require("autolust_seller")
 local UI = require("game_ui")
 local map = UI.map
 local positions = vise.storage.get("autolust_positions") or {}
@@ -41,7 +42,7 @@ local function mark(s)
   end
   local style = styles[s.id]
   if sprite and not style then
-    style = map.style("autolust_"..s.id, {sprite=sprite, size=1.15})
+    style = map.style("autolust_"..s.id, {sprite=sprite, size=1.15, frame_color=0x202039, sprite_color=0xFFFFFF})
     if style then styles[s.id] = style end
   end
   -- Always request the label, including when custom sprite support is unavailable.
@@ -63,6 +64,10 @@ local function handle(c)
     if not p then reply(c.id, false, "Najpierw zapisz pozycję salonu."); return end
     local ok = native("HUD::_SET_NEW_WAYPOINT_AT_COORD", "f32,f32,f32,i32->", p.x,p.y,p.z,0)
     reply(c.id, ok, if ok then "Ustawiono punkt GPS." else "Nie udało się ustawić GPS.")
+  elseif c.fn == "autolust.calibrate_seller" then
+    if id~="marlin" then reply(c.id,false,"Nieprawidłowy salon.");return end
+    local ok,msg=Seller.capture()
+    reply(c.id,ok,msg)
   elseif c.fn == "autolust.calibrate" then
     if not s or s.x then reply(c.id, false, "Nieprawidłowy salon."); return end
     local ok, ped = native("PLAYER::PLAYER_PED_ID", "->h")
@@ -104,7 +109,7 @@ vise.on_tick(function(dt)
   end
   local marlin_position=coords(by_id.marlin)
   Showroom.tick(dt,areas)
-  Marlin.tick(dt,marlin_position,Showroom.is_busy(),Showroom.near_model())
+  Marlin.tick(dt,marlin_position,Showroom.is_busy(),Showroom.near_model(),Seller.near())
   UI.update()
 end)
 vise.on_unload(function(reason)

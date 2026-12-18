@@ -86,3 +86,13 @@ orientacyjne. Rozpoznawanie modeli i zgodność punktu salonu wymagają testu w 
 
 Czcionka DejaVu Sans Condensed jest udostępniona na licencji z pliku
 `scripts/autolust/fonts/LICENSE.txt`.
+
+### Katalog przy sprzedawczyni Marlin Motors
+
+W aplikacji AutoLust → Salony zapisz pozycję Marlin Motors. Podejdź do
+sprzedawczyni na 1–2 m i wybierz „Zapisz sprzedawczynię”. Zapis obejmuje
+model i pozycję najbliższej postaci. Następnie przytrzymaj LT/L2 i wybierz
+„Przeglądaj katalog” przy tej postaci. A/Cross otwiera ofertę.
+Rozpoznawanie wymaga obecności postaci w zapisanym miejscu. Integracja
+korzysta z odczytu NPC przez VISE i wymaga sprawdzenia w grze.
+Ramka stylu własnych znaczników mapy ma ciemny kolor.

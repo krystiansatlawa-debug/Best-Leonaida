@@ -114,7 +114,9 @@ function routes(c){
 function shops(){
  root.append(el('h2','','Salony samochodowe'));for(const s of data.shops){
  const p=el('section','panel shop');p.append(image(s,'hero'));const b=el('div','content');b.append(el('div','tag',s.category),el('h2','',s.name));
- b.append(btn('Ustaw trasę GPS','action',()=>action('autolust.route',s.id)),btn('Zapisz pozycję tutaj','pill',()=>{if(window.confirm('Zapisać aktualną pozycję postaci jako ten salon?'))action('autolust.calibrate',s.id)}),el('div','credit',s.credit));p.append(b);root.append(p)
+ b.append(btn('Ustaw trasę GPS','action',()=>action('autolust.route',s.id)),btn('Zapisz pozycję tutaj','pill',()=>{if(window.confirm('Zapisać aktualną pozycję postaci jako ten salon?'))action('autolust.calibrate',s.id)}),el('div','credit',s.credit));
+ if(s.id==='marlin')b.append(btn('Zapisz sprzedawczynię','pill',()=>action('autolust.calibrate_seller',s.id)));
+ p.append(b);root.append(p)
  }
  root.append(el('h2','','Punkty modowe'));for(const p of data.points)root.append(btn(p.name+' · GPS','pill shop',()=>action('autolust.route',p.id)))
 }

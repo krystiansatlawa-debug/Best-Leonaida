@@ -35,16 +35,18 @@ local BLOCK={0x4CF871D0,0x0F39B3D4,0x972F8D1E,0xE8342FF2,0x580C4473,
   0xF6BB7378,0x424BD2D2,0x4D8FB4C1,0xFDA83190}
 local dialogue,consumed,keyboard_focus=false,false,false
 local selected_car=nil
+local seller_action=false
 local function stock_index(model)
   if not model then return nil end
   for i,car in ipairs(stock) do if car.model~="" and car.model==model then return i end end
   return nil
 end
-function M.tick(dt,position,busy,car_model)
+function M.tick(dt,position,busy,car_model,seller_near)
   local pad=vise.input.pad_connected()
   local lt=if pad then vise.input.pad_axis("LT")>0.65 else keyboard_focus
   local target=stock_index(car_model)
-  local eligible=target~=nil and near(position)
+  local eligible=near(position) and (target~=nil or seller_near==true)
+  seller_action=seller_near==true and near(position)
   was_near=eligible
   if opened then
     for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
@@ -104,7 +106,7 @@ vise.ui.on_hud(function()
       end
       vise.ui.draw_text(px,py,label,1,1,1,1,font)
     end
-    if dialogue and selected_car then
+    if dialogue and (selected_car or seller_action) then
       local pad=vise.input.pad_connected()
       local t=if pad then vise.input.pad_type() else "none"
       local key=if not pad then "ENTER" elseif t=="dualsense" or t=="dualshock" then "X" else "A"
