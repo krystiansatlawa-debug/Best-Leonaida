@@ -41,7 +41,8 @@ jobs:
           cp -r mods/autolust/runtime/*.luau package/VODKA/scripts/
           cp -r mods/autolust/data package/VODKA/scripts/autolust_data
           cp -r mods/autolust/assets package/VODKA/scripts/autolust_assets
-          cp -r mods/autolust/scripts/*.luau package/VODKA/scripts/ 2>/dev/null || true
+          # Do not copy mods/autolust/scripts/*.luau to the root: those are helper modules,
+          # not standalone VISE entrypoints, and auto-running them breaks require().
           cp -r mods/autolust/scripts/phone_kit/apps/autolust/. package/VODKA/scripts/phone_kit/apps/autolust/
           
           # Phone Kit only; VISE and Kerosene are not bundled
