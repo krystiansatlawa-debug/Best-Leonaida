@@ -61,3 +61,7 @@ modeli menu informuje o braku danych. Zakup jest dostępny wyłącznie przy
 stanowisku zgodnym z modelem i z konfiguracją dostawy. Poza stanowiskami
 nazwany salon wymaga zapisania pozycji w aplikacji. Weryfikacja w grze
 pozostaje konieczna.
+
+Na kontrolerze oferta otwiera się przez wciśnięcie lewego joysticka
+(L3 na PlayStation, LS na Xbox). Podpowiedź jest wyświetlana w HUD przy
+wykrytym aucie. Na klawiaturze pozostaje podpowiedź gry.

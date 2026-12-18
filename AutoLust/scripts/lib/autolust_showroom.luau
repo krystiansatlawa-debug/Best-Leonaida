@@ -8,6 +8,7 @@ local prompt, prompt_car, active, order = nil, nil, nil, nil
 local menu_owned = false
 local scan = 0
 local prompt_retry = 0
+local pad_target = nil
 local BANK = 0x545AA73A
 local hashes = {}
 local function n(name, sig, ...)
@@ -181,15 +182,18 @@ local function tick(dt,areas)
   prompt_retry=math.max(0,prompt_retry-dt)
   advance(dt)
   if menu_owned and not UI.is_menu_open() then close() end
-  if order or menu_owned then clear_prompt();return end
+  if order or menu_owned then pad_target=nil;clear_prompt();return end
+  local pad=vise.input.pad_connected()
+  if pad then clear_prompt() else pad_target=nil end
   scan-=dt
   if scan<=0 then
     scan=0.25
     local p=me()
     local s,v=nil,nil
     if p and type(p.x)=="number" and type(p.y)=="number" and type(p.z)=="number" then s,v=find(p,areas) end
+    if pad then pad_target=if v then s else nil end
     if prompt and (v~=prompt_car or not Prompt.exists(prompt)) then clear_prompt() end
-    if s and v and not prompt and prompt_retry<=0 then
+    if not pad and s and v and not prompt and prompt_retry<=0 then
       local why
       prompt,why=Prompt.on(v,"Pokaz oferte samochodu",0,0,1.1)
       if prompt then prompt_car=v
@@ -197,7 +201,13 @@ local function tick(dt,areas)
     end
     active=s
   end
-  if prompt and active and Prompt.pressed(prompt) then
+  if pad and pad_target and vise.input.pad_just_pressed("LS") then
+    local s=pad_target
+    pad_target=nil
+    open_details(s)
+    return
+  end
+  if not pad and prompt and active and Prompt.pressed(prompt) then
     local s=active
     clear_prompt()
     open_details(s)
@@ -212,9 +222,20 @@ function M.tick(dt,areas)
   end
 end
 function M.close()
+  pad_target=nil
   clear_prompt()
   if menu_owned then pcall(UI.close_menu) end
   if order then finish(nil) end
   close()
+end
+-- A separate HUD label avoids the game's enter-vehicle interaction glyph.
+if type(vise.ui)=="table" and type(vise.ui.on_hud)=="function" then
+  vise.ui.on_hud(function()
+    if not pad_target or menu_owned or order then return end
+    local label=if vise.input.pad_type()=="dualsense" or vise.input.pad_type()=="dualshock" then "L3" else "LS"
+    vise.ui.draw_rect(24,160,262,42,0.07,0.05,0.13,0.92,8)
+    vise.ui.draw_rect(24,160,4,42,0.95,0.28,0.68,1,2)
+    vise.ui.draw_text(36,171,label.."  Pokaz oferte samochodu",0.98,0.86,0.95,1)
+  end)
 end
 return M
