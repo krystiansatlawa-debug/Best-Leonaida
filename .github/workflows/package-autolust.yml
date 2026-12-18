@@ -1,4 +1,4 @@
-name: AutoLust and Phone Kit installer
+name: Combined AutoLust Phone Kit installer
 
 on:
   workflow_dispatch:
@@ -37,15 +37,14 @@ jobs:
           mkdir -p package/VODKA/mods/autolust
           cp -r mods/autolust/. package/VODKA/mods/autolust/
           unzip -q third-party/phone-kit/dazacode.phone-kit-0.3.0.zip -d package/VODKA/mods/
-          cat > package/VODKA/INSTALL.txt <<'EOF'
-AutoLust + Phone Kit installation package
-
-Copy the CONTENTS of this package into the VODKA folder.
-AutoLust and Phone Kit are already placed under VODKA/mods/.
-
-Requires VISE/VODKA and WebView2.
-AutoLust is still a runtime integration test.
-EOF
+          printf '%s\n' \
+            'AutoLust + Phone Kit installation package' \
+            '' \
+            'Copy the CONTENTS of this package into the VODKA folder.' \
+            'AutoLust and Phone Kit are already placed under VODKA/mods/.' \
+            '' \
+            'Requires VISE/VODKA and WebView2.' \
+            'AutoLust is still a runtime integration test.' > package/VODKA/INSTALL.txt
           cd package/VODKA
           zip -r ../../AutoLust-PhoneKit-VODKA.zip .
           cd ../..
