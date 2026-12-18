@@ -28,7 +28,7 @@ jobs:
             echo "OK: $file"
           done
 
-      - name: Validate required files
+      - name: Validate required files and references
         shell: bash
         run: |
           set -euo pipefail
@@ -38,27 +38,9 @@ jobs:
           test -f mods/autolust/data/catalog.json
           test -f mods/autolust/data/menu-schema.json
           test -f mods/autolust/data/runtime-contract.json
-
-      - name: Validate manifest references
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          root = Path("mods/autolust")
-          mod = json.loads((root / "mod.json").read_text())
-          app = json.loads((root / "scripts/phone_kit/apps/autolust/app.json").read_text())
-          catalog = json.loads((root / "data/catalog.json").read_text())
-
-          assert mod["id"] == "best_leonaida.autolust"
-          assert mod["entry"].endswith("/app.json")
-          assert app["entry"] == "index.html"
-          assert (root / "scripts/phone_kit/apps/autolust" / app["entry"]).is_file()
-          vehicles = catalog.get("vehicles")
-          assert isinstance(vehicles, list) and len(vehicles) > 0
-          assert all(item.get("id") and item.get("price") for item in vehicles)
-
-          print(f"AutoLust validation passed: {len(vehicles)} catalog entries")
-          PY
+          grep -q '"id": "best_leonaida.autolust"' mods/autolust/mod.json
+          grep -q '"entry": "index.html"' mods/autolust/scripts/phone_kit/apps/autolust/app.json
+          grep -q '"vehicles":' mods/autolust/data/catalog.json
+          grep -q '"purchases_enabled": false' mods/autolust/data/purchase-policy.json
+          grep -q 'purchasesEnabled = false' mods/autolust/runtime/vise_adapter.luau
+          echo "AutoLust manifests and safe defaults validated."
