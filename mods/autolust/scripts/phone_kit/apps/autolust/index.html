@@ -8,9 +8,10 @@
   <style>
     body { margin: 0; padding: 18px; }
     .pk-list { display: grid; gap: 8px; }
-    button { text-align: left; padding: 12px; cursor: pointer; }
-    #details { margin-top: 16px; padding: 12px; border: 1px solid #444; }
+    button, select { text-align: left; padding: 12px; cursor: pointer; }
+    #details, #customization { margin-top: 16px; padding: 12px; border: 1px solid #444; }
     .pk-muted { opacity: .7; }
+    .locked { opacity: .55; }
   </style>
 </head>
 <body>
@@ -31,6 +32,14 @@
     <section id="details" aria-live="polite">
       <strong>Wybierz pojazd</strong>
       <p class="pk-muted">Przycisk zakupu jest niedostępny w wersji testowej.</p>
+    </section>
+    <section id="customization" class="locked" aria-label="Personalizacja">
+      <strong>Personalizacja — podgląd</strong>
+      <p class="pk-muted">Lakier, tablice, koła i osiągi zostaną podłączone po integracji VISE.</p>
+      <label><input type="checkbox" disabled> Lakier premium</label><br>
+      <label><input type="checkbox" disabled> Tablice niestandardowe</label><br>
+      <label><input type="checkbox" disabled> Koła sportowe</label><br>
+      <label><input type="checkbox" disabled> Pakiet osiągów</label>
     </section>
     <p class="pk-muted">Wersja demonstracyjna. BuckMe, zakup, spawn i zapis są wyłączone.</p>
   </main>
