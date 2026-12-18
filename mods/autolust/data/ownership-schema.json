@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "record": {
+    "ownership_id": "auto-generated",
+    "player_id": "runtime-player-id",
+    "vehicle_id": "autolust_sentinel",
+    "game_model": "verified-game-model",
+    "model_hash": "verified-model-hash",
+    "plate": "runtime-plate",
+    "customization": {
+      "paint": null,
+      "plate_style": null,
+      "wheels": null,
+      "performance": null
+    },
+    "purchase": {
+      "provider": "BuckMe",
+      "transaction_id": "runtime-transaction-id",
+      "total": 0,
+      "status": "paid"
+    },
+    "delivery": {
+      "point_id": "player_garage",
+      "delivered": false
+    },
+    "save": {
+      "owned": false,
+      "save_key": "best_leonaida.autolust.ownership",
+      "last_updated": null
+    }
+  },
+  "required_before_save": [
+    "player_id",
+    "vehicle_id",
+    "game_model",
+    "model_hash",
+    "plate",
+    "transaction_id",
+    "purchase.status",
+    "delivery.point_id"
+  ],
+  "safety": {
+    "do_not_save_without_payment": true,
+    "do_not_save_without_transaction_id": true,
+    "do_not_save_unverified_model": true,
+    "do_not_overwrite_unknown_vehicle": true
+  }
+}
