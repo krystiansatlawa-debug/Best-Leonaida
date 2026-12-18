@@ -97,19 +97,30 @@ vise.ui.on_hud(function()
   local ui_scale=math.min(vw/1920,vh/1080)
   hud_font=vise.ui.load_font("autolust/fonts/CondensedBold.ttf",math.clamp(math.floor(22*ui_scale+0.5),12,48))
   if not opened then
+    -- In-world action hints use the game's compact, outlined lower-right style.
+    local function outlined(px,py,label,font)
+      for _,o in ipairs({{-2,0},{2,0},{0,-2},{0,2},{-1,-1},{1,-1},{-1,1},{1,1}}) do
+        vise.ui.draw_text(px+o[1],py+o[2],label,0.02,0.025,0.04,0.95,font)
+      end
+      vise.ui.draw_text(px,py,label,1,1,1,1,font)
+    end
     if dialogue and selected_car then
-      local x,y=vw-355,vh-138
-      rect(x,y,325,108,0.035,0.055,0.10,0.96,10)
-      text(x+16,y+11,"MARLIN MOTORS",0.98,0.55,0.71)
-      rect(x+12,y+36,300,26,0.24,0.17,0.24,1,3)
-      rect(x+12,y+36,3,26,1,0.47,0.66,1,1)
-      text(x+20,y+39,"PRZEGLĄDAJ KATALOG",1,0.57,0.72)
-      text(x+16,y+63,stock[selected_car].name,0.72,0.78,0.86)
-      text(x+16,y+83,if vise.input.pad_connected() then "A / Cross - wybierz" else "Enter - wybierz",0.72,0.78,0.86)
+      local pad=vise.input.pad_connected()
+      local t=if pad then vise.input.pad_type() else "none"
+      local key=if not pad then "ENTER" elseif t=="dualsense" or t=="dualshock" then "X" else "A"
+      local label="PRZEGLĄDAJ KATALOG"
+      local tw=vise.ui.measure_text(label,hud_font)
+      local kw=math.max(34,vw*0.022)
+      local right=vw-math.max(28,vw*0.025)
+      local y=vh*0.89
+      outlined(right-kw-14-tw,y,label,hud_font)
+      rect(right-kw,y-3,kw,30,0.96,0.96,0.97,1,5)
+      local kt=vise.ui.measure_text(key,hud_font)
+      vise.ui.draw_text(right-kw+(kw-kt)/2,y,key,0.06,0.07,0.10,1,hud_font)
     elseif was_near then
-      local x,y=vw-355,vh-75
-      rect(x,y,325,40,0.035,0.055,0.10,0.92,8)
-      text(x+14,y+11,if vise.input.pad_connected() then "Przytrzymaj LT / L2 - oferta auta" else "F7 - oferta auta",0.98,0.55,0.71)
+      local label=if vise.input.pad_connected() then "LT / L2  INTERAKCJA" else "F7  INTERAKCJA"
+      local tw=vise.ui.measure_text(label,hud_font)
+      outlined(vw-math.max(28,vw*0.025)-tw,vh*0.89,label,hud_font)
     end
     return
   end
@@ -132,7 +143,7 @@ vise.ui.on_hud(function()
   T(70,72,"SALON SAMOCHODOWY  /  SOUTHSIDE",0.68,0.74,0.82)
   T(1510,50,"OFERTA  /  "..string.format("%02d / %02d",index,#stock),0.96,0.95,0.97)
   -- Main photograph fitted into a wide frame.
-  R(65,155,1130,600,0.07,0.11,0.17,1,16)
+  R(65,155,1130,600,0.13,0.15,0.20,1,0)
   local iw,ih=1090*scale,500*scale
   local ix,iy=x+85*scale,y+175*scale
   local ratio=16/9
@@ -141,7 +152,7 @@ vise.ui.on_hud(function()
   local ok=vise.ui.draw_image(car.image,ix,iy,iw,ih,1,1,1,1)
   if not ok then T(100,400,"Zdjecie niedostepne",0.7,0.76,0.82) end
   T(90,692,car.category.."  /  "..car.name,0.92,0.96,1)
-  R(65,775,1130,190,0.07,0.11,0.17,1,14)
+  R(65,775,1130,190,0.13,0.15,0.20,1,0)
   T(90,795,car.name,1,1,1)
   T(90,832,"CENA  /  "..money(car.price),0.98,0.55,0.71)
   T(600,832,"MOC  /  "..tostring(car.hp).." KM",0.98,0.55,0.71)
