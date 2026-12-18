@@ -45,6 +45,7 @@ function Runtime.start()
     local vise_adapter = load_module("vise_adapter")
     local phone = load_module("phone_app_adapter")
     local interaction = load_module("showroom_interaction_adapter")
+    local input = load_module("input_adapter")
     local map = load_module("map_poi_adapter")
     local catalog = load_module("catalog_adapter")
     local preview = load_module("vehicle_preview_adapter")
@@ -86,6 +87,14 @@ function Runtime.start()
         log("Adapter dostawy jest aktywny.")
     else
         log("Adapter dostawy pozostaje wyłączony.")
+    end
+
+    if Runtime.features.controller_input or Runtime.features.keyboard_input then
+        if input and type(input.enable) == "function" then
+            input.enable()
+        end
+    else
+        log("Obsługa Q/RB pozostaje wyłączona.")
     end
 
     if Runtime.features.phone_app_runtime_registration
