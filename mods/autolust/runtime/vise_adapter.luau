@@ -13,7 +13,9 @@ AutoLust.config = {
 }
 
 local function log(message)
-    print("[AutoLust] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust] " .. message)
+    end
 end
 
 local function register_phone_app()
@@ -55,11 +57,6 @@ function AutoLust.start()
     else
         log("Aplikacja pozostaje dostępna przez manifest testowy.")
     end
-
-    -- TODO: zarejestrować map POI AutoLust.
-    -- TODO: podłączyć interakcję z pracownikiem salonu.
-    -- TODO: podłączyć BuckMe dopiero po odczycie salda i potwierdzeniu transakcji.
-    -- TODO: podłączyć spawn oraz zapis własności pojazdu.
 
     return true
 end
