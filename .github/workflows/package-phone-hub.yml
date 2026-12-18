@@ -1,0 +1,53 @@
+name: Best-Leonaida Phone Hub package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate integration manifests
+        shell: bash
+        run: |
+          test -f phone-kit/README.md
+          test -f phone-hub/phone-hub.json
+          test -f phone-hub/conflict-policy.json
+          test -f adapters/the-contractor/README.md
+          python3 -m json.tool phone-hub/phone-hub.json >/dev/null
+          python3 -m json.tool phone-hub/conflict-policy.json >/dev/null
+
+      - name: Create test package
+        shell: bash
+        run: |
+          mkdir -p package/Best-Leonaida/phone-kit
+          mkdir -p package/Best-Leonaida/phone-hub
+          mkdir -p package/Best-Leonaida/adapters/the-contractor
+          cp phone-kit/README.md package/Best-Leonaida/phone-kit/
+          cp phone-hub/*.json package/Best-Leonaida/phone-hub/
+          cp adapters/the-contractor/README.md package/Best-Leonaida/adapters/the-contractor/
+          cat > package/Best-Leonaida/INSTALL.txt <<'EOF'
+Best-Leonaida Phone Hub integration test package
+
+This package contains integration manifests and adapter documentation.
+Install the official phone-kit release separately.
+Install The Contractor separately from its official source.
+No original third-party mod binaries are included.
+EOF
+          cd package
+          zip -r ../Best-Leonaida-Phone-Hub-test.zip Best-Leonaida
+
+      - name: Upload test package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Best-Leonaida-Phone-Hub-test
+          path: Best-Leonaida-Phone-Hub-test.zip
+          if-no-files-found: error
