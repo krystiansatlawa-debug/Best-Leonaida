@@ -34,20 +34,19 @@ function M.capture()
   if not p then return false,"Brak postaci gracza." end
   local x,y,z=pos(p)
   if type(x)~="number" then return false,"Brak pozycji gracza." end
-  local npc=closest(x,y,z,3.5)
-  if not npc then return false,"Podejdź do sprzedawczyni na 1–2 m i spróbuj ponownie." end
-  if call("PED::IS_PED_MALE","h->b",npc)~=false then
-    return false,"Najbliższa postać nie została rozpoznana jako sprzedawczyni."
+  -- Explicit calibration records the interaction spot, independent of NPC native support.
+  local record={x=x,y=y,z=z,mode="interaction_spot"}
+  local ok,npc=pcall(closest,x,y,z,3.5)
+  if ok and npc then
+    local nx,ny,nz=pos(npc)
+    if type(nx)=="number" and type(ny)=="number" and type(nz)=="number" then
+      record.x,record.y,record.z=nx,ny,nz
+    end
   end
-  local nx,ny,nz=pos(npc)
-  local hash=call("ENTITY::GET_ENTITY_MODEL","h->u64",npc)
-  if type(nx)~="number" or type(ny)~="number" or type(nz)~="number" or not hash then
-    return false,"Nie udało się odczytać danych postaci."
-  end
-  local record={x=nx,y=ny,z=nz,model=hash}
   if not vise.storage.set("autolust_marlin_seller",record) then return false,"Nie zapisano sprzedawczyni." end
   saved=record
-  return true,"Zapisano sprzedawczynię Marlin Motors."
+  vise.log("[AutoLust Seller 10] interaction spot saved")
+  return true,"Zapisano punkt interakcji sprzedawczyni Marlin Motors."
 end
 -- Only offer an attendant near a saved showroom or a configured showroom stand.
 function M.near(position,stands)
@@ -56,6 +55,7 @@ function M.near(position,stands)
   if not p then return false end
   local x,y,z=pos(p)
   if type(x)~="number" then return false end
+  if type(saved)=="table" and distance(x,y,z,saved.x,saved.y,saved.z)<=3.5 then return true end
   if type(saved)=="table" and type(saved.model)=="string" and
      distance(x,y,z,saved.x,saved.y,saved.z)<=6 then
     local npc=closest(saved.x,saved.y,saved.z,4)
@@ -76,4 +76,5 @@ function M.near(position,stands)
   local a,b,c=pos(npc)
   return distance(x,y,z,a,b,c)<=2.8
 end
+vise.log("[AutoLust Seller 10] loaded")
 return M
