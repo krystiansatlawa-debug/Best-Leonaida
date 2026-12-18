@@ -1,8 +1,8 @@
 -- Better Vice Dealerships phone catalog and purchase coordinator.
-local Dealers = require("dealerships")
-local BuckMe = require("buckme_adapter")
-local Spawn = require("spawn_adapter")
-local Garage = require("garage_handoff")
+local Dealers = require("bvc_dealerships")
+local BuckMe = require("bvc_buckme")
+local Spawn = require("bvc_spawn")
+local Garage = require("bvc_garage")
 
 local cars = {
   {id="zorrusso", name="Pegassi Zorrusso", class="sport", price=950000},
