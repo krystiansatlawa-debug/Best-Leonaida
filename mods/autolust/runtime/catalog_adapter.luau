@@ -11,7 +11,9 @@ Catalog.config = {
 }
 
 local function log(message)
-    print("[AutoLust][Catalog] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust][Catalog] " .. message)
+    end
 end
 
 function Catalog.is_available()
