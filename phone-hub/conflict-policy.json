@@ -1,0 +1,26 @@
+{
+  "policy": "fail-safe",
+  "identity": {
+    "unique_app_id": true,
+    "unique_manifest_path": true
+  },
+  "layout": {
+    "page_range": [1, 32],
+    "one_owner_per_tile": true,
+    "reserved_page": 2,
+    "reserved_tile_ids": ["best_leonaida.phone_hub"]
+  },
+  "input": {
+    "one_active_app": true,
+    "owner_required_for_back": true,
+    "owner_required_for_accept": true,
+    "namespace_required": true
+  },
+  "conflict_actions": {
+    "duplicate_id": "disable_new_registration",
+    "duplicate_tile": "move_to_next_free_tile",
+    "duplicate_input_namespace": "disable_new_registration",
+    "missing_dependency": "ignore_app",
+    "unknown_manifest": "ignore_app"
+  }
+}
