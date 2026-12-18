@@ -8,7 +8,7 @@ body{padding:18px;box-sizing:border-box}.top{color:#ff46a8;font-size:26px;font-w
 .help{position:fixed;bottom:15px;color:#aaa;font-size:12px}
 </style></head><body>
 <div class="top">BETTER DEALERSHIPS</div><div id="balance" class="balance">BuckMe: ...</div>
-<div id="cars"></div><div class="help">D-pad: wybierz • A: kup • B: wróć</div>
+<div id="cars"></div><button id="register" style="margin-top:12px;padding:12px;background:#ff46a8;color:#fff;border:0;border-radius:8px">Zarejestruj w Sunshine</button><div class="help">D-pad: wybierz • A: kup • B: wróć</div>
 <script>
 const call=(fn,...args)=>phone.call(fn,...args);
 let state=null, selected=0, dealer=new URLSearchParams(location.search).get("dealer")||"southside";
@@ -25,6 +25,6 @@ function choose(delta){const n=(state?.cars||[]).length;if(!n)return;selected=(s
 async function buy(){const c=(state?.cars||[])[selected];if(!c)return;try{const r=await call("bvc.buy",c.id,dealer);if(r?.message)alert(r.message)}catch(e){alert(String(e))}}
 phone.on("bvc.stick",v=>{if(v>0.3)choose(1);if(v<-0.3)choose(-1)});
 phone.on("focus",()=>{});
-phone.call("bvc.status").then(v=>{state=v;render()}).catch(e=>alert(String(e)));
+document.getElementById("register").onclick=async()=>{try{const r=await call("bvc.register");alert(r?.message||"Podejdź autem do garażu Sunshine.")}catch(e){alert(String(e))}};\nphone.call("bvc.status").then(v=>{state=v;render()}).catch(e=>alert(String(e)));
 document.addEventListener("keydown",e=>{if(e.key==="ArrowDown")choose(1);if(e.key==="ArrowUp")choose(-1);if(e.key==="Enter")buy()});
 </script></body></html>
