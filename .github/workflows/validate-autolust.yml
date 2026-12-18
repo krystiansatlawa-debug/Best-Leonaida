@@ -56,8 +56,9 @@ jobs:
           assert mod["entry"].endswith("/app.json")
           assert app["entry"] == "index.html"
           assert (root / "scripts/phone_kit/apps/autolust" / app["entry"]).is_file()
-          assert isinstance(catalog, list) and len(catalog) > 0
-          assert all(item.get("id") and item.get("price") for item in catalog)
+          vehicles = catalog.get("vehicles")
+          assert isinstance(vehicles, list) and len(vehicles) > 0
+          assert all(item.get("id") and item.get("price") for item in vehicles)
 
-          print(f"AutoLust validation passed: {len(catalog)} catalog entries")
+          print(f"AutoLust validation passed: {len(vehicles)} catalog entries")
           PY
