@@ -9,7 +9,7 @@
     body { margin: 0; padding: 18px; }
     .pk-list { display: grid; gap: 8px; }
     button, select { text-align: left; padding: 12px; cursor: pointer; }
-    #details, #customization { margin-top: 16px; padding: 12px; border: 1px solid #444; }
+    #details, #customization, #confirmation, #receipt { margin-top: 16px; padding: 12px; border: 1px solid #444; }
     .pk-muted { opacity: .7; }
     .locked { opacity: .55; }
   </style>
@@ -35,11 +35,23 @@
     </section>
     <section id="customization" class="locked" aria-label="Personalizacja">
       <strong>Personalizacja — podgląd</strong>
-      <p class="pk-muted">Lakier, tablice, koła i osiągi zostaną podłączone po integracji VISE.</p>
+      <p class="pk-muted">Opcje zostaną podłączone po integracji VISE.</p>
       <label><input type="checkbox" disabled> Lakier premium</label><br>
       <label><input type="checkbox" disabled> Tablice niestandardowe</label><br>
       <label><input type="checkbox" disabled> Koła sportowe</label><br>
       <label><input type="checkbox" disabled> Pakiet osiągów</label>
+    </section>
+    <section id="confirmation" class="locked" aria-label="Potwierdzenie zakupu">
+      <strong>Potwierdzenie zakupu — podgląd</strong>
+      <p>Metoda płatności: BuckMe</p>
+      <p>Saldo po zakupie: niedostępne</p>
+      <button disabled>Potwierdź zakup</button>
+    </section>
+    <section id="receipt" class="locked" aria-label="Paragon">
+      <strong>Paragon — podgląd</strong>
+      <p>Numer transakcji: niedostępny</p>
+      <p>Punkt dostawy: salon AutoLust lub garaż gracza</p>
+      <button disabled>Wybierz dostawę</button>
     </section>
     <p class="pk-muted">Wersja demonstracyjna. BuckMe, zakup, spawn i zapis są wyłączone.</p>
   </main>
