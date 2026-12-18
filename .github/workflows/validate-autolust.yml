@@ -1,0 +1,63 @@
+name: Validate AutoLust
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mods/autolust/**"
+      - ".github/workflows/validate-autolust.yml"
+  pull_request:
+    paths:
+      - "mods/autolust/**"
+      - ".github/workflows/validate-autolust.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate JSON files
+        shell: bash
+        run: |
+          set -euo pipefail
+          find mods/autolust -name "*.json" -print0 | while IFS= read -r -d "" file; do
+            python -m json.tool "$file" >/dev/null
+            echo "OK: $file"
+          done
+
+      - name: Validate required files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f mods/autolust/mod.json
+          test -f mods/autolust/scripts/phone_kit/apps/autolust/app.json
+          test -f mods/autolust/scripts/phone_kit/apps/autolust/index.html
+          test -f mods/autolust/data/catalog.json
+          test -f mods/autolust/data/menu-schema.json
+          test -f mods/autolust/data/runtime-contract.json
+
+      - name: Validate manifest references
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("mods/autolust")
+          mod = json.loads((root / "mod.json").read_text())
+          app = json.loads((root / "scripts/phone_kit/apps/autolust/app.json").read_text())
+          catalog = json.loads((root / "data/catalog.json").read_text())
+
+          assert mod["id"] == "best_leonaida.autolust"
+          assert mod["entry"].endswith("/app.json")
+          assert app["entry"] == "index.html"
+          assert (root / "scripts/phone_kit/apps/autolust" / app["entry"]).is_file()
+          assert isinstance(catalog, list) and len(catalog) > 0
+          assert all(item.get("id") and item.get("price") for item in catalog)
+
+          print(f"AutoLust validation passed: {len(catalog)} catalog entries")
+          PY
