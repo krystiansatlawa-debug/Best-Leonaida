@@ -54,7 +54,7 @@ local function handle(c)
     local after, why = BuckMe.charge(wanted.price)
     if not after then reply(c.id, false, "Płatność odrzucona: "..tostring(why)); return end
     local handle, spawnWhy = Spawn.spawn(wanted.id, Spawn.delivery_spot(dealer))
-    if not handle then reply(c.id, false, "Płatność wykonana, ale spawn odrzucony: "..tostring(spawnWhy)); return end
+    if not handle then\n      local refunded, refundWhy = BuckMe.refund(wanted.price)\n      local suffix = if refunded then " Pieniądze zwrócono." else " Zwrot niepotwierdzony: "..tostring(refundWhy)\n      reply(c.id, false, "Spawn odrzucony: "..tostring(spawnWhy)..suffix)\n      return\n    end
     Garage.queue(wanted.id, wanted.price, dealer.id)
     log("bought "..wanted.id.." at "..dealer.id)
     reply(c.id, true, {message="Kupiono "..wanted.name, balance=after, model=wanted.id, dealer=dealer.id})
