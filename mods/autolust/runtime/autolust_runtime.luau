@@ -10,6 +10,7 @@ Runtime.features = {
     showroom_prompt = false,
     controller_input = false,
     keyboard_input = false,
+    static_catalogue = true,
     purchase = false,
     vehicle_spawn = false,
     ownership_save = false,
@@ -39,11 +40,18 @@ function Runtime.start()
     local phone = load_module("phone_app_adapter")
     local interaction = load_module("showroom_interaction_adapter")
     local map = load_module("map_poi_adapter")
+    local catalog = load_module("catalog_adapter")
 
     local started = false
 
     if vise and type(vise.start) == "function" then
         started = vise.start() == true or started
+    end
+
+    if catalog and Runtime.features.static_catalogue and catalog.is_available() then
+        log("Katalog statyczny AutoLust jest dostępny dla UI.")
+    else
+        log("Katalog AutoLust pozostaje niedostępny.")
     end
 
     if Runtime.features.phone_app_runtime_registration
