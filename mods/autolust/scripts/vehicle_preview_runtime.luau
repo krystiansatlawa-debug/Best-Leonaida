@@ -44,10 +44,21 @@ function M.show(model_hash, position, heading)
 
   M.clear()
 
-  local handle = call_first({
-    vise.gameui and vise.gameui.spawnVehicle,
-    vise.spawn and vise.spawn.vehicle
-  }, model_hash, position, heading or 0.0)
+  local handle = nil
+
+  if vise.exports and type(vise.exports.call) == "function" then
+    local ok, value = pcall(vise.exports.call, "spawnVehicle", model_hash, position, heading or 0.0)
+    if ok then
+      handle = value
+    end
+  end
+
+  if handle == nil then
+    handle = call_first({
+      vise.spawn and vise.spawn.vehicle,
+      vise.gameui and vise.gameui.spawnVehicle
+    }, model_hash, position, heading or 0.0)
+  end
 
   if handle == nil then
     return { ok = false, code = "SPAWN_API_UNAVAILABLE" }
