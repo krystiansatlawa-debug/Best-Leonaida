@@ -46,6 +46,16 @@ local function debit(player_id, amount, transaction_key)
     return receipt
   end
 
+  receipt = export_call("wallet.guardedBankPay", player_id, amount, transaction_key)
+  if receipt ~= nil then
+    return receipt
+  end
+
+  receipt = export_call("wallet.topUpBank", player_id, amount, transaction_key)
+  if receipt ~= nil then
+    return receipt
+  end
+
   local buckme = vise.gameui and vise.gameui.buckme
   return fallback_call(buckme, "debit", player_id, amount, transaction_key)
 end
