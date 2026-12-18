@@ -54,6 +54,7 @@ function Runtime.start()
     local buckme = load_module("buckme_adapter")
     local purchase = load_module("purchase_adapter")
     local delivery = load_module("delivery_adapter")
+    local ownership = load_module("ownership_adapter")
 
     local started = false
 
@@ -99,6 +100,12 @@ function Runtime.start()
         log("Adapter dostawy jest aktywny.")
     else
         log("Adapter dostawy pozostaje wyłączony.")
+    end
+
+    if ownership and Runtime.features.ownership_save then
+        log("Adapter własności jest aktywny.")
+    else
+        log("Zapis własności pozostaje wyłączony.")
     end
 
     if Runtime.features.controller_input or Runtime.features.keyboard_input then
