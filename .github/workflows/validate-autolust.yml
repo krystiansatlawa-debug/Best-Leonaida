@@ -40,4 +40,5 @@ jobs:
           test -f mods/autolust/data/runtime-contract.json
           test -f mods/autolust/runtime/vise_adapter.luau
           test -f mods/autolust/runtime/phone_app_adapter.luau
+          test -f mods/autolust/runtime/showroom_interaction_adapter.luau
           echo "AutoLust required files validated."
