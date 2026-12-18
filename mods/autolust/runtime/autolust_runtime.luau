@@ -11,6 +11,8 @@ Runtime.features = {
     controller_input = false,
     keyboard_input = false,
     static_catalogue = true,
+    vehicle_preview = false,
+    customization = false,
     buckme_balance = false,
     purchase = false,
     delivery = false,
@@ -45,6 +47,8 @@ function Runtime.start()
     local interaction = load_module("showroom_interaction_adapter")
     local map = load_module("map_poi_adapter")
     local catalog = load_module("catalog_adapter")
+    local preview = load_module("vehicle_preview_adapter")
+    local customization = load_module("customization_adapter")
     local buckme = load_module("buckme_adapter")
     local delivery = load_module("delivery_adapter")
 
@@ -58,6 +62,18 @@ function Runtime.start()
         log("Katalog statyczny AutoLust jest dostępny dla UI.")
     else
         log("Katalog AutoLust pozostaje niedostępny.")
+    end
+
+    if preview and Runtime.features.vehicle_preview and preview.can_preview() then
+        log("Podgląd pojazdów jest aktywny.")
+    else
+        log("Podgląd pojazdów pozostaje wyłączony.")
+    end
+
+    if customization and Runtime.features.customization then
+        log("Personalizacja jest aktywna.")
+    else
+        log("Personalizacja pozostaje wyłączona.")
     end
 
     if buckme and Runtime.features.buckme_balance and buckme.is_available() then
