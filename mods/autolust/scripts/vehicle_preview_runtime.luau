@@ -64,6 +64,14 @@ function M.show(model_hash, position, heading)
     return { ok = false, code = "SPAWN_API_UNAVAILABLE" }
   end
 
+  if vise.native and type(vise.native.handle_valid) == "function" then
+    local valid_ok, valid = pcall(vise.native.handle_valid, handle)
+    if not valid_ok or valid ~= true then
+      M.current_handle = nil
+      return { ok = false, code = "INVALID_VEHICLE_HANDLE" }
+    end
+  end
+
   M.current_handle = handle
   return {
     ok = true,
