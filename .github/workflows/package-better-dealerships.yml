@@ -5,7 +5,8 @@ on:
   push:
     branches: [better-vice-dealerships-rebuild]
     paths:
-      - "mods/better-vice-dealerships/**"\n      - ".github/workflows/package-better-dealerships.yml"
+      - "mods/better-vice-dealerships/**"
+      - ".github/workflows/package-better-dealerships.yml"
 
 permissions:
   contents: read
@@ -21,7 +22,12 @@ jobs:
           set -euo pipefail
           rm -rf package Better-Vice-Dealerships-Rebuild.zip
           mkdir -p package/VODKA/scripts/lib package/VODKA/scripts/phone_kit/apps/better_dealerships
-          cp mods/better-vice-dealerships/runtime/main.luau package/VODKA/scripts/better_dealerships.luau\n          cp mods/better-vice-dealerships/runtime/dealerships.luau package/VODKA/scripts/lib/bvc_dealerships.luau\n          cp mods/better-vice-dealerships/runtime/controller.luau package/VODKA/scripts/lib/bvc_controller.luau\n          cp mods/better-vice-dealerships/runtime/buckme_adapter.luau package/VODKA/scripts/lib/bvc_buckme.luau\n          cp mods/better-vice-dealerships/runtime/spawn_adapter.luau package/VODKA/scripts/lib/bvc_spawn.luau\n          cp mods/better-vice-dealerships/runtime/garage_handoff.luau package/VODKA/scripts/lib/bvc_garage.luau
+          cp mods/better-vice-dealerships/runtime/main.luau package/VODKA/scripts/better_dealerships.luau
+          cp mods/better-vice-dealerships/runtime/dealerships.luau package/VODKA/scripts/lib/bvc_dealerships.luau
+          cp mods/better-vice-dealerships/runtime/controller.luau package/VODKA/scripts/lib/bvc_controller.luau
+          cp mods/better-vice-dealerships/runtime/buckme_adapter.luau package/VODKA/scripts/lib/bvc_buckme.luau
+          cp mods/better-vice-dealerships/runtime/spawn_adapter.luau package/VODKA/scripts/lib/bvc_spawn.luau
+          cp mods/better-vice-dealerships/runtime/garage_handoff.luau package/VODKA/scripts/lib/bvc_garage.luau
           cp mods/better-vice-dealerships/scripts/phone_kit/apps/better_dealerships/* package/VODKA/scripts/phone_kit/apps/better_dealerships/
           cp mods/better-vice-dealerships/README.md package/VODKA/README-BETTER-DEALERSHIPS-REBUILD.md
           cd package/VODKA
