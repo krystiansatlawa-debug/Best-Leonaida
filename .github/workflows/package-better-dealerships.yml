@@ -1,0 +1,33 @@
+name: Build Better Vice Dealerships rebuild
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [better-vice-dealerships-rebuild]
+    paths:
+      - "mods/better-vice-dealerships/**"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build test package
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf package Better-Vice-Dealerships-Rebuild.zip
+          mkdir -p package/VODKA/scripts/better_dealerships package/VODKA/scripts/phone_kit/apps/better_dealerships
+          cp mods/better-vice-dealerships/runtime/*.luau package/VODKA/scripts/better_dealerships/
+          cp mods/better-vice-dealerships/scripts/phone_kit/apps/better_dealerships/* package/VODKA/scripts/phone_kit/apps/better_dealerships/
+          cp mods/better-vice-dealerships/README.md package/VODKA/README-BETTER-DEALERSHIPS-REBUILD.md
+          cd package/VODKA
+          zip -qr ../../Better-Vice-Dealerships-Rebuild.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Better-Vice-Dealerships-Rebuild
+          path: Better-Vice-Dealerships-Rebuild.zip
+          if-no-files-found: error
