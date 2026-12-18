@@ -19,29 +19,105 @@ local function log(message)
     end
 end
 
-function MapPOI.register_test_marker()
-    if not MapPOI.config.enabled then
-        log("Markery mapy są wyłączone.")
-        return false
+local function get_map_api()
+    if vise and vise.gameui and vise.gameui.map then
+        return vise.gameui.map
+    end
+    return nil
+end
+
+function MapPOI.register_test_marker(position)
+    if not MapPOI.config.enabled or not MapPOI.config.test_only then
+        log("Marker testowy pozostaje wyłączony.")
+        return {
+            ok = false,
+            code = "FEATURE_DISABLED",
+            message = "Marker mapy jest wyłączony.",
+        }
     end
 
-    if not MapPOI.config.test_only then
-        log("Tryb testowy nie jest aktywny — odrzucono marker.")
-        return false
+    if type(position) ~= "table"
+        or type(position.x) ~= "number"
+        or type(position.y) ~= "number"
+        or type(position.z) ~= "number" then
+        return {
+            ok = false,
+            code = "INVALID_INPUT",
+            message = "Brak poprawnej pozycji markera.",
+        }
     end
 
-    log("Marker testowy oczekuje na potwierdzone API VISE.")
-    return false
+    local map = get_map_api()
+    if map == nil then
+        return {
+            ok = false,
+            code = "API_UNAVAILABLE",
+            message = "GameUI.map nie jest dostępne.",
+        }
+    end
+
+    local add = map.poi_add or map.marker_add or map.add
+    if type(add) ~= "function" then
+        return {
+            ok = false,
+            code = "API_UNAVAILABLE",
+            message = "Brak funkcji dodawania POI w tej wersji VISE.",
+        }
+    end
+
+    local ok, marker = pcall(function()
+        return add({
+            id = MapPOI.config.marker_id,
+            label = MapPOI.config.label,
+            category = MapPOI.config.category,
+            position = position,
+        })
+    end)
+
+    if not ok or marker == false then
+        return {
+            ok = false,
+            code = "API_UNAVAILABLE",
+            message = "VISE odrzuciło rejestrację markera.",
+        }
+    end
+
+    log("Marker AutoLust został zarejestrowany.")
+    return {
+        ok = true,
+        code = "OK",
+        data = marker,
+    }
 end
 
 function MapPOI.remove_own_markers()
     if not MapPOI.config.remove_only_own_markers then
-        log("Odmowa usunięcia markerów — brak ochrony własności.")
-        return false
+        return {
+            ok = false,
+            code = "INVALID_INPUT",
+            message = "Brak ochrony własności markerów.",
+        }
     end
 
-    log("Sprzątanie markerów AutoLust oczekuje na API VISE.")
-    return false
+    local map = get_map_api()
+    local remove = map and (map.poi_remove or map.marker_remove or map.remove)
+    if type(remove) ~= "function" then
+        return {
+            ok = false,
+            code = "API_UNAVAILABLE",
+            message = "Brak funkcji usuwania POI w tej wersji VISE.",
+        }
+    end
+
+    local ok = pcall(function()
+        return remove(MapPOI.config.marker_id)
+    end)
+
+    return {
+        ok = ok,
+        code = ok and "OK" or "API_UNAVAILABLE",
+        message = ok and "Usunięto marker AutoLust." or "Nie udało się usunąć markera.",
+    }
 end
 
 return MapPOI
