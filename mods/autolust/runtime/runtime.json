@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "best_leonaida.autolust.runtime",
+  "mod_id": "best_leonaida.autolust",
+  "framework": "vise",
+  "entry": "main.luau",
+  "mode": "safe",
+  "features": {
+    "phone_app": true,
+    "map_poi": false,
+    "showroom_interaction": false,
+    "buckme": false,
+    "vehicle_spawn": false,
+    "ownership_save": false
+  },
+  "requires": {
+    "vise": ">=0.5.2"
+  }
+}
