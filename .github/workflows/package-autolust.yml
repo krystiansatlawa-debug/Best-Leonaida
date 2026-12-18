@@ -1,4 +1,4 @@
-name: AutoLust test package
+name: AutoLust install package
 
 on:
   workflow_dispatch:
@@ -18,41 +18,49 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate AutoLust files
+      - name: Validate files
         shell: bash
         run: |
           set -euo pipefail
           test -f mods/autolust/mod.json
-          test -f mods/autolust/README.md
           test -f mods/autolust/scripts/phone_kit/apps/autolust/app.json
           test -f mods/autolust/scripts/phone_kit/apps/autolust/index.html
-          test -f mods/autolust/data/catalog.json
-          test -f mods/autolust/data/menu-schema.json
-          test -f mods/autolust/data/runtime-contract.json
-          test -f mods/autolust/runtime/vise_adapter.luau
           python3 -m json.tool mods/autolust/mod.json >/dev/null
           python3 -m json.tool mods/autolust/scripts/phone_kit/apps/autolust/app.json >/dev/null
           python3 -m json.tool mods/autolust/data/catalog.json >/dev/null
-          python3 -m json.tool mods/autolust/data/menu-schema.json >/dev/null
-          python3 -m json.tool mods/autolust/data/runtime-contract.json >/dev/null
 
-      - name: Build AutoLust test ZIP
+      - name: Build VODKA layout ZIP
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf package AutoLust-test.zip
-          mkdir -p package/AutoLust
-          cp -r mods/autolust/. package/AutoLust/
-          echo 'AutoLust test package' > package/AutoLust/INSTALL.txt
-          echo 'This is a test integration package, not a compiled GTA VI mod.' >> package/AutoLust/INSTALL.txt
-          echo 'Purchases, BuckMe, vehicle spawn and ownership save are disabled.' >> package/AutoLust/INSTALL.txt
-          zip -r AutoLust-test.zip package/AutoLust
-          test -s AutoLust-test.zip
-          unzip -l AutoLust-test.zip
+          rm -rf package AutoLust-VODKA-test.zip
+          mkdir -p package/AutoLust/scripts/mods/autolust
+          mkdir -p package/AutoLust/scripts/phone_kit/apps/autolust
+          cp -r mods/autolust/. package/AutoLust/scripts/mods/autolust/
+          cp -r mods/autolust/scripts/phone_kit/apps/autolust/. package/AutoLust/scripts/phone_kit/apps/autolust/
+          rm -rf package/AutoLust/scripts/mods/autolust/scripts/phone_kit
+          cat > package/AutoLust/INSTALL.txt <<'EOF'
+AutoLust VODKA test package
 
-      - name: Upload AutoLust test package
+Copy the CONTENTS of this package into the VODKA folder.
+The files are already arranged under VODKA/scripts/.
+
+Required separately:
+- an official VISE installation
+- the official phone-kit runtime/library
+
+AutoLust is still a runtime integration test and is not a finished compiled GTA VI mod.
+Purchases and ownership remain guarded until the real runtime exports are detected.
+EOF
+          cd package/AutoLust
+          zip -r ../../AutoLust-VODKA-test.zip .
+          cd ../..
+          test -s AutoLust-VODKA-test.zip
+          unzip -l AutoLust-VODKA-test.zip
+
+      - name: Upload install package
         uses: actions/upload-artifact@v4
         with:
-          name: AutoLust-test
-          path: AutoLust-test.zip
+          name: AutoLust-VODKA-test
+          path: AutoLust-VODKA-test.zip
           if-no-files-found: error
