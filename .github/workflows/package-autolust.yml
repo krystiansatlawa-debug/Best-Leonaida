@@ -35,12 +35,12 @@ jobs:
           set -euo pipefail
           rm -rf package AutoLust-PhoneKit-VODKA.zip
           mkdir -p package/VODKA/mods
-          mkdir -p package/VODKA/scripts/autolust
+          mkdir -p package/VODKA/scripts
           mkdir -p package/VODKA/scripts/phone_kit/apps/autolust
-          cp -r mods/autolust/runtime/. package/VODKA/scripts/autolust/
-          cp -r mods/autolust/data package/VODKA/scripts/autolust/
-          cp -r mods/autolust/assets package/VODKA/scripts/autolust/
-          cp -r mods/autolust/scripts/*.luau package/VODKA/scripts/autolust/ 2>/dev/null || true
+          cp -r mods/autolust/runtime/*.luau package/VODKA/scripts/
+          cp -r mods/autolust/data package/VODKA/scripts/autolust_data
+          cp -r mods/autolust/assets package/VODKA/scripts/autolust_assets
+          cp -r mods/autolust/scripts/*.luau package/VODKA/scripts/ 2>/dev/null || true
           cp -r mods/autolust/scripts/phone_kit/apps/autolust/. package/VODKA/scripts/phone_kit/apps/autolust/
           unzip -q third-party/phone-kit/dazacode.phone-kit-0.3.0.zip -d package/VODKA/mods/
           printf '%s\n' \
