@@ -116,6 +116,11 @@ local function stock_index(model)
   return nil
 end
 function M.tick(dt,position,busy,car_model,seller_near,at_stand)
+  if input("just_pressed","F9")==true then
+    opened=not opened and #stock>0;view=stock;index=1;dialogue=false;clear_prompt()
+    vise.log("[AutoLust Catalogue 12] F9 open="..tostring(opened).." stock="..tostring(#stock))
+    return opened
+  end
   if pending_menu then
     local next_menu=pending_menu;pending_menu=nil
     if not catalogue_menu(next_menu.items,next_menu.detail) then opened=true;view=next_menu.items;index=1 end
@@ -144,14 +149,14 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
   if opened then
     clear_prompt()
     for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
-    local back=if pad then pressed("B","CIRCLE") else vise.input.just_pressed("ESCAPE")
+    local back=pressed("B","CIRCLE") or input("just_pressed","ESCAPE")==true
     if back then opened=false;release=0.25;return false end
     local left=if pad then pressed("DPAD_LEFT") else vise.input.just_pressed("LEFT")
     local right=if pad then pressed("DPAD_RIGHT") else vise.input.just_pressed("RIGHT")
     local up=if pad then pressed("DPAD_UP") else vise.input.just_pressed("UP")
     local down=if pad then pressed("DPAD_DOWN") else vise.input.just_pressed("DOWN")
-    if left or up then index=(index-2)%#view+1 end
-    if right or down then index=index%#view+1 end
+    if #view>0 and (left or up) then index=(index-2)%#view+1 end
+    if #view>0 and (right or down) then index=index%#view+1 end
     return true
   end
   release=math.max(0,release-(dt or 1/30))
@@ -161,7 +166,7 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
   if not lt then consumed=false end
   dialogue=eligible and not busy and not consumed and lt and release<=0
   local native_accept=false
-  if dialogue and seller_action then native_accept=native_prompt() else clear_prompt() end
+  clear_prompt() -- unverified native prompt disabled
   if dialogue then
     selected_car=car
     for _,hash in ipairs(BLOCK) do call("PAD::DISABLE_CONTROL_ACTION","i32,u32,b->",0,hash,false) end
@@ -175,7 +180,7 @@ function M.tick(dt,position,busy,car_model,seller_near,at_stand)
       view=if seller_action then stock elseif car then {car} else stock
       view_title=if in_area or seller_action then "MARLIN MOTORS" else "AUTOLUST"
       index=1
-      if #view>0 and catalogue_menu(view,nil) then opened=false end
+      if #view==0 then opened=false end
       return true
     end
   end
@@ -273,4 +278,5 @@ vise.ui.on_hud(function()
   T(70,1018,"D-PAD  /  wybor samochodu",0.72,0.78,0.86)
   T(1510,1018,"B / Esc  /  zamknij",0.72,0.78,0.86)
 end)
+vise.log("[AutoLust Catalogue 12] loaded; F9 test; stock="..tostring(#stock))
 return M
