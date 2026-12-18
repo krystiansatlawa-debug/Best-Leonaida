@@ -41,4 +41,5 @@ jobs:
           test -f mods/autolust/runtime/vise_adapter.luau
           test -f mods/autolust/runtime/phone_app_adapter.luau
           test -f mods/autolust/runtime/showroom_interaction_adapter.luau
+          test -f mods/autolust/runtime/map_poi_adapter.luau
           echo "AutoLust required files validated."
