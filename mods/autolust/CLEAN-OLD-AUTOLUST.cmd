@@ -5,7 +5,6 @@ cd /d "%~dp0"
 if exist "scripts" (
   for %%F in (
     main.luau
-    autolust_runtime.luau
     dealership_runtime_coordinator.luau
     purchase_pipeline.luau
     buckme_runtime_bridge.luau
