@@ -1,6 +1,17 @@
 -- Physical showroom interaction. All native calls run from tick().
 local C = require("autolust_catalog")
 local Specs = require("autolust_specs")
+local Gallery = require("autolust_preview_data")
+for _,g in ipairs(Gallery) do
+  if g.model~="" then
+    if not Specs[g.model] then
+      Specs[g.model]={id=g.model,name=g.name,category=g.category,price=g.price,hp=g.hp,
+        description="Dane orientacyjne katalogu AutoLust."}
+    end
+    Specs[g.model].image=g.image
+    Specs[g.model].credit=g.credit
+  end
+end
 local UI = require("game_ui")
 local Prompt = require("prompt_helpers")
 local M = {}
@@ -158,6 +169,10 @@ local status="Oczekiwanie na pozycje"
 local hud_ready=false
 local function find(p)
   local v=nearest(p.x,p.y,p.z,5.5,0,70) or nearest(p.x,p.y,p.z,5.5,0,0)
+  if not v then
+    local candidate=n("VEHICLE::GET_RANDOM_VEHICLE_IN_SPHERE","v3,f32,u64,i32->h",p.x,p.y,p.z,5.5,0,0)
+    if exists(candidate) then v=candidate end
+  end
   if not v then return nil end
   local hash=n("ENTITY::GET_ENTITY_MODEL","h->u64",v)
   local id=hash and by_hash[string.upper(tostring(hash))]
@@ -180,7 +195,11 @@ local function show_preview()
     if nearby then open_details(nearby) else hint("Nie wykryto auta. Sprawdz log VISE.") end
     return
   end
-  preview=nearby or {model=false,purchasable=false}
+  if nearby and nearby.model and Specs[nearby.model] and Specs[nearby.model].image then
+    preview=nearby
+  else
+    preview={catalog=true,index=1,purchasable=false}
+  end
 end
 local function tick(dt,areas)
   startup=math.max(0,startup-dt)
@@ -208,18 +227,22 @@ local function tick(dt,areas)
     end
   end
   local pad=vise.input.pad_connected()
-  local test=if pad then vise.input.pad_is_down("LB") and vise.input.pad_just_pressed("LS") else vise.input.just_pressed("F6")
-  local select_car=pad and nearby and vise.input.pad_just_pressed("LS")
+  local trigger=if pad then vise.input.pad_just_pressed("LS") else vise.input.just_pressed("F6")
   if preview then
     local back=if pad then vise.input.pad_just_pressed("B") else vise.input.just_pressed("ESCAPE")
     local buy=if pad then vise.input.pad_just_pressed("A") else vise.input.just_pressed("ENTER")
-    if back or test then preview=nil
+    if back then preview=nil
+    elseif preview.catalog then
+      local left=if pad then vise.input.pad_just_pressed("DPAD_LEFT") else vise.input.just_pressed("LEFT")
+      local right=if pad then vise.input.pad_just_pressed("DPAD_RIGHT") else vise.input.just_pressed("RIGHT")
+      if left then preview.index=(preview.index-2)%#Gallery+1 end
+      if right then preview.index=preview.index%#Gallery+1 end
     elseif buy and preview.purchasable then
       local s=preview
       preview=nil
       if Specs[s.model] then open_confirm(s,Specs[s.model]) end
     end
-  elseif test or select_car then
+  elseif trigger then
     show_preview()
   end
 end
@@ -239,34 +262,63 @@ function M.close()
   if order then finish(nil) end
   close()
 end
--- Draw directly in the VISE HUD so preview does not depend on the native menu.
+-- Responsive offer card in the lower centre of the viewport.
+local function wrap(text,limit)
+  local lines,line={},""
+  for word in string.gmatch(text or "","%S+") do
+    if #line+#word+1>limit and #line>0 then
+      table.insert(lines,line);line=word
+    else line=if #line>0 then line.." "..word else word end
+  end
+  if #line>0 then table.insert(lines,line) end
+  return lines
+end
 local ok_hud,hud_err=pcall(function()
   vise.ui.on_hud(function()
     if menu_owned or order then return end
-    local pad=vise.input.pad_connected()
-    local key=if pad then "L3 / LS" else "F6"
-    if preview then
-      local car=Specs[preview.model]
-      vise.ui.draw_rect(24,160,360,154,0.07,0.05,0.13,0.96,8)
-      vise.ui.draw_rect(24,160,4,154,0.95,0.28,0.68,1,2)
-      vise.ui.draw_text(38,172,"AutoLust | Oferta samochodu",0.98,0.56,0.84,1)
-      if car then
-        vise.ui.draw_text(38,200,car.name.." | "..car.category,1,1,1,1)
-        vise.ui.draw_text(38,222,tostring(car.hp).." KM | $ "..tostring(car.price),0.55,0.88,0.98,1)
-        vise.ui.draw_text(38,244,if preview.purchasable then "A / Enter - zakup" else "Podglad | brak stanowiska zakupu",1,1,1,1)
-      else
-        vise.ui.draw_text(38,200,status,1,1,1,1)
-        vise.ui.draw_text(38,224,"Brak danych katalogowych auta.",0.55,0.88,0.98,1)
+    local vw,vh=vise.ui.viewport_size()
+    if not vw or not vh or vw<=0 or vh<=0 then return end
+    if not preview then
+      if nearby then
+        local x=vw/2-130
+        local y=vh*0.83
+        vise.ui.draw_rect(x,y,260,36,0.07,0.05,0.13,0.90,8)
+        vise.ui.draw_text(x+14,y+9,if vise.input.pad_connected() then "L3 / LS - Pokaz oferte" else "F6 - Pokaz oferte",0.98,0.86,0.95,1)
       end
-      vise.ui.draw_text(38,282,"B / Esc - zamknij",0.98,0.86,0.95,1)
-    elseif nearby or startup>0 then
-      vise.ui.draw_rect(24,160,310,48,0.07,0.05,0.13,0.92,8)
-      vise.ui.draw_text(36,166,"AutoLust 05",0.98,0.56,0.84,1)
-      local msg=if nearby then key.." - Pokaz oferte" else "Uruchomiono | test: "..(if pad then "LB + LS" else "F6")
-      vise.ui.draw_text(36,186,msg,1,1,1,1)
+      return
     end
+    local w=math.min(vw*0.72,900)
+    local h=math.min(vh*0.36,360)
+    local x=(vw-w)/2
+    local y=vh-h-vh*0.045
+    local pad=math.max(12,w*0.022)
+    local g=if preview.catalog then Gallery[preview.index] else Specs[preview.model]
+    if not g then return end
+    vise.ui.draw_rect(x,y,w,h,0.045,0.035,0.09,0.97,16)
+    vise.ui.draw_rect(x+pad,y+pad,w-2*pad,3,0.94,0.22,0.61,1,1)
+    vise.ui.draw_text(x+pad,y+pad+9,if preview.catalog then "AUTOLUST  /  KATALOG" else "AUTOLUST  /  OFERTA POJAZDU",0.98,0.56,0.84,1)
+    local ix,iy=x+pad,y+pad+37
+    local iw,ih=w*0.43,h-2*pad-57
+    vise.ui.draw_rect(ix,iy,iw,ih,0.12,0.09,0.19,1,8)
+    local image=g.image
+    local drawn=false
+    if image then drawn=vise.ui.draw_image(image,ix,iy,iw,ih,1,1,1,1) end
+    if not drawn then vise.ui.draw_text(ix+10,iy+12,"Brak zdjecia",0.7,0.75,0.85,1) end
+    local tx=ix+iw+pad
+    local ty=iy
+    vise.ui.draw_text(tx,ty,g.name,1,1,1,1)
+    vise.ui.draw_text(tx,ty+24,g.category.."  |  "..tostring(g.hp).." KM",0.55,0.88,0.98,1)
+    vise.ui.draw_text(tx,ty+48,"$ "..tostring(g.price).."  /  cena szacunkowa",0.98,0.72,0.87,1)
+    local desc=g.description or "Samochod z katalogu AutoLust. Parametry orientacyjne."
+    local lines=wrap(desc,math.max(18,math.floor((w-iw-3*pad)/8)))
+    for i=1,math.min(#lines,3) do
+      vise.ui.draw_text(tx,ty+78+(i-1)*18,lines[i],0.84,0.84,0.91,1)
+    end
+    local foot=if preview.catalog then "Lewo / prawo - kolejne auta  |  B / Esc - zamknij"
+      elseif preview.purchasable then "A / Enter - zakup  |  B / Esc - zamknij" else "Podglad  |  B / Esc - zamknij"
+    vise.ui.draw_text(x+pad,y+h-pad-15,foot,0.98,0.86,0.95,1)
   end)
 end)
 hud_ready=ok_hud
-if not ok_hud then vise.log("[AutoLust 05] HUD niedostepny: "..tostring(hud_err)) end
+if not ok_hud then vise.log("[AutoLust] HUD niedostepny: "..tostring(hud_err)) end
 return M
