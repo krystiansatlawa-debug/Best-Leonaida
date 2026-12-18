@@ -21,7 +21,7 @@ local function exists(h)
 end
 local function pos(h) return n("ENTITY::GET_ENTITY_COORDS","h,b->v3",h,true) end
 local function dist(x,y,z,a,b,c)
-  if type(x)~="number" or type(y)~="number" or type(z)~="number" then return math.huge end
+  if type(x)~="number" or type(y)~="number" or type(z)~="number" or type(a)~="number" or type(b)~="number" or type(c)~="number" then return math.huge end
   return math.sqrt((x-a)^2+(y-b)^2+(z-c)^2)
 end
 local function model(id)
@@ -150,25 +150,19 @@ for id in pairs(Specs) do
   local h=model(id)
   if h then by_hash[string.upper(tostring(h))]=id end
 end
-local function find(p, areas)
-  local near_area=false
-  for _,s in ipairs(C.stands) do
-    if dist(p.x,p.y,p.z,s.x,s.y,s.z)<35 then near_area=true;break end
-  end
-  if not near_area then
-    for _,a in ipairs(areas or {}) do
-      if dist(p.x,p.y,p.z,a.x,a.y,a.z)<55 then near_area=true;break end
-    end
-  end
-  if not near_area then return nil,nil end
-  local v=nearest(p.x,p.y,p.z,4.5,0,70) or nearest(p.x,p.y,p.z,4.5,0,0)
-  if not v then return nil,nil end
+local diagnostic=0
+local function find(p)
+  -- Preview works at any nearby vehicle. Purchases still require a matching
+  -- configured stand, so ordinary traffic cannot be purchased accidentally.
+  local v=nearest(p.x,p.y,p.z,5.5,0,70) or nearest(p.x,p.y,p.z,5.5,0,0)
+  if not v then return nil end
   local hash=n("ENTITY::GET_ENTITY_MODEL","h->u64",v)
   local id=hash and by_hash[string.upper(tostring(hash))]
   if not id then return {model=false,purchasable=false},v end
   local best,limit=nil,8
+  local vx,vy,vz=pos(v)
   for _,s in ipairs(C.stands) do
-    local d=dist(p.x,p.y,p.z,s.x,s.y,s.z)
+    local d=dist(vx,vy,vz,s.x,s.y,s.z)
     if s.model==id and d<limit then best,limit=s,d end
   end
   if best then
@@ -179,43 +173,44 @@ local function find(p, areas)
   return {model=id,purchasable=false},v
 end
 local function tick(dt,areas)
-  prompt_retry=math.max(0,prompt_retry-dt)
   advance(dt)
   if menu_owned and not UI.is_menu_open() then close() end
   if order or menu_owned then pad_target=nil;clear_prompt();return end
-  local pad=vise.input.pad_connected()
-  if pad then clear_prompt() else pad_target=nil end
+  clear_prompt()
   scan-=dt
+  diagnostic-=dt
   if scan<=0 then
     scan=0.25
     local p=me()
+    local ped=n("PLAYER::PLAYER_PED_ID","->h")
+    local inside=exists(ped) and n("PED::IS_PED_IN_ANY_VEHICLE","h,b,b,b->b",ped,false,false,false)==true
     local s,v=nil,nil
-    if p and type(p.x)=="number" and type(p.y)=="number" and type(p.z)=="number" then s,v=find(p,areas) end
-    if pad then pad_target=if v then s else nil end
-    if prompt and (v~=prompt_car or not Prompt.exists(prompt)) then clear_prompt() end
-    if not pad and s and v and not prompt and prompt_retry<=0 then
-      local why
-      prompt,why=Prompt.on(v,"Pokaz oferte samochodu",0,0,1.1)
-      if prompt then prompt_car=v
-      else prompt_retry=10;vise.log("[AutoLust] prompt: "..tostring(why)) end
+    if p and not inside and type(p.x)=="number" and type(p.y)=="number" and type(p.z)=="number" then
+      s,v=find(p)
     end
+    pad_target=if v then s else nil
     active=s
+    if diagnostic<=0 then
+      diagnostic=30
+      if not p or type(p.x)~="number" then vise.log("[AutoLust] brak pozycji postaci")
+      elseif not inside then
+        vise.log(string.format("[AutoLust] pozycja %.1f %.1f %.1f | auto %s",p.x,p.y,p.z,if v then "wykryte" else "brak"))
+      end
+    end
   end
-  if pad and pad_target and vise.input.pad_just_pressed("LS") then
-    local s=pad_target
-    pad_target=nil
-    open_details(s)
-    return
-  end
-  if not pad and prompt and active and Prompt.pressed(prompt) then
-    local s=active
-    clear_prompt()
-    open_details(s)
+  if pad_target then
+    local pressed=if vise.input.pad_connected() then vise.input.pad_just_pressed("LS") else vise.input.just_pressed("F6")
+    if pressed then
+      local s=pad_target
+      pad_target=nil
+      open_details(s)
+    end
   end
 end
 function M.tick(dt,areas)
   local ok,err=pcall(tick,dt or 1/30,areas)
   if not ok then
+    pad_target=nil
     vise.log("[AutoLust showroom] "..tostring(err))
     clear_prompt()
     if order then finish("Blad dostawy. Sprawdz miejsce i saldo.") end
@@ -232,7 +227,11 @@ end
 if type(vise.ui)=="table" and type(vise.ui.on_hud)=="function" then
   vise.ui.on_hud(function()
     if not pad_target or menu_owned or order then return end
-    local label=if vise.input.pad_type()=="dualsense" or vise.input.pad_type()=="dualshock" then "L3" else "LS"
+    local label="F6"
+    if vise.input.pad_connected() then
+      local t=vise.input.pad_type()
+      label=if t=="dualsense" or t=="dualshock" then "L3" else "LS"
+    end
     vise.ui.draw_rect(24,160,262,42,0.07,0.05,0.13,0.92,8)
     vise.ui.draw_rect(24,160,4,42,0.95,0.28,0.68,1,2)
     vise.ui.draw_text(36,171,label.."  Pokaz oferte samochodu",0.98,0.86,0.95,1)

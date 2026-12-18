@@ -65,3 +65,10 @@ pozostaje konieczna.
 Na kontrolerze oferta otwiera się przez wciśnięcie lewego joysticka
 (L3 na PlayStation, LS na Xbox). Podpowiedź jest wyświetlana w HUD przy
 wykrytym aucie. Na klawiaturze pozostaje podpowiedź gry.
+
+### Poprawka wykrywania
+
+Podgląd działa teraz w pobliżu dowolnego auta, również poza zapisanymi salonami.
+HUD wskazuje L3/LS lub F6 na klawiaturze. Zakup nadal wymaga zgodnego
+stanowiska i konfiguracji dostawy. Nieznane modele mają komunikat o braku danych.
+Log co 30 sekund podaje pozycję i wynik wykrywania, gdy postać jest pieszo.
