@@ -1,4 +1,4 @@
-name: Combined AutoLust Phone Kit installer
+name: Complete Better Vice City installer
 
 on:
   workflow_dispatch:
@@ -19,6 +19,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Download VISE and Kerosene
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p downloads
+          curl -fL --retry 3 -o downloads/VISE.zip \
+            https://github.com/letilav0/VISE/releases/download/v0.8.0/VISE-Runner-Bundle-0.8.0-windows-x64.zip
+          curl -fL --retry 3 -o downloads/Kerosene.zip \
+            https://github.com/ACDevkit/Kerosene/releases/download/v0.13.5-alpha/Kerosene-0.13.5-alpha-larp.zip
+          unzip -tq downloads/VISE.zip
+          unzip -tq downloads/Kerosene.zip
+
       - name: Validate files
         shell: bash
         run: |
@@ -29,37 +41,62 @@ jobs:
           python3 -m json.tool mods/autolust/mod.json >/dev/null
           python3 -m json.tool mods/autolust/scripts/phone_kit/apps/autolust/app.json >/dev/null
 
-      - name: Build combined VODKA package
+      - name: Build complete VODKA package
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf package AutoLust-PhoneKit-VODKA.zip
-          mkdir -p package/VODKA/mods
-          mkdir -p package/VODKA/scripts
+          rm -rf package Better-Vice-City-Complete-VODKA.zip
+          mkdir -p package/VODKA/mods package/VODKA/scripts
+          
+          # VISE runner files: core, Luau loader, menu, VFS, MNK and ViceHook
+          unzip -q downloads/VISE.zip -d package/VODKA
+          
+          # Kerosene for the VODKA/l a r p family (includes install/update helpers)
+          unzip -q downloads/Kerosene.zip -d package/VODKA
+          
+          # Better Vice City / AutoLust runtime
           mkdir -p package/VODKA/scripts/phone_kit/apps/autolust
           cp -r mods/autolust/runtime/*.luau package/VODKA/scripts/
           cp -r mods/autolust/data package/VODKA/scripts/autolust_data
           cp -r mods/autolust/assets package/VODKA/scripts/autolust_assets
           cp -r mods/autolust/scripts/*.luau package/VODKA/scripts/ 2>/dev/null || true
           cp -r mods/autolust/scripts/phone_kit/apps/autolust/. package/VODKA/scripts/phone_kit/apps/autolust/
+          
+          # Phone Kit
           unzip -q third-party/phone-kit/dazacode.phone-kit-0.3.0.zip -d package/VODKA/mods/
-          printf '%s\n' \
-            'AutoLust + Phone Kit installation package' \
-            '' \
-            'Copy the CONTENTS of this package into the VODKA folder.' \
-            'Phone Kit is placed under VODKA/mods/. AutoLust Luau files are placed under VODKA/scripts/.' \
-            '' \
-            'Requires VISE/VODKA and WebView2.' \
-            'AutoLust is still a runtime integration test.' > package/VODKA/INSTALL.txt
+          
+          cat > package/VODKA/INSTALL-Better-Vice-City.txt <<'EOF'
+          BETTER VICE CITY — COMPLETE INSTALLER
+          
+          1. Close GTA VI and VODKA.
+          2. Open the VODKA game folder.
+          3. Copy the CONTENTS of this folder into the VODKA folder.
+          4. Allow Windows to merge folders and replace newer files if asked.
+          5. Start the game.
+          
+          Included in this one package:
+          - VISE Runner Bundle (core, Luau, VISE Menu, VFS, MNK and ViceHook)
+          - Kerosene trainer for VODKA
+          - Phone Kit
+          - Better Vice City / AutoLust
+          
+          After starting the game:
+          - Press Insert to open VISE Menu.
+          - Open Luau Scripts and enable autolust_runtime.luau.
+          - Restart the game once after enabling the script.
+          
+          This package is for offline single-player modding. Keep backups of your VODKA folder.
+          EOF
+          
           cd package/VODKA
-          zip -r ../../AutoLust-PhoneKit-VODKA.zip .
+          zip -qr ../../Better-Vice-City-Complete-VODKA.zip .
           cd ../..
-          test -s AutoLust-PhoneKit-VODKA.zip
-          unzip -l AutoLust-PhoneKit-VODKA.zip
+          test -s Better-Vice-City-Complete-VODKA.zip
+          unzip -l Better-Vice-City-Complete-VODKA.zip | sed -n '1,120p'
 
-      - name: Upload combined installer package
+      - name: Upload complete installer package
         uses: actions/upload-artifact@v4
         with:
-          name: AutoLust-PhoneKit-VODKA
-          path: AutoLust-PhoneKit-VODKA.zip
+          name: Better-Vice-City-Complete-VODKA
+          path: Better-Vice-City-Complete-VODKA.zip
           if-no-files-found: error
