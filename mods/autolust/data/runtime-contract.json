@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "status": "contract_only",
+  "purpose": "Bezpieczny kontrakt pomiędzy AutoLust a runtime VISE",
+  "events": {
+    "on_showroom_enter": {
+      "input": ["dealership_id", "player_id"],
+      "output": ["show_interaction_prompt"]
+    },
+    "on_interaction_confirmed": {
+      "input": ["dealership_id", "player_id"],
+      "output": ["open_phone_app", "autolust"]
+    },
+    "on_purchase_requested": {
+      "input": ["vehicle_id", "customization", "player_id"],
+      "guards": [
+        "purchases_enabled",
+        "valid_catalog_entry",
+        "valid_total",
+        "buckme_bridge_available"
+      ],
+      "output": ["request_balance", "request_confirmation"]
+    },
+    "on_purchase_verified": {
+      "input": ["transaction_id", "vehicle_id", "total", "player_id"],
+      "output": ["create_delivery_order", "show_receipt"]
+    },
+    "on_delivery_requested": {
+      "input": ["order_id", "delivery_point", "player_id"],
+      "guards": ["known_order", "paid_order", "not_delivered"],
+      "output": ["spawn_or_assign_vehicle", "save_ownership"]
+    }
+  },
+  "safety": {
+    "default_purchases_enabled": false,
+    "never_charge_without_confirmation": true,
+    "never_retry_unknown_transaction": true,
+    "require_transaction_id": true,
+    "require_balance_readback": true,
+    "require_ownership_save_confirmation": true
+  },
+  "bridge_requirements": [
+    "VISE phone app registration",
+    "VISE GameUI interaction and map POI registration",
+    "BuckMe balance and debit API",
+    "vehicle spawn and ownership persistence API"
+  ]
+}
