@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "supported_build": "1.0.2.1",
+  "preferred_runtime": "VISE 0.6.2+",
+  "spawn_services": [
+    {
+      "api": "vise.spawn.vehicle",
+      "purpose": "Luau vehicle creation and handle polling",
+      "status": "preferred"
+    },
+    {
+      "api": "ViceHook.spawnVehicle",
+      "purpose": "compatibility-layer vehicle creation service",
+      "status": "fallback"
+    }
+  ],
+  "input": {
+    "model": "verified 64-bit MM3 model key",
+    "position": "ground-validated Vec3",
+    "heading": "radians"
+  },
+  "required_after_spawn": [
+    "validate opaque 16-byte vehicle handle",
+    "check entity exists",
+    "register temporary preview cleanup"
+  ],
+  "safety": {
+    "preview_only": true,
+    "persist": false,
+    "payment": false,
+    "ownership": false,
+    "unverified_model": "block"
+  },
+  "note": "The exact host binding must be detected at runtime; no guessed native signature is hardcoded."
+}
