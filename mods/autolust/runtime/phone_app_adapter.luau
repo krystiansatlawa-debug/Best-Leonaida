@@ -12,7 +12,9 @@ PhoneAdapter.config = {
 }
 
 local function log(message)
-    print("[AutoLust][Phone] " .. message)
+    if vise and type(vise.log) == "function" then
+        vise.log("[AutoLust][Phone] " .. message)
+    end
 end
 
 local function try_load_phone_shell()
@@ -39,8 +41,6 @@ function PhoneAdapter.register()
         return false
     end
 
-    -- Różne wersje VISE mogą udostępniać różne sygnatury.
-    -- Nie wywołujemy niepotwierdzonej funkcji automatycznie.
     if type(shell.register) ~= "function" then
         log("Brak potwierdzonej funkcji register — pomijam rejestrację.")
         return false
