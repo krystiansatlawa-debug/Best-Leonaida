@@ -20,25 +20,32 @@ local function log(message)
     end
 end
 
+local function result(code, message, data)
+    return {
+        ok = code == "OK",
+        code = code,
+        message = message,
+        data = data,
+    }
+end
+
 function Delivery.create_order(vehicle_id, total, player_id)
     if not Delivery.config.enabled then
-        log("Dostawa jest wyłączona.")
-        return nil
+        return result("FEATURE_DISABLED", "Dostawa jest wyłączona.")
     end
 
-    if vehicle_id == nil or player_id == nil or type(total) ~= "number" then
-        log("Nieprawidłowe dane zamówienia.")
-        return nil
+    if vehicle_id == nil or player_id == nil or type(total) ~= "number" or total <= 0 then
+        return result("INVALID_INPUT", "Nieprawidłowe dane zamówienia.")
     end
 
-    return {
+    return result("OK", "Zamówienie utworzone.", {
         id = "pending",
         vehicle_id = vehicle_id,
         total = total,
         player_id = player_id,
         status = "paid_pending_delivery",
         delivered = false,
-    }
+    })
 end
 
 function Delivery.is_valid_point(point_id)
@@ -53,25 +60,26 @@ end
 
 function Delivery.deliver(order, point_id)
     if not Delivery.config.enabled then
-        log("Dostawa jest wyłączona.")
-        return false
+        return result("FEATURE_DISABLED", "Dostawa jest wyłączona.")
     end
 
-    if type(order) ~= "table" or order.delivered == true then
-        return false
+    if type(order) ~= "table" then
+        return result("UNKNOWN_ORDER", "Nie znaleziono zamówienia.")
+    end
+
+    if order.delivered == true then
+        return result("ALREADY_DELIVERED", "To zamówienie zostało już dostarczone.")
     end
 
     if not Delivery.is_valid_point(point_id) then
-        log("Nieznany punkt dostawy.")
-        return false
+        return result("INVALID_DELIVERY_POINT", "Nieprawidłowy punkt dostawy.")
     end
 
     if not Delivery.config.allow_spawn or not Delivery.config.allow_save then
-        log("Spawn i zapis własności pozostają wyłączone.")
-        return false
+        return result("API_UNAVAILABLE", "Spawn lub zapis własności nie jest dostępny.")
     end
 
-    return false
+    return result("TRANSACTION_UNCERTAIN", "Dostawa nie została wykonana.")
 end
 
 return Delivery
