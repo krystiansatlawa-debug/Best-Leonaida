@@ -37,4 +37,13 @@ function M.charge(amount)
   return after
 end
 
+function M.refund(amount)
+  if type(amount) ~= "number" or amount <= 0 then return false, "invalid_amount" end
+  local call = native()
+  if not call then return false, "native_unavailable" end
+  local ok, value = pcall(call, "VISE::_ADD_CASH", "u32,i64->i64", BANK_KEY, amount)
+  if not ok or type(value) ~= "number" then return false, "refund_unconfirmed" end
+  return true, value
+end
+
 return M
