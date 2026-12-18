@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "root": {
+    "title": "AutoLust",
+    "subtitle": "Wybierz salon i ofertę",
+    "pages": [
+      {
+        "id": "categories",
+        "title": "Kategorie salonu",
+        "items": ["Budżetowe", "Rodzinne", "Sportowe", "Luksusowe", "Terenowe", "Marine"]
+      },
+      {
+        "id": "vehicle_list",
+        "title": "Oferta",
+        "item_source": "catalog.json",
+        "sort": ["class", "price", "name"],
+        "filters": ["class", "price", "seats", "available"]
+      },
+      {
+        "id": "vehicle_details",
+        "title": "Szczegóły pojazdu",
+        "fields": ["name", "class", "price", "top_speed", "acceleration", "seats"],
+        "actions": ["preview", "customize", "buy", "back"]
+      },
+      {
+        "id": "customization",
+        "title": "Personalizacja",
+        "sections": ["paint", "plate", "wheels", "performance"],
+        "actions": ["calculate_total", "back", "continue"]
+      },
+      {
+        "id": "purchase_confirmation",
+        "title": "Potwierdzenie zakupu",
+        "fields": ["vehicle", "customization", "total", "buckme_balance_after"],
+        "actions": ["confirm", "cancel"]
+      },
+      {
+        "id": "receipt",
+        "title": "Zakup zakończony",
+        "fields": ["transaction_id", "vehicle", "delivery_point", "total"],
+        "actions": ["deliver", "close"]
+      }
+    ]
+  }
+}
