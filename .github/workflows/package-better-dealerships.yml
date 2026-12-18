@@ -6,6 +6,7 @@ on:
     branches: [better-vice-dealerships-rebuild]
     paths:
       - "mods/better-vice-dealerships/**"
+      - "mods/vice-dealerships/**"
       - ".github/workflows/package-better-dealerships.yml"
 
 permissions:
