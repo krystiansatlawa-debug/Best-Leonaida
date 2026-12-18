@@ -28,3 +28,12 @@ Po zmianie media/catalog.json lub zdjęć uruchom python3 tools/build_gallery.py
 Wygenerowany index.html zawiera obrazy, więc aplikacja nie wymaga internetu.
 Nie przeprowadzono testu w grze. Ten zestaw nie zawiera nowej implementacji
 zakupu auta w świecie ani trwałej rejestracji pojazdu.
+
+## Zmiany wyglądu i nawigacji
+
+Galeria ma przewijany obszar z przyciskami góra/dół. Karta auta zawiera
+przycisk nawigacji. Przypisania GPS powstają z punktów konfiguracji stanowisk
+moda. Bez przypisania można wybrać punkt ręcznie. Przypisania wymagają
+sprawdzenia w grze. Ikony mapy mają różne symbole i etykiety AutoLust.
+Własne ikony wymagają obsługi map.sprite i map.style w VISE. W razie braku
+obsługi skrypt próbuje utworzyć zwykły znacznik z nazwą.

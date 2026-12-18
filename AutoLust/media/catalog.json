@@ -219,6 +219,36 @@
       "kind": "official",
       "file": "media/dominatorbuggy.jpg",
       "credit": "Rockstar Games · materiał promocyjny"
+    },
+    {
+      "id": "growler",
+      "name": "Pfister Growler",
+      "category": "Sport",
+      "file": "media/growler.jpg",
+      "source": "https://static.allthings.how/wp-content/uploads/2026/12/07-d162d-growler-scan-marlin.webp",
+      "credit": "All Things How · Rockstar Games",
+      "kind": "gameplay",
+      "caption": "Pfister Growler"
+    },
+    {
+      "id": "banshee",
+      "name": "Bravado Banshee",
+      "category": "Sport",
+      "file": "media/banshee.jpg",
+      "source": "https://static.allthings.how/wp-content/uploads/2026/12/12-d162d-banshee-scan-sunrise.webp",
+      "credit": "All Things How · Rockstar Games",
+      "kind": "gameplay",
+      "caption": "Bravado Banshee"
+    },
+    {
+      "id": "cypher",
+      "name": "Übermacht Cypher",
+      "category": "Sport",
+      "file": "media/cypher.jpg",
+      "source": "https://leonidamotorclub.com/vehicles/cypher-southside-palm-row.webp",
+      "credit": "Leonida Motor Club · Rockstar Games",
+      "kind": "gameplay",
+      "caption": "Übermacht Cypher"
     }
   ],
   "shops": [
@@ -226,9 +256,9 @@
       "id": "status",
       "name": "Status Auto Imports",
       "category": "Bayside",
-      "source": "https://static.allthings.how/wp-content/uploads/2026/12/01-d247-status-auto-imports-sign.webp",
+      "source": "https://static.allthings.how/wp-content/uploads/2026/12/01-d244k-status-auto-imports-showroom.webp",
       "caption": "GTA 6 Status Auto Imports showroom with its script sign over dark glass in Bayside",
-      "kind": "allthings",
+      "kind": "gameplay",
       "file": "media/status.jpg",
       "credit": "All Things How · Rockstar Games"
     },
@@ -238,7 +268,7 @@
       "category": "Southside",
       "source": "https://static.allthings.how/wp-content/uploads/2026/12/04-d244k-marlin-motors-front.webp",
       "caption": "GTA 6 Marlin Motors used car dealership front with hexagon roofs in Southside",
-      "kind": "allthings",
+      "kind": "gameplay",
       "file": "media/marlin.jpg",
       "credit": "All Things How · Rockstar Games"
     },
@@ -248,7 +278,7 @@
       "category": "Southside",
       "source": "https://static.allthings.how/wp-content/uploads/2026/12/05-d244k-sunrise-premium-autos-front.webp",
       "caption": "GTA 6 Sunrise Premium Autos red and black dealership front in Southside",
-      "kind": "allthings",
+      "kind": "gameplay",
       "file": "media/sunrise.jpg",
       "credit": "All Things How · Rockstar Games"
     },
@@ -258,7 +288,7 @@
       "category": "Balsero",
       "source": "https://static.allthings.how/wp-content/uploads/2026/12/03-d244k-leonida-auto-world-entrance.webp",
       "caption": "GTA 6 Leonida Auto World arched entrance in Balsero at sunset with a help box about Randy",
-      "kind": "allthings",
+      "kind": "gameplay",
       "file": "media/leonida.jpg",
       "credit": "All Things How · Rockstar Games"
     },
@@ -266,59 +296,59 @@
       "id": "ubermacht",
       "name": "Übermacht Dealers",
       "category": "Southside",
-      "source": "https://gta6smash.com/atlas/guide/b7ee16bb6f8a256d6e33.webp",
+      "source": "https://leonidamotorclub.com/vehicles/sentinel-85-southside-showroom.webp",
       "caption": "Map of Southside centered on Übermacht showroom",
-      "kind": "smash",
+      "kind": "gameplay",
       "file": "media/ubermacht.jpg",
-      "credit": "GTA6Smash · mapa referencyjna"
+      "credit": "Leonida Motor Club · Rockstar Games"
     }
   ],
   "points": [
     {
       "id": "southside",
-      "name": "Punkt modowy 1",
+      "name": "Southside Motors",
       "x": -583.59,
       "y": 1459.79,
       "z": 3.07506
     },
     {
       "id": "ocean_beach",
-      "name": "Punkt modowy 2",
+      "name": "Ocean Beach Auto",
       "x": -1644.22,
       "y": -1742.17,
       "z": 5.39029
     },
     {
       "id": "little_haiti",
-      "name": "Punkt modowy 3",
+      "name": "Little Haiti Garage",
       "x": -1637.02,
       "y": -1797.06,
       "z": 5.3572
     },
     {
       "id": "vice_point",
-      "name": "Punkt modowy 4",
+      "name": "Vice Point Performance",
       "x": -1620.76,
       "y": -1883.64,
       "z": 5.3065
     },
     {
       "id": "key_largo",
-      "name": "Punkt modowy 5",
+      "name": "Key Largo Offroad",
       "x": -1579.26,
       "y": -2195.73,
       "z": 5.06635
     },
     {
       "id": "port_boat",
-      "name": "Punkt modowy 6",
+      "name": "Port Vice Marine",
       "x": -1598.09,
       "y": -2325.93,
       "z": 4.85738
     },
     {
       "id": "island_motors",
-      "name": "Punkt modowy 7",
+      "name": "Island Motors",
       "x": -1970.32,
       "y": -2334.66,
       "z": 5.0401

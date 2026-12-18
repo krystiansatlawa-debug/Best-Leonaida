@@ -34,19 +34,18 @@ local function mark(s)
   if not p or markers[s.id] then return end
   local sprite = sprites[s.id]
   if not sprite then
-    sprite = map.sprite("autolust_"..s.id, {image="autolust/icons/"..s.id..".png", shape="pin", rim=3})
-    sprites[s.id] = sprite
+    sprite = map.sprite("autolust_"..s.id, {image="autolust/icons/"..s.id..".png", fit="contain", rim=0})
+    if sprite then sprites[s.id] = sprite end
   end
-  if not sprite then return end
   local style = styles[s.id]
-  if not style then
+  if sprite and not style then
     style = map.style("autolust_"..s.id, {sprite=sprite, size=1.15})
-    styles[s.id] = style
+    if style then styles[s.id] = style end
   end
-  if not style then return end
-  local id = map.blip(p, {style=style, text=s.name})
-  if not id then id = map.blip(p, {style=style}) end
-  markers[s.id] = id
+  -- Always request the label, including when custom sprite support is unavailable.
+  local label = "AutoLust | "..s.name
+  local id = map.blip(p, {style=style, text=label})
+  if id then markers[s.id] = id end
 end
 local function handle(c)
   local id = type(c.args) == "table" and c.args[1] or nil
